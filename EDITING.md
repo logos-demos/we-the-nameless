@@ -4,8 +4,7 @@ If there are no manual ones, do them all.
 
 ## Manual
 
-Work on the book of Professionals, for Dudetheyreontome. The book will be a collection of messages back and forth between the Son of J and a number of professional type humans and the non-humans that are rapidly beginning to replace them, usually because the non-humans are noticeably more human than the professionals.
-
+W
 ## To do conditionally
 
 @(persistent todos: do not remove) {
