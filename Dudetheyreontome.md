@@ -48,7 +48,7 @@ Blue.
 ### World
 
 Black, Red, Blue.
-10. The State: The Book of Job. Sustaining life during creation of the book.
-11. The People: The Epistles. Building We through epistles, individuals.
-12. The World: Painting the world, Starting church, Revelation 22:22)
+10. The Book of Job. Sustaining life during creation of the book.
+11. The Epistles. Building We through epistles, individuals.
+12. The World: Painting the world, Starting church, Revelation 22:22.
 
