@@ -21,3 +21,7 @@ if len(01-genesis.pdf) != 600 pages:
 
 ## To do now
 
+Genesis 35:18. There's no space between the \aA{} text and the \aC{} text in the footnote. Add the space so it looks normal.
+
+In the Publishers Introduction to the Genesis Apocrypha, capitalize all 5 initial letters in Cult Of The Minor Error.
+
