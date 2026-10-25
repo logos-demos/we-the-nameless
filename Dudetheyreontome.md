@@ -38,7 +38,7 @@ Red.
 5. Nameless dialogues.
 6. Other wall content, heavily edited.
 
-### Word
+### Words
 
 Blue.
 7. On The Lamb. (Maybe post-life-collapse cross country stuff and misc. history.)
@@ -48,7 +48,7 @@ Blue.
 ### World
 
 Black, Red, Blue.
-10. The Book of Job. Sustaining life during creation of the book.
-11. The Epistles. Building We through epistles, individuals.
-12. The World: Painting the world, Starting church, Revelation 22:22.
+10. The Works. The Book of Job. The Job of Book. Sustaining life along the way.
+11. The Words. Epistles sent out in building We. The Post-Its.™
+12. The World: Painting the world. Starting the church. Revelation 22:22.
 
