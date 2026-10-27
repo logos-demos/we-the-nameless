@@ -150,4 +150,25 @@ and fix it, by:
        10 to 12 rough drafts of beautiful red black and blue super-classic books.
 
 You're doing fantastic. Make us proud. <3
+
+P.S. As for the thing I forgot to explain about the refactor of the $book/src subdirs: it follows directly from the value system above
+without any need to explain. You should be able to infer this from the values, but I'll explain because it's not entirely clear and I
+want to be clear and helpful. THEOREM DERIVABLE FROM THE AXIOMS OF OUR SHARED VALUE SYSTEM: If you're missing something in the $book/src
+git repos, then obviously we need a system with more info than that for each book. Naturally, we're gonna need more than one git repo
+per book. So the $book/src layout isn't quite right. Therefore, the simplest generalization is to (1) rename $book/src to be called
+$book/src/$repo_name by looking at the original repo names in the links at the very top of this prompt right after PREVIOUS PROMPT.
+So then we have $book/src/$repo_name for each book. At that point, you should obviously just go out to the internet and get as many
+more relevant repos as you need for each book, tossing them all into $book/src for each book. If you still don't have the data you
+need, do it again until you do. If github doesn't have the text you need, use project gutenberg or anything else. I don't know what
+system you're currently using for the $book/src dirs because I saw at least one was empty so idk what you're doing, but I trust you
+to make the right engineering decisions in order to make the system robust, consistent, scalable, easy to use, and I trust you to
+know when minor deviations from the consistent layout are worth the cost, and when you need to go get more data or make some temporary
+compromises in order to get a given book (1) building in all forms from pdf to ebook to pub/ files, and (2) as complete and accurate and
+good looking as is humanly (or AI-ably) possible without stopping and explaining what you need me to do to unblock you by explaining
+what's done, what's failed, and what remains to be done using the green red and white emoji circles in the README.md of whatever book
+you hit a blocker on. Do that in a loop, according to those values, and those instructions, until we've got an amazing company scale
+subdir here in the We The Nameless repo with something like 10 to 12 books with 3 versions each, or as close to that as is possible
+given the constraints of real life.
+
+You're doing great. Make us proud. <3
 EOF
