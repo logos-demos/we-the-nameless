@@ -1,9 +1,12 @@
 """Additional complete draft editions, with preserved sources and honest indexing."""
 from __future__ import annotations
+
 import json
 import math
 from pathlib import Path
 import re
+from storage import data_exists, read_bytes, read_text
+
 from pipeline import HERE, clean, digest, read_json, roman_number, write
 
 
@@ -80,7 +83,7 @@ def ebl(book):
     expected=12 if book['slug']=='gilgamesh' else 7
     if len(data['tablets'])!=expected:raise ValueError('Missing eBL tablets')
     inputs=[path]
-    if (HERE/book['id']/'sources/cuneiform.json').exists():inputs.append(HERE/book['id']/'sources/cuneiform.json')
+    if data_exists(HERE/book['id']/'sources/cuneiform.json'):inputs.append(HERE/book['id']/'sources/cuneiform.json')
     return envelope(book,records,inputs,
         f'All {expected} tablets, using eBL reconstructions and attached English. Original eBL labels (including primes, insertions and lacunae) are displayed; numeric file ordinals do not replace them. Cuneiform, where available, is a normalized rendering of the most legible attached manuscript, identified per passage; it is not the composite reconstruction.',
         edition=data['attribution'])
@@ -116,11 +119,11 @@ def beowulf(book):
     from bs4 import BeautifulSoup
     root=HERE/book['id'];base=root/'src/old-english-texts/beowulf'
     paths=[root/'sources/beowulf-original.txt',root/'sources/beowulf-fitts.txt',root/'sources/beowulf-hall.html']
-    if not paths[0].exists():paths[:2]=[base/'beowulf_with_line_numbers.txt',base/'raw-data/chapters.txt']
-    original={int(m[1]):clean(m[2]) for m in re.finditer(r'^(\d+) (.+)$',paths[0].read_text(),re.M)}
+    if not data_exists(paths[0]):paths[:2]=[base/'beowulf_with_line_numbers.txt',base/'raw-data/chapters.txt']
+    original={int(m[1]):clean(m[2]) for m in re.finditer(r'^(\d+) (.+)$',read_text(paths[0]),re.M)}
     if set(original)!=set(range(1,max(original)+1)):raise ValueError('Gap in Beowulf source numbering')
-    starts=[int(m[1]) for m in re.finditer(r'^\d+ (\d+)',paths[1].read_text(),re.M)]
-    soup=BeautifulSoup(paths[2].read_text(),'html.parser');fits=soup.select('div.fit')
+    starts=[int(m[1]) for m in re.finditer(r'^\d+ (\d+)',read_text(paths[1]),re.M)]
+    soup=BeautifulSoup(read_text(paths[2]),'html.parser');fits=soup.select('div.fit')
     if len(fits)!=len(starts):raise ValueError('Hall/source fitt counts differ')
     records=[]
     # Source fitts provide hard boundaries; smaller passages are proportional
@@ -147,11 +150,11 @@ def aeneid(book):
     from alignment import align, sentences
     root=HERE/book['id'];base=root/'src/canonical-latinLit/data/phi0690/phi003'
     paths=[root/'sources/aeneid-latin.xml',root/'sources/aeneid-williams.xml',root/'sources/aeneid-dryden.txt']
-    if not paths[0].exists():paths[:2]=[base/'phi0690.phi003.perseus-lat2.xml',base/'phi0690.phi003.perseus-eng2.xml']
-    latin,english=(ET.parse(p).getroot() for p in paths[:2])
+    if not data_exists(paths[0]):paths[:2]=[base/'phi0690.phi003.perseus-lat2.xml',base/'phi0690.phi003.perseus-eng2.xml']
+    latin,english=(ET.fromstring(read_bytes(p)) for p in paths[:2])
     lb={int(e.get('n')):e for e in latin.iter(TEI+'div') if e.get('subtype')=='book' and e.get('n')}
     eb={int(e.get('n')):e for e in english.iter(TEI+'div') if e.get('subtype')=='book' and e.get('n')}
-    text=paths[2].read_text().split('*** END OF THE PROJECT GUTENBERG EBOOK')[0]
+    text=read_text(paths[2]).split('*** END OF THE PROJECT GUTENBERG EBOOK')[0]
     heads=list(re.finditer(r'^ *BOOK +([IVX]+) *$',text,re.M))[-12:]
     if set(lb)!=set(range(1,13)) or set(eb)!=set(lb) or len(heads)!=12:raise ValueError('Aeneid book coverage differs')
     records=[]
@@ -223,7 +226,7 @@ def aeneid(book):
 
 def html_blocks(path):
     from bs4 import BeautifulSoup
-    soup=BeautifulSoup(path.read_text(),'html.parser')
+    soup=BeautifulSoup(read_text(path),'html.parser')
     start=soup.find(id='i-the-kh-ien-hexagram')
     if not start:raise ValueError('Legge hexagram heading missing')
     nodes=list(start.parent.children);return soup,nodes
@@ -357,8 +360,8 @@ def dream(book):
     old=old_dream(book,paths);english={r['chapter']:r['text'] for r in old['english']};records=[]
     for n in range(57,121):
         path=root/'sources/bonsall'/f'{n:03}.txt'
-        if not path.exists():raise ValueError('Bonsall OCR not yet available: '+str(n))
-        text=path.read_text()
+        if not data_exists(path):raise ValueError('Bonsall OCR not yet available: '+str(n))
+        text=read_text(path)
         # Remove scan page numbers and running headers, keep every prose line.
         text=re.sub(r'^\s*\d{1,4}\s*$','',text,flags=re.M)
         text=re.sub(r'(?<=\w)-\n(?=[a-z])','',text)
@@ -372,18 +375,18 @@ def dream(book):
 
 def available(book):
     root=HERE/book['id'];slug=book['slug']
-    return ((slug in ('ramayana','mahabharata') and (root/'sources/itihasa.json').exists()) or
-        (slug in ('gilgamesh','enuma-elish') and (root/'sources/ebl-edition.json').exists()) or
+    return ((slug in ('ramayana','mahabharata') and data_exists(root/'sources/itihasa.json')) or
+        (slug in ('gilgamesh','enuma-elish') and data_exists(root/'sources/ebl-edition.json')) or
         slug in ('art-of-war','i-ching','beowulf','dream-of-the-red-chamber','aeneid'))
 
 
 def acquire(book):
     cache=HERE/book['id']/'sources/draft-corpus.json'
     recipe=':'.join(digest(Path(__file__).with_name(name)) for name in ('editions.py','alignment.py','pipeline.py','sandars.py','dream_review.py','editorial.py'))
-    if cache.exists():
+    if data_exists(cache):
         captured=read_json(cache)
         data={k:v for k,v in captured.items() if k!='_cache_recipe'}
-        if captured.get('_cache_recipe')==recipe and all((HERE/book['id']/s['path']).is_file() and digest(HERE/book['id']/s['path'])==s['sha256'] for s in data['sources']):return data
+        if captured.get('_cache_recipe')==recipe and all(data_exists(HERE/book['id']/s['path']) and digest(HERE/book['id']/s['path'])==s['sha256'] for s in data['sources']):return data
     slug=book['slug']
     from sandars import acquire as sandars
     from dream_review import acquire as reviewed_dream

@@ -9,7 +9,7 @@
 - 🟢 Text: 69,051 editorial passages, 69,051 paired passages, 2,110 chapters/sections.
 - 🟢 Import: All 18 books in the ordered Itihāsa/Dutt source: 2110 chapters, 73659 paired passages. Chapter files and passage IDs are dataset-order positions; source_chapter preserves OCR labels (including duplicates and 1O). These are not newly asserted canonical shloka numbers. OCR and the published alignment need editorial review.
 - 🟢 Script: Brahmi is a modern mechanical transliteration using indic-transliteration 2.3.82; upstream Devanagari is retained in ot_devanagari and source files. It is not an ancient manuscript witness. Unmapped source marks retain a Devanagari fallback glyph.
-- 🟢 TeX: `\Verse` blocks; 34 deterministic print volume(s), split only between chapters; see `volumes.json`.
+- 🟢 TeX: `\Verse` blocks; 34 deterministic print volume(s), split only between chapters; see `volumes.json.gz`.
 - ⚪ Reading PDFs: 0/2 validated build targets.
 - ⚪ EPUBs (EPUBCheck): 0/2 validated build targets.
 - ⚪ KDP monochrome paperback and color hardcover: 0/2 validated build targets.

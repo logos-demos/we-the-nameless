@@ -1,3 +1,15 @@
+# Version frozen gzip inputs despite the parent repository's *.gz rule.
+!*.json.gz
+!*.jsonl.gz
+!*.ndjson.gz
+!*.csv.gz
+!*.tsv.gz
+!*.xml.gz
+!*.html.gz
+!*.htm.gz
+!*.txt.gz
+!*.md.gz
+
 /*/src/*
 !/*/src/.gitkeep
 /*/.src-clone-*/
@@ -15,3 +27,10 @@
 /*/sources/alignment-cache/
 /*/sources/ebl-[IVX]*.json
 !/babylon-gilgamesh/sources/sandars-eog.pdf
+
+# Compressed equivalents of pipeline reports and recoverable source caches.
+/*/pub/**/*.json.gz
+/*/pub/**/*.txt.gz
+/*/pub/**/*.html.gz
+/*/sources/draft-corpus.json.gz
+/*/sources/ebl-[IVX]*.json.gz

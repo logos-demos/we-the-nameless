@@ -10,6 +10,8 @@ from pathlib import Path
 import re
 
 
+from storage import data_exists, read_text
+
 def group(text, position):
     while position < len(text) and text[position].isspace():
         position += 1
@@ -62,10 +64,10 @@ def comments(directory):
     import json
     path = Path(directory) / 'editable-tex.json'
     result = {}
-    if not path.exists():
+    if not data_exists(path):
         return result
-    for relative, entry in json.loads(path.read_text()).items():
-        text = (directory / relative).read_text()
+    for relative, entry in json.loads(read_text(path)).items():
+        text = read_text(directory / relative)
         if body_hash(text) != entry['body_sha256']:
             raise ValueError('Generated verse text was edited: ' + relative + '; put original/English corrections in corpus.json')
         rows = parse(text)

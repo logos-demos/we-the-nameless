@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+lordy --verbose << "EOF"
+Rework the build system in the logos/ directory so that all build, pub, and ebook make targets (and other make targets) for all books in logos/ will:
+1. gzip all json and csv and other large files they use or generate
+2. not be confused or fail when they input those .gz files
+3. for now, just this one, when you update the code of the pipeline to make this work, do a one-time pigz run over the files that the code will now expect to be in .gz form so our existing json and csv and so on files can be used in their now newly gzipped form as inputs to the code's make targets without deleting everything and rebuilding rhe world.
+EOF

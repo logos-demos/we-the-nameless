@@ -12,6 +12,8 @@ import re
 from pathlib import Path
 import subprocess
 
+from storage import data_exists, data_glob, read_text
+
 from pipeline import HERE, clean, digest, read_json, write
 from editorial import Embeddings, english_units, words, statistics_for
 
@@ -65,7 +67,7 @@ def source_lines(base):
             result.append(dict(family='SB',tablet=tablet['number'],line=line['label'],ot=line['ot'],pivot=line['nt'],
                 cuneiform=signs.get(f"{tablet['number']}.{index}",{}).get('text',''),
                 witness=line.get('witness'),language='akk-Latn'))
-    for path in sorted(base.glob('old-babylonian-*.json')):
+    for path in data_glob(base, 'old-babylonian-*.json'):
         raw=read_json(path);name=path.stem.removeprefix('old-babylonian-')
         for line in raw['lines']:
             variant=next((v for v in line['variants'] if v['reconstruction']),None)
@@ -82,8 +84,8 @@ def source_lines(base):
 
 def death_sources(base):
     from bs4 import BeautifulSoup
-    original=BeautifulSoup((base/'etcsl-death-composite.html').read_text(),'html.parser')
-    translation=BeautifulSoup((base/'etcsl-death-translation.html').read_text(),'html.parser')
+    original=BeautifulSoup(read_text(base/'etcsl-death-composite.html'),'html.parser')
+    translation=BeautifulSoup(read_text(base/'etcsl-death-translation.html'),'html.parser')
     result=[]
     fragments=[]
     for paragraph in original.find_all('p'):
@@ -185,7 +187,7 @@ def acquire(book):
     base=HERE/book['id']/'sources'
     metadata=base/'sandars-extraction.json'
     pdf=base/'sandars-eog.pdf'
-    if not pdf.is_file():raise ValueError('Restore the supplied eog.pdf as sources/sandars-eog.pdf')
+    if not data_exists(pdf):raise ValueError('Restore the supplied eog.pdf as sources/sandars-eog.pdf')
     extraction=read_json(metadata,{})
     if extraction.get('pdf_sha256')!=digest(pdf):
         text=subprocess.check_output(['pdftotext','-layout',str(pdf),'-'],text=True)
@@ -193,14 +195,14 @@ def acquire(book):
         write(base/'sandars-eog.txt',text)
         write(metadata,dict(pdf_sha256=digest(pdf),text_sha256=digest(base/'sandars-eog.txt'),method='pdftotext -layout; no OCR'))
     inputs=[base/name for name in ('sandars-eog.pdf','sandars-eog.txt','ebl-edition.json','cuneiform.json',
-        'etcsl-death-composite.html','etcsl-death-translation.html','sandars-extraction.json')]+sorted(base.glob('old-babylonian-*.json'))
-    if not all(path.is_file() for path in inputs):
+        'etcsl-death-composite.html','etcsl-death-translation.html','sandars-extraction.json')]+data_glob(base, 'old-babylonian-*.json')
+    if not all(data_exists(path) for path in inputs):
         raise ValueError('Sandars sources missing; restore the captured eog.pdf and concordance witnesses')
     cached=read_json(base/'sandars-concordance.json',{})
     if (cached.get('concordance_recipe_sha256')==digest(Path(__file__)) and
             cached.get('sources')==[dict(path=str(p.relative_to(base.parent)),sha256=digest(p)) for p in inputs]):
         return cached
-    chapters=sections((base/'sandars-eog.txt').read_text())
+    chapters=sections(read_text(base/'sandars-eog.txt'))
     lines=source_lines(base);death=death_sources(base)
     plans=[]
     for chapter in chapters:

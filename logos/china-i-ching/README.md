@@ -7,7 +7,7 @@
 - 🟢 Structure: 64 hexagrams plus appendices; judgment, line statements and commentary.
 - 🟢 Text: 1,649 editorial passages, 1,649 paired passages, 69 chapters/sections.
 - 🟢 Import: All 64 hexagrams and Ten Wings. Judgment and six-line matches are explicit; Tuan, Xiang and Wenyan stay with their hexagrams. The five independent appendix sections use monotonic draft passage concordances. Base lines and commentaries are grouped by layer; the interleaved small Xiang is matched once per comment. Legge’s modern editorial apparatus remains in the source capture.
-- 🟢 TeX: `\Verse` blocks; 1 deterministic print volume(s), split only between chapters; see `volumes.json`.
+- 🟢 TeX: `\Verse` blocks; 1 deterministic print volume(s), split only between chapters; see `volumes.json.gz`.
 - ⚪ Reading PDFs: 0/2 validated build targets.
 - ⚪ EPUBs (EPUBCheck): 0/2 validated build targets.
 - ⚪ KDP monochrome paperback and color hardcover: 0/2 validated build targets.
@@ -16,7 +16,7 @@
 - 🟢 Passage review: mean 30.41 English words; original source references retained separately from automatic chapter-local verse numbers.
 - 🟢 Shared We-style verse columns: English left, original right; black text with red commentary. Monochrome uses slanted English and upright black commentary.
 - 🟢 The final TeX argument is editable commentary; normalization preserves it and EPUB reads it. Empty slots contain two newlines.
-- ⚪ Editorial review: 774 draft passage boundaries. Similarity scores are diagnostics, not measured accuracy. See `alignment-review.csv`.
+- ⚪ Editorial review: 774 draft passage boundaries. Similarity scores are diagnostics, not measured accuracy. See `alignment-review.csv.gz`.
 - ⚪ Final visual proof, translation/boundary corrections, and comparison with the publisher’s current cover template remain editorial release work. Local build validation does not upload anything.
 
 English: [James Legge (1882)](https://tianmu.org/good-work-library/confucian/general-texts/the-i-ching-james-legge).

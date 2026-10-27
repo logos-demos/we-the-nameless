@@ -6,7 +6,7 @@
 - 🟢 Structure: 120 chapters in the received edition; first 80 have distinct authorship history.
 - 🟢 Text: 29,421 editorial passages, 29,421 paired passages, 120 chapters/sections.
 - 🟢 Import: All 120 chapters. Joly 1–56: Gutenberg errata removed from the story and explicit, uniquely identifiable errata applied. Bonsall 57–120: physical scan prefixes reattached to the preceding chapter before alignment; raw OCR and exact boundary offsets retained. Chinese separator markup removed. Complete cleaned chapter streams conserved through a new clause-level multilingual concordance. 2919 recorded repairs to recurrent OCR spellings; ambiguous words and names remain for review. Bonsall OCR still requires proofreading; it is not a verified modern transcription.
-- 🟢 TeX: `\Verse` blocks; 14 deterministic print volume(s), split only between chapters; see `volumes.json`.
+- 🟢 TeX: `\Verse` blocks; 14 deterministic print volume(s), split only between chapters; see `volumes.json.gz`.
 - ⚪ Reading PDFs: 0/2 validated build targets.
 - ⚪ EPUBs (EPUBCheck): 0/2 validated build targets.
 - ⚪ KDP monochrome paperback and color hardcover: 0/2 validated build targets.
@@ -15,7 +15,7 @@
 - 🟢 Passage review: mean 31.88 English words; original source references retained separately from automatic chapter-local verse numbers.
 - 🟢 Shared We-style verse columns: English left, original right; black text with red commentary. Monochrome uses slanted English and upright black commentary.
 - 🟢 The final TeX argument is editable commentary; normalization preserves it and EPUB reads it. Empty slots contain two newlines.
-- ⚪ Editorial review: 29,421 draft passage boundaries. Similarity scores are diagnostics, not measured accuracy. See `alignment-review.csv`.
+- ⚪ Editorial review: 29,421 draft passage boundaries. Similarity scores are diagnostics, not measured accuracy. See `alignment-review.csv.gz`.
 - ⚪ OCR and the upstream passage alignment need human proofreading; draft status does not omit the work.
 - ⚪ Final visual proof, translation/boundary corrections, and comparison with the publisher’s current cover template remain editorial release work. Local build validation does not upload anything.
 

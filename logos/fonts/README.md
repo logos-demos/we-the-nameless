@@ -1,8 +1,8 @@
 # Shared edition fonts
 
-- `NotoSansBrahmi-Regular.ttf`: [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notosansbrahmi), [OFL-Brahmi.txt](OFL-Brahmi.txt).
-- `NotoSansCuneiform-Regular.ttf`: [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notosanscuneiform), [OFL-Cuneiform.txt](OFL-Cuneiform.txt).
-- `NotoSerifCJKtc-Regular.otf`: [Noto CJK](https://github.com/notofonts/noto-cjk/tree/main/Serif/OTF/TraditionalChinese), [OFL-CJK.txt](OFL-CJK.txt). This static face avoids the LuaTeX-ja failure observed with the system variable collection.
+- `NotoSansBrahmi-Regular.ttf`: [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notosansbrahmi), [OFL-Brahmi.txt.gz](OFL-Brahmi.txt.gz).
+- `NotoSansCuneiform-Regular.ttf`: [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notosanscuneiform), [OFL-Cuneiform.txt.gz](OFL-Cuneiform.txt.gz).
+- `NotoSerifCJKtc-Regular.otf`: [Noto CJK](https://github.com/notofonts/noto-cjk/tree/main/Serif/OTF/TraditionalChinese), [OFL-CJK.txt.gz](OFL-CJK.txt.gz). This static face avoids the LuaTeX-ja failure observed with the system variable collection.
 
 The shared interior supplies `\brahmi{…}` and `\cuneiform{…}`. Brahmi is a modern mechanical transliteration; `ot-devanagari/` preserves the source script. Unmapped Devanagari marks retain a fallback glyph. Cuneiform renders a named manuscript alongside the normalized Akkadian composite, with unavailable signs shown as `x`.
 

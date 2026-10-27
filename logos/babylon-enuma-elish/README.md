@@ -6,7 +6,7 @@
 - 🟢 Structure: 7 tablets; original eBL line labels, including insertions and damaged text.
 - 🟢 Text: 394 editorial passages, 394 paired passages, 7 chapters/sections.
 - 🟢 Import: All 7 tablets, using eBL reconstructions and attached English. Original eBL labels (including primes, insertions and lacunae) are displayed; numeric file ordinals do not replace them. Cuneiform, where available, is a normalized rendering of the most legible attached manuscript, identified per passage; it is not the composite reconstruction.
-- 🟢 TeX: `\Verse` blocks; 1 deterministic print volume(s), split only between chapters; see `volumes.json`.
+- 🟢 TeX: `\Verse` blocks; 1 deterministic print volume(s), split only between chapters; see `volumes.json.gz`.
 - ⚪ Reading PDFs: 0/2 validated build targets.
 - ⚪ EPUBs (EPUBCheck): 0/2 validated build targets.
 - ⚪ KDP monochrome paperback and color hardcover: 0/2 validated build targets.

@@ -5,6 +5,8 @@ exact physical-file offsets are captured separately for repeatable review.
 """
 from collections import Counter
 from pathlib import Path
+from storage import data_exists, data_glob, read_text
+
 import re
 import unicodedata
 
@@ -72,7 +74,7 @@ def capture(book):
     # PG's errata are an apparatus, and explicitly identify their correction.
     errata=[]
     for path in paths[1:]:
-        for match in re.finditer(r'(?m)^\s*([IVXLC]+)\s+(?:page|"|\d)[^\n]*?:\s*([^\n]+?)\s+_not_\s*([^\n]+)',path.read_text()):
+        for match in re.finditer(r'(?m)^\s*([IVXLC]+)\s+(?:page|"|\d)[^\n]*?:\s*([^\n]+?)\s+_not_\s*([^\n]+)',read_text(path)):
             chapter=f'{roman_number(match[1]):03}';right,wrong=match[2].strip(),match[3].strip()
             if '\n' in wrong or not right or not wrong:continue
             text=english.get(chapter,'')
@@ -81,7 +83,7 @@ def capture(book):
             if len(re.findall(pattern,text))==1:
                 english[chapter]=re.sub(pattern,lambda _:right,text)
                 errata.append(dict(chapter=chapter,before=wrong,after=right,source=path.name+' errata'))
-    raw={n:(base/'bonsall'/f'{n:03}.txt').read_text() for n in range(57,121)}
+    raw={n:read_text(base/'bonsall'/f'{n:03}.txt') for n in range(57,121)}
     boundaries={n:chapter_boundary(text,n) for n,text in raw.items()}
     offsets={str(n):dict(file=f'bonsall/{n:03}.txt',sha256=digest(base/'bonsall'/f'{n:03}.txt'),
         start=offset,marker=raw[n][offset:offset+90]) for n,offset in boundaries.items()}
@@ -105,14 +107,14 @@ def acquire(book):
     capture_path=base/'dream-reviewed-chapters.json'
     captured=read_json(capture_path,{})
     if captured.get('recipe_sha256')==digest(Path(__file__)) and captured.get('inputs') and all(
-            (base/s['path']).is_file() and digest(base/s['path'])==s['sha256'] for s in captured['inputs']):
+            data_exists(base/s['path']) and digest(base/s['path'])==s['sha256'] for s in captured['inputs']):
         originals,english=captured['originals'],captured['english']
-        paths=[base/name for name in ('dream-chinese.txt','dream-joly-1.txt','dream-joly-2.txt')]+sorted((base/'bonsall').glob('*.txt'))
+        paths=[base/name for name in ('dream-chinese.txt','dream-joly-1.txt','dream-joly-2.txt')]+data_glob(base/'bonsall', '*.txt')
     else:
         originals,english,paths,_,_=capture(book)
     corrections=base/'dream-ocr-corrections.json'
     repair_counts=Counter()
-    if corrections.exists():
+    if data_exists(corrections):
         replacements=read_json(corrections)['replacements']
         for key,text in english.items():
             if int(key)>=57:

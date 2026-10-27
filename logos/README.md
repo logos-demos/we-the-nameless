@@ -2,7 +2,7 @@
 
 Twelve bilingual draft editions with captured sources, paired text, TeX, reflowable EPUBs, front covers, and KDP/Lulu publication packages. Interiors follow We The Nameless: English left, original right, both black; commentary underneath in We’s `\aB` red (RGB 130/0/0). Monochrome uses slanted English and upright black commentary in the same FreeSerif family.
 
-These are **captured-source draft editions**. The revised text/layout has not been built into actual books; existing PDFs/EPUBs belong to the previous edition. OCR, inferred passage boundaries, and final visual/platform-template proofing remain editorial work. Each edition README records its exceptions with 🟢 / 🔴 / ⚪. [ARTIFACTS.md](ARTIFACTS.md) preserves the historical output inventory; [source-review.json](source-review.json) records the three review rounds and current source checks.
+These are **captured-source draft editions**. The revised text/layout has not been built into actual books; existing PDFs/EPUBs belong to the previous edition. OCR, inferred passage boundaries, and final visual/platform-template proofing remain editorial work. Each edition README records its exceptions with 🟢 / 🔴 / ⚪. [ARTIFACTS.md](ARTIFACTS.md) preserves the historical output inventory; [source-review.json.gz](source-review.json.gz) records the three review rounds and current source checks.
 
 | Edition | Make alias | Paired blocks | Print volumes | English |
 | --- | --- | ---: | ---: | --- |
@@ -46,18 +46,22 @@ make -C logos gilgamesh-plan          # resolve print paths/settings without bui
 
 Every full directory name is also an alias. Civilization aliases are `babylon`, `china`, `india`, `greece`, `rome`, and `england`; they accept the same suffixes. Inside an edition directory, use `make pdf`, `make ebook`, `make kdp`, `make lulu`, etc. Reading PDF/EPUB have independent `-bw` variants. **Every paperback is monochrome and every hardcover is color**, including legacy print targets named `hardcover-bw`. A suite contains eight distinct formats. `PRINT_PLAN=1` resolves a print target without writing artifacts.
 
+Pipeline JSON, JSONL, CSV, TSV, XML, HTML, source text/Markdown, and build logs are stored as `.gz`. All targets accept compressed inputs, including `--corpus FILE.gz`; legacy plain inputs remain readable. Recorded paths keep their logical names (for example, `sources/itihasa.json`) and SHA-256 hashes cover **decompressed bytes**, preserving existing normalization markers and render caches. TeX, editable chapter Markdown, fonts, SQLite databases, PDFs and EPUBs retain their native formats. Real Git checkouts in `src/` and the LuaTeX cache remain under their tools’ control; builds use the compressed frozen captures in `sources/`.
+
+New pipeline writes compress data atomically. External TeX logs are compressed after each engine run, including failures. The one-time existing-data conversion is `python3 logos/storage.py` from the repository root: it uses `pigz`, checks every decompressed hash before removing its original, preserves timestamps/permissions, and can be rerun safely. Ordinary targets do not run this migration. `pigz` is needed only for migration; normal targets use Python’s gzip support.
+
 Each edition contains:
 
 ```text
 src/<repository-name>/              real Git checkouts; ignored by Git
 sources/                           frozen inputs, URLs, SHA-256 inventories, repository registry
-corpus.json                        authoritative normalized text and alignment evidence
+corpus.json.gz                     authoritative normalized text and alignment evidence
 ot/<division>/<chapter>.md         original, reference<TAB>text
 nt/<division>/<chapter>.md         corresponding English
 tex/<division>/<chapter>.tex       three-argument Verse blocks; editable commentary
 ot-devanagari/                     preserved Sanskrit source beside modern Brahmi output
-alignment-review.csv               draft-boundary diagnostics and excerpts
-volumes.json, volumes/*.tex        balanced print plan; cuts only between source chapters
+alignment-review.csv.gz            draft-boundary diagnostics and excerpts
+volumes.json.gz, volumes/*.tex      balanced print plan; cuts only between source chapters
 master.tex, book.tex, edition.tex   edition settings and minimal translation credit
 cover.tex, Makefile                local entry points
 master.pdf, master-bw.pdf           whole-work reading PDFs, with navigation
@@ -70,7 +74,7 @@ build/                             reproducible intermediates, notes pages, supe
 
 Source checkouts now use `src/<repo>/`, including supplemental repositories. `src/itihasa-original/` identifies the ordered `gh-pages` branch; Itihāsa’s default branch contains randomized training splits and must not be used as narrative order. Source registries record commits and sparse patterns. `make fetch` restores requested and additional checkouts, preserves existing working trees, and never pulls or executes upstream scrapers. Building an existing edition uses the versioned source captures and does not require GitHub or the alignment model.
 
-Edition metadata lives in `catalog.json`; `python3 logos/logos.py scaffold` refreshes the derived settings and translation credit without building. For text corrections, edit `corpus.json`, then run `make normalize` in the book directory. Original/English generated text remains protected by hashes. The final TeX argument is editable commentary: normalization preserves it, and EPUB converts it with Pandoc. Regrouping that would discard an authored comment stops for reconciliation. `make import` re-runs the adapter against frozen inputs, using a concordance cache only when its inputs and recipe match. New semantic concordances require [requirements-alignment.txt](requirements-alignment.txt); the model revision is pinned in `alignment.py`. Similarity scores are review diagnostics, not measured accuracy percentages.
+Edition metadata lives in `catalog.json.gz`; `python3 logos/logos.py scaffold` refreshes the derived settings and translation credit without building. For text corrections, decompress `corpus.json.gz` to a working JSON file, edit it, and run `python3 ../logos.py normalize BOOK --corpus FILE` from the book directory (using its alias for `BOOK`). The input may be plain JSON or gzip. `make normalize` reuses the current compressed corpus. Original/English generated text remains protected by hashes. The final TeX argument is editable commentary: normalization preserves it, and EPUB converts it with Pandoc. Regrouping that would discard an authored comment stops for reconciliation. `make import` re-runs the adapter against frozen inputs, using a concordance cache only when its inputs and recipe match. New semantic concordances require [requirements-alignment.txt](requirements-alignment.txt); the model revision is pinned in `alignment.py`. Similarity scores are review diagnostics, not measured accuracy percentages.
 
 `\Chapter{...}` resets the automatic verse counter. `\Verse` now has three arguments, preserving We’s original/English/commentary order; no verse number is supplied:
 
@@ -87,7 +91,7 @@ Edition metadata lives in `catalog.json`; `python3 logos/logos.py scaffold` refr
 }
 ```
 
-The empty final slot contains two newlines. Add ordinary TeX prose there; `\aB{...}` also works. `editable-tex.json` records the generated body separately from commentary. Displayed verse numbers are chapter-local editorial numbers. Ancient labels and passage evidence remain in `source_references`, source spans, TeX source comments, and `alignment-review.csv`.
+The empty final slot contains two newlines. Add ordinary TeX prose there; `\aB{...}` also works. `editable-tex.json.gz` records the generated body separately from commentary. Displayed verse numbers are chapter-local editorial numbers. Ancient labels and passage evidence remain in `source_references`, source spans, TeX source comments, and `alignment-review.csv.gz`.
 
 Genesis/Exodus average about 24/26 English words per verse. The review joins short paired fragments and subdivides oversized draft spans inside known source boundaries. Most revised editions average about 24–34 words. Explicit I Ching lines stay distinct, and transmitted Sanskrit pairs remain intact where subdivision would weaken the evidence. Very long passages can continue across pages in parallel columns. Source streams are checked for dropped or duplicated text after separately recorded capture corrections.
 

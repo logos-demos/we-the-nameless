@@ -174,7 +174,7 @@ def main(argv=None):
     parser.add_argument('--plan', action='store_true')
     parser.add_argument('--allow-partial', action='store_true')
     parser.add_argument('--monochrome', action='store_true', help='Slanted black English, upright black commentary; grayscale cover. Print ink follows binding.')
-    parser.add_argument('--corpus', help='Reviewed schema=1 corpus to import; never infers alignment')
+    parser.add_argument('--corpus', help='Reviewed schema=1 JSON or JSON.gz corpus to import; never infers alignment')
     args = parser.parse_args(argv)
     if args.action == 'scaffold':
         scaffold()

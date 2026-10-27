@@ -5,6 +5,9 @@ import json
 from pathlib import Path
 import time
 import requests
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from storage import data_exists, read_json, write
 
 ROOT=Path(__file__).resolve().parents[1]
 ROMAN=('I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII')
@@ -13,9 +16,9 @@ ROMAN=('I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII')
 def fetch(task):
     book,index,name=task
     path=ROOT/book/'sources'/f'ebl-{name}.json'
-    if path.exists():
+    if data_exists(path):
         try:
-            if 'lines' in json.loads(path.read_text()):return
+            if 'lines' in read_json(path):return
         except (ValueError,OSError):pass
     url=f'https://www.ebl.lmu.de/api/texts/L/1/{index}/chapters/Standard%20Babylonian/{name}/display'
     error=None
@@ -25,9 +28,7 @@ def fetch(task):
             response.raise_for_status()
             data=response.json()
             if 'lines' not in data:raise ValueError('Chapter response lacks lines')
-            temporary=path.with_suffix('.json.download')
-            temporary.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
-            temporary.replace(path)
+            write(path,data)
             print(book,name,len(data['lines']),'source entries',flush=True)
             return
         except (requests.RequestException,ValueError) as failure:

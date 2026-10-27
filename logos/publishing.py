@@ -18,6 +18,8 @@ import uuid
 import xml.etree.ElementTree as ET
 import zipfile
 
+from storage import compress_file, data_exists, read_bytes, read_text, stored_path
+
 from pipeline import HERE, ROOT, read_json, validate, write, digest, check_generated, edition_identity
 
 sys.path.insert(0, str(ROOT / 'bin'))
@@ -47,7 +49,7 @@ def latex_base(book, legacy=False):
     if not legacy:
         inputs += [directory/name for name in sorted(read_json(directory/'generated.json',{})) if name.endswith('.tex')]
     inputs += sorted((HERE/'shared').glob('*.tex'))+sorted((HERE/'fonts').glob('*tf'))+[ROOT/'ld-logo.tex']
-    return ''.join(digest(path) for path in inputs if path.is_file())
+    return ''.join(digest(path) for path in inputs if data_exists(path))
 
 
 def latex(book, source, work, prefix=''):
@@ -63,9 +65,9 @@ def latex(book, source, work, prefix=''):
     identity = hashlib.sha256((prefix+source+base+dimension_hash).encode()).hexdigest()
     stamp = work / 'identity.txt'
     checksum=work/'output.sha256'
-    if stamp.exists() and (work/'output.pdf').exists():
-        previous=stamp.read_text()
-        if previous==identity and checksum.exists() and checksum.read_text().strip()==digest(work/'output.pdf'):
+    if data_exists(stamp) and data_exists(work/'output.pdf'):
+        previous=read_text(stamp)
+        if previous==identity and data_exists(checksum) and read_text(checksum).strip()==digest(work/'output.pdf'):
             return work/'output.pdf'
         # Adopt an older validated render only when its exact invocation and
         # the published TeX and bundled fonts still match. Archive-only corrections
@@ -74,24 +76,29 @@ def latex(book, source, work, prefix=''):
         candidates += [r['legacy'] for r in read_json(directory/'build/latex-migrations.json',[]) if r['published']==base]
         valid_old=any(previous==hashlib.sha256((prefix+source+old+dimension_hash).encode()).hexdigest() for old in candidates)
         log_path=work/'output.log'
-        log=log_path.read_text(errors='replace') if log_path.exists() else ''
+        log=read_text(log_path, errors='replace') if data_exists(log_path) else ''
         if valid_old and 'Output written on' in log and 'Missing character:' not in log and not re.search(r'Overfull \\[hv]box',log):
             write(stamp,identity);write(checksum,digest(work/'output.pdf')+'\n')
             return work/'output.pdf'
     # Interiors have no cross-references or table of contents. Covers use TikZ
     # remembered positions and need the second pass.
     passes = 1 if r'\def\LogosIncludeCover{0}' in prefix else 2
-    stamp.unlink(missing_ok=True)
+    stored_path(stamp).unlink(missing_ok=True)
     for _ in range(passes):
         args = ['lualatex', '-interaction=nonstopmode', '-halt-on-error', '-file-line-error',
              '-recorder', '-output-directory=' + str(work), '-jobname=output',
              prefix + r'\input{' + source + '}']
-        with (work / 'engine.txt').open('w') as output:
-            result = subprocess.run(args, cwd=directory, env=environment, stdout=output, stderr=subprocess.STDOUT)
+        try:
+            with (work / 'engine.txt').open('w') as output:
+                result = subprocess.run(args, cwd=directory, env=environment, stdout=output, stderr=subprocess.STDOUT)
+        finally:
+            for pattern in ('*.txt', '*.log', '*.fls'):
+                for path in work.glob(pattern):
+                    compress_file(path)
         if result.returncode:
-            tail = '\n'.join((work / 'engine.txt').read_text(errors='replace').splitlines()[-25:])
+            tail = '\n'.join(read_text(work / 'engine.txt', errors='replace').splitlines()[-25:])
             raise ValueError('TeX failed in ' + str(work) + '\n' + tail)
-    log = (work / 'output.log').read_text(errors='replace')
+    log = read_text(work / 'output.log', errors='replace')
     if 'Missing character:' in log or re.search(r'Overfull \\[hv]box', log):
         raise ValueError('Missing glyphs or overfull boxes in ' + str(work / 'output.log'))
     write(stamp, identity)
@@ -172,7 +179,7 @@ def interior(book, volume, trim='7x10', monochrome=False, minimum=0):
         target = result.with_name(result.stem + '-bw.pdf')
         stamp = target.with_suffix('.sha256')
         source_hash = digest(result)
-        if not target.exists() or not stamp.exists() or stamp.read_text().strip() != source_hash:
+        if not data_exists(target) or not data_exists(stamp) or read_text(stamp).strip() != source_hash:
             monochrome_pdf(result, target)
             write(stamp, source_hash + '\n')
         result = target
@@ -271,7 +278,7 @@ def vectorize(source, target):
     # a temporary output so a failed conversion preserves a previous artifact.
     target.parent.mkdir(parents=True, exist_ok=True)
     cache = HERE / '.cache/outlined' / (digest(source) + '.pdf')
-    if cache.exists():
+    if data_exists(cache):
         copy_atomic(cache, target)
         return
     with tempfile.TemporaryDirectory(dir=target.parent) as staging:
@@ -360,7 +367,7 @@ def print_book(book, action, plan_only=False, allow_partial=False):
             if not report or report.get('edition_sha256') != edition_identity(book):
                 raise ValueError('Publication report absent or stale: ' + str(path))
             for name, checksum in report.get('files', {}).items():
-                if not (output/name).exists() or digest(output/name) != checksum:
+                if not data_exists(output/name) or digest(output/name) != checksum:
                     raise ValueError('Publication file changed: ' + name)
             return report
         if profile['stage'] == 'check':
@@ -428,7 +435,7 @@ def archive_incompatible_prints(book, provider):
     directory=HERE/book['id']
     for path in (directory/'pub'/provider).glob('*'):
         match=re.search(r'-(paperback|hardcover)-(7x10|8\.25x11)(-bw)?-',path.name)
-        if match and path.is_file() and bool(match[3])!=(match[1]=='paperback'):
+        if match and data_exists(path) and bool(match[3])!=(match[1]=='paperback'):
             target=directory/'build/superseded'/digest(path)[:12]/path.relative_to(directory)
             target.parent.mkdir(parents=True,exist_ok=True)
             path.replace(target)
@@ -592,7 +599,7 @@ def ebook(book, release=False, allow_partial=False, monochrome=False):
     work.mkdir(parents=True, exist_ok=True)
     run(['pdftocairo', '-jpeg', '-singlefile', '-scale-to', '2560', cover_pdf, work / 'cover'], ROOT)
     from verses import comments
-    files = epub_files(book, corpus, (work / 'cover.jpg').read_bytes(), monochrome, comments(directory))
+    files = epub_files(book, corpus, read_bytes(work / 'cover.jpg'), monochrome, comments(directory))
     from fontTools.ttLib import TTFont
     def cmap(spec):
         if spec.get('font_path'):
@@ -655,7 +662,7 @@ def suite(book):
     for pattern in ('pdf/*.pdf','pub/*/*'):
         for path in directory.glob(pattern):
             match=re.search(r'-volume-(\d+)',path.name)
-            if match and (len(volumes)==1 or int(match[1])>len(volumes)) and path.is_file():
+            if match and (len(volumes)==1 or int(match[1])>len(volumes)) and data_exists(path):
                 destination=directory/'build/superseded'/digest(path)[:12]/path.relative_to(directory)
                 destination.parent.mkdir(parents=True,exist_ok=True)
                 path.replace(destination)

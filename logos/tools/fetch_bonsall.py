@@ -5,10 +5,11 @@ LOGOS=pathlib.Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0,str(LOGOS))
 from pipeline import locked, write
+from storage import data_exists, read_text
 root=LOGOS/'china-dream-of-the-red-chamber/sources/bonsall';root.mkdir(exist_ok=True)
 def work(n):
  stem=root/f'{n:03}';out=stem.with_suffix('.txt');pdf=stem.with_suffix('.pdf');url=f'https://web.archive.org/web/20120621042836id_/http://lib.hku.hk/bonsall/hongloumeng/{n}.pdf'
- if out.exists() and out.stat().st_size>3000:return
+ if data_exists(out) and len(read_text(out))>3000:return
  for attempt in range(4):
   try:
    if not pdf.exists():

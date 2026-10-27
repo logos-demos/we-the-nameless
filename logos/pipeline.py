@@ -18,9 +18,11 @@ import tempfile
 import unicodedata
 import xml.etree.ElementTree as ET
 
+from storage import data_exists, digest, logical_path, open_data, read_bytes, read_json, read_text, stored_path, write
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-CATALOG = json.loads((HERE / 'catalog.json').read_text())
+CATALOG = read_json(HERE / 'catalog.json')
 GITA_COUNTS = (47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 35, 27, 20, 24, 28, 78)
 
 
@@ -31,33 +33,11 @@ def books(name='all'):
     return selected
 
 
-def read_json(path, default=None):
-    return json.loads(path.read_text()) if path.exists() else default
-
-
-def write(path, value):
-    """Publish a complete UTF-8 file atomically; a failed write leaves its predecessor intact."""
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    data = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, indent=2) + '\n'
-    fd, temp = tempfile.mkstemp(dir=path.parent, prefix='.' + path.name + '-')
-    try:
-        with os.fdopen(fd, 'w', encoding='utf-8', newline='\n') as stream:
-            stream.write(data)
-        os.replace(temp, path)
-    finally:
-        Path(temp).unlink(missing_ok=True)
-
-
 @contextlib.contextmanager
 def locked(directory):
     with (directory / '.logos.lock').open('a') as stream:
         fcntl.flock(stream, fcntl.LOCK_EX)
         yield
-
-
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def edition_identity(book):
@@ -66,29 +46,29 @@ def edition_identity(book):
     inputs = [directory/name for name in ('corpus.json','generated.json','book.tex','edition.tex','master.tex','cover.tex')]
     inputs += sorted((HERE/'shared').glob('*.tex')) + sorted((HERE/'fonts').glob('*tf'))
     inputs += sorted((directory/'tex').rglob('*.tex'))
-    inputs += [HERE/name for name in ('pipeline.py','publishing.py','verses.py')]
+    inputs += [HERE/name for name in ('pipeline.py','publishing.py','verses.py','storage.py')]
     inputs += [ROOT/'ld-logo.tex',ROOT/'bin/kdp_cover_geometry.py',ROOT/'bin/lulu_cover_geometry.py']
-    return hashlib.sha256((json.dumps(book,sort_keys=True,ensure_ascii=False)+''.join(digest(p) for p in inputs if p.is_file())).encode()).hexdigest()
+    return hashlib.sha256((json.dumps(book,sort_keys=True,ensure_ascii=False)+''.join(digest(p) for p in inputs if data_exists(p))).encode()).hexdigest()
 
 
 def check_generated(book):
     directory = HERE / book['id']
     corpus = read_json(directory / 'corpus.json', {})
     marker = directory / 'normalized-corpus.sha256'
-    if not marker.exists() or marker.read_text().strip() != digest(directory / 'corpus.json'):
+    if not data_exists(marker) or read_text(marker).strip() != digest(directory / 'corpus.json'):
         raise ValueError('corpus.json changed after normalization; run make normalize')
     generated = read_json(directory / 'generated.json', {})
     from verses import body_hash
     editable = read_json(directory / 'editable-tex.json', {})
     def matches(path, checksum):
         file = directory / path
-        return file.exists() and (digest(file) == checksum or
-            path in editable and body_hash(file.read_text()) == editable[path]['body_sha256'])
+        return data_exists(file) and (digest(file) == checksum or
+            path in editable and body_hash(read_text(file)) == editable[path]['body_sha256'])
     if not generated or any(not matches(path, checksum) for path, checksum in generated.items()):
         raise ValueError('Generated text is absent or changed; run make normalize before building')
     for source in corpus.get('sources', []):
         path = directory / source['path']
-        if not path.resolve().is_relative_to(directory.resolve()) or not path.is_file() or digest(path) != source['sha256']:
+        if not path.resolve().is_relative_to(directory.resolve()) or not data_exists(path) or digest(path) != source['sha256']:
             raise ValueError('Captured source changed or is missing: ' + source['path'] + '; review and re-import it')
 
 
@@ -247,7 +227,7 @@ def fetch_repositories(book):
             result.update(status='cloned',commit=subprocess.check_output(['git','-C',str(target),'rev-parse','HEAD'],text=True).strip(),
                           branch=subprocess.check_output(['git','-C',str(target),'branch','--show-current'],text=True).strip())
             sparse=target/'.git/info/sparse-checkout'
-            if sparse.exists():result['sparse_patterns']=sparse.read_text()
+            if sparse.exists():result['sparse_patterns']=read_text(sparse)
             result.pop('error',None)
         except (ValueError,OSError,subprocess.SubprocessError) as error:
             result.update(status='blocked',error=str(error));errors.append(str(error))
@@ -307,7 +287,7 @@ class EnumaParser(HTMLParser):
 
 def enuma(path):
     parser = EnumaParser()
-    parser.feed(path.read_text())
+    parser.feed(read_text(path))
     if not parser.records:
         raise ValueError('No explicitly paired Enuma lines found')
     tablets = sorted({r['chapter'] for r in parser.records})
@@ -316,7 +296,11 @@ def enuma(path):
 
 
 def gita(path, supplement=None):
-    rows = read_json(path) if path.suffix == '.json' else list(csv.DictReader(path.open(encoding='utf-8-sig', newline='')))
+    if logical_path(path).suffix == '.json':
+        rows = read_json(path)
+    else:
+        with open_data(path, encoding='utf-8-sig', newline='') as stream:
+            rows = list(csv.DictReader(stream))
     if not isinstance(rows, list):
         raise ValueError('Gita dataset must be a JSON array or CSV table')
     if supplement:
@@ -367,7 +351,7 @@ def iching(path):
 
 
 def iching_complete(path):
-    text = path.read_text().split('*** END OF THE PROJECT GUTENBERG EBOOK', 1)[0]
+    text = read_text(path).split('*** END OF THE PROJECT GUTENBERG EBOOK', 1)[0]
     wings = re.search(r'^《易經﹒繫辭上傳》\s*$', text, re.M)
     if not wings:
         raise ValueError('I Ching: cannot find the boundary between hexagrams and appendices')
@@ -394,7 +378,7 @@ def iching_complete(path):
 
 
 def beowulf(path):
-    text = path.read_text()
+    text = read_text(path)
     headings = list(re.finditer(r'^(\d+-\d+)\s*$', text, re.M))
     records = []
     for index, heading in enumerate(headings):
@@ -413,7 +397,7 @@ def beowulf(path):
 
 
 def gilgamesh(book, path):
-    text = path.read_text().split('You can’t perform that action at this time.', 1)[0]
+    text = read_text(path).split('You can’t perform that action at this time.', 1)[0]
     footnotes = re.search(r'^## Footnotes\s*$', text, re.M)
     notes = text[footnotes.start():] if footnotes else None
     text = text[:footnotes.start()] if footnotes else text
@@ -436,7 +420,7 @@ def gilgamesh(book, path):
 
 def section_text(path, pattern, expected, remove_toc=False):
     """Preserve complete chapters, not invented source/translation sentences."""
-    text = path.read_text()
+    text = read_text(path)
     if '*** END OF THE PROJECT GUTENBERG EBOOK' in text:
         text = text.split('*** END OF THE PROJECT GUTENBERG EBOOK', 1)[0]
     matches = list(re.finditer(pattern, text, re.M))
@@ -493,7 +477,7 @@ def roman_number(value):
 
 
 def dream(book, paths):
-    original = paths[0].read_text().split('*** END OF THE PROJECT GUTENBERG EBOOK', 1)[0]
+    original = read_text(paths[0]).split('*** END OF THE PROJECT GUTENBERG EBOOK', 1)[0]
     headings = list(re.finditer(r'^第([一二三四五六七八九十百零]+)回(?:[ \t\u3000].*)?$', original, re.M))
     filtered = []
     for heading in headings:
@@ -511,7 +495,7 @@ def dream(book, paths):
         for i, m in enumerate(headings)]
     english = []
     for path in paths[1:]:
-        text = path.read_text().split('*** END OF THE PROJECT GUTENBERG EBOOK', 1)[0]
+        text = read_text(path).split('*** END OF THE PROJECT GUTENBERG EBOOK', 1)[0]
         headings = list(re.finditer(r'^CHAPTER ([IVXLCDM]+)\.?\s*$', text, re.M))
         for i, heading in enumerate(headings):
             number = roman_number(heading[1])
@@ -539,7 +523,7 @@ def tei_text(element):
 
 
 def greek(book, original, english):
-    source, translation = ET.parse(original).getroot(), ET.parse(english).getroot()
+    source, translation = ET.fromstring(read_bytes(original)), ET.fromstring(read_bytes(english))
     # Both text witnesses use the same CTS work; never join unrelated editions.
     for root in (source, translation):
         body = root.find('.//' + TEI + 'body')
@@ -782,15 +766,15 @@ def export(book, corpus):
         for relative, checksum in previous.items():
             path = directory / relative
             allowed = allowed_edits.get(relative)
-            if path.exists() and digest(path) != checksum and not (allowed and body_hash(path.read_text()) == allowed['body_sha256']):
+            if data_exists(path) and digest(path) != checksum and not (allowed and body_hash(read_text(path)) == allowed['body_sha256']):
                 raise ValueError(f'Generated file was edited: {relative}; move its edits into corpus.json before normalizing')
         new = {}
         for path in staging.rglob('*'):
-            if path.is_file():
-                relative = str(path.relative_to(staging))
+            if data_exists(path):
+                relative = str(logical_path(path).relative_to(staging))
                 destination = directory / relative
-                if destination.exists() and relative not in previous and destination.read_bytes() != path.read_bytes():
-                    initial_index = relative == 'content.tex' and destination.read_text() == '% No chapters with verified bilingual alignment yet.\n'
+                if data_exists(destination) and relative not in previous and read_bytes(destination) != read_bytes(path):
+                    initial_index = relative == 'content.tex' and read_text(destination) == '% No chapters with verified bilingual alignment yet.\n'
                     if not initial_index:
                         raise ValueError(f'Unmanaged file would be overwritten: {relative}')
                 new[relative] = digest(path)
@@ -799,11 +783,15 @@ def export(book, corpus):
         (directory / 'normalized-corpus.sha256').unlink(missing_ok=True)
         for relative in previous:
             if relative not in new:
-                (directory / relative).unlink(missing_ok=True)
+                stored_path(directory / relative).unlink(missing_ok=True)
         for relative in new:
             destination = directory / relative
             destination.parent.mkdir(parents=True, exist_ok=True)
-            os.replace(staging / relative, destination)
+            source = stored_path(staging / relative)
+            target = destination.with_name(destination.name + '.gz') if source.suffix == '.gz' else destination
+            os.replace(source, target)
+            if target != destination:
+                destination.unlink(missing_ok=True)
         write(directory / 'generated.json', new)
     write(directory / 'corpus.json', corpus)
     write(directory / 'normalized-corpus.sha256', digest(directory / 'corpus.json') + '\n')
@@ -825,7 +813,7 @@ def acquire_local(book):
     if book['civilization'] == 'greece':
         prefix = book['cts']
         paths = [directory / 'sources' / (prefix + '.' + edition + '.xml') for edition in ('perseus-grc2', 'perseus-eng3')]
-        if not all(p.exists() for p in paths):
+        if not all(data_exists(p) for p in paths):
             base = directory / 'src/canonical-greekLit/data/tlg0012' / prefix.split('.')[1]
             paths = [base / (prefix + '.' + edition + '.xml') for edition in ('perseus-grc2', 'perseus-eng3')]
         return greek(book, *paths)
@@ -839,12 +827,12 @@ def acquire_local(book):
     if book['slug'] not in choices:
         raise ValueError('This source needs edition-specific extraction/concordance; see README.md. Import reviewed records with --corpus FILE')
     adapter, candidates = choices[book['slug']]
-    path = next((directory / p for p in candidates if (directory / p).exists()), None)
+    path = next((directory / p for p in candidates if data_exists(directory / p)), None)
     if path is None:
         raise ValueError('Source data unavailable; run make fetch when GitHub shell access is available')
     supplement = directory / 'sources/gita-supplement.json'
     inputs = [path]
-    if adapter == 'gita' and supplement.exists():
+    if adapter == 'gita' and data_exists(supplement):
         rows, complete, note = gita(path, supplement)
         inputs.append(supplement)
     else:
@@ -883,9 +871,9 @@ def readme(book):
     if corpus.get('note'):text += '- 🟢 Import: ' + corpus['note'] + '\n'
     if corpus.get('script_note'):text += '- 🟢 Script: ' + corpus['script_note'] + ' Unmapped source marks retain a Devanagari fallback glyph.\n'
     volumes=read_json(directory/'volumes.json',[])
-    if volumes:text += f"- 🟢 TeX: `\\Verse` blocks; {len(volumes)} deterministic print volume(s), split only between chapters; see `volumes.json`.\n"
+    if volumes:text += f"- 🟢 TeX: `\\Verse` blocks; {len(volumes)} deterministic print volume(s), split only between chapters; see `volumes.json.gz`.\n"
     report=read_json(directory/'build-report.json',{})
-    current=bool(report and (directory/'corpus.json').exists() and report.get('edition_sha256')==edition_identity(book))
+    current=bool(report and data_exists(directory/'corpus.json') and report.get('edition_sha256')==edition_identity(book))
     stages=report.get('stages',{}) if current else {}
     for names,description in [(['pdf','pdf-bw'],'Reading PDFs'),(['ebook','ebook-bw'],'EPUBs (EPUBCheck)'),(['kdp','kdp-hardcover'],'KDP monochrome paperback and color hardcover'),(['lulu','lulu-hardcover'],'Lulu monochrome paperback and color hardcover')]:
         passed=[name for name in names if stages.get(name,{}).get('status')=='passed']
@@ -901,7 +889,7 @@ def readme(book):
     text += '- 🟢 Shared We-style verse columns: English left, original right; black text with red commentary. Monochrome uses slanted English and upright black commentary.\n'
     text += '- 🟢 The final TeX argument is editable commentary; normalization preserves it and EPUB reads it. Empty slots contain two newlines.\n'
     draft=sum(bool(r.get('boundary_review')) for r in corpus.get('records',[]))
-    if draft:text += f"- ⚪ Editorial review: {draft:,} draft passage boundaries. Similarity scores are diagnostics, not measured accuracy. See `alignment-review.csv`.\n"
+    if draft:text += f"- ⚪ Editorial review: {draft:,} draft passage boundaries. Similarity scores are diagnostics, not measured accuracy. See `alignment-review.csv.gz`.\n"
     if book['slug'] in ('ramayana','mahabharata','dream-of-the-red-chamber'):text += '- ⚪ OCR and the upstream passage alignment need human proofreading; draft status does not omit the work.\n'
     if book['civilization']=='babylon':
         signs=sum(bool(r.get('cuneiform')) for r in corpus.get('records',[]))
@@ -914,7 +902,7 @@ def readme(book):
     begin, end = '<!-- logos:status:start -->', '<!-- logos:status:end -->'
     report = begin + '\n' + text.rstrip() + '\n' + end
     path = directory / 'README.md'
-    existing = path.read_text() if path.exists() else ''
+    existing = read_text(path) if data_exists(path) else ''
     if begin in existing and end in existing:
         start, finish = existing.index(begin), existing.index(end) + len(end)
         text = existing[:start] + report + existing[finish:]
