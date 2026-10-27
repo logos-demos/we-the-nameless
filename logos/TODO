@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+lord --verbose << "EOF"
+We need better error messages for 'make normalize', I don't know what the problem is here:
+
+user@world logos $ make normalize
+python3 logos.py normalize all
+babylon-gilgamesh: Generated verse text was edited: tex/01-gilgamesh/00.tex; put original/English corrections in corpus.json
+{"book": "babylon-enuma-elish", "clone": "cloned", "complete": true, "units": 394, "paired": 394, "english_chapters": 0, "chapters": 7}
+{"book": "china-i-ching", "clone": "cloned", "complete": true, "units": 1649, "paired": 1649, "english_chapters": 0, "chapters": 69}
+{"book": "china-art-of-war", "clone": "cloned", "complete": true, "units": 415, "paired": 415, "english_chapters": 0, "chapters": 13}
+{"book": "china-dream-of-the-red-chamber", "clone": "cloned", "complete": true, "units": 29421, "paired": 29421, "english_chapters": 0, "chapters": 120}
+{"book": "india-bhagavad-gita", "clone": "cloned", "complete": true, "units": 606, "paired": 606, "english_chapters": 0, "chapters": 18}
+{"book": "india-ramayana", "clone": "cloned", "complete": true, "units": 16852, "paired": 16852, "english_chapters": 0, "chapters": 642}
+{"book": "india-mahabharata", "clone": "cloned", "complete": true, "units": 69051, "paired": 69051, "english_chapters": 0, "chapters": 2110}
+{"book": "greece-iliad", "clone": "cloned", "complete": true, "units": 5862, "paired": 5862, "english_chapters": 0, "chapters": 24}
+{"book": "greece-odyssey", "clone": "cloned", "complete": true, "units": 4414, "paired": 4414, "english_chapters": 0, "chapters": 24}
+{"book": "rome-aeneid", "clone": "cloned", "complete": true, "units": 3256, "paired": 3256, "english_chapters": 0, "chapters": 12}
+{"book": "england-beowulf", "clone": "cloned", "complete": true, "units": 768, "paired": 768, "english_chapters": 0, "chapters": 43}
+make: *** [Makefile:16: normalize] Error 1
+EOF

@@ -8,9 +8,27 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 import re
+import shlex
 
 
-from storage import data_exists, read_text
+from storage import data_exists, read_text, stored_path
+
+
+def edited_file_message(directory, relative, *, verse=False):
+    display = Path(directory).name / Path(relative)
+    corpus = stored_path(Path(directory) / 'corpus.json')
+    scope = ('Text outside the third (commentary) argument of \\Verse differs '
+             'from the saved normalization checksum.' if verse else
+             'This generated file differs from the saved normalization checksum.')
+    return (f'Normalization stopped to protect changes in {display}.\n'
+            f'  {scope}\n'
+            '  No generated files for this book were replaced.\n'
+            f'  Inspect tracked changes from the logos directory: git diff -- {shlex.quote(str(display))}\n'
+            '  The checksum does not record the previous text; Git may show no diff if the change was committed.\n'
+            f'  Put intended original/English corrections in {corpus}; '
+            'keep commentary in the third \\Verse argument.\n'
+            '  After saving any wanted edits, restore the generated file to its last normalized version '
+            f'and rerun: python3 logos.py normalize {shlex.quote(Path(directory).name)}')
 
 def group(text, position):
     while position < len(text) and text[position].isspace():
@@ -69,7 +87,7 @@ def comments(directory):
     for relative, entry in json.loads(read_text(path)).items():
         text = read_text(directory / relative)
         if body_hash(text) != entry['body_sha256']:
-            raise ValueError('Generated verse text was edited: ' + relative + '; put original/English corrections in corpus.json')
+            raise ValueError(edited_file_message(directory, relative, verse=True))
         rows = parse(text)
         if len(rows) != len(entry['units']):
             raise ValueError('Verse count differs from editable index: ' + relative)

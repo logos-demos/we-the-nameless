@@ -1,8 +1,28 @@
 #!/usr/bin/env bash
 
 lordy --verbose << "EOF"
+PREVIOUS PROMPT:
+
 Rework the build system in the logos/ directory so that all build, pub, and ebook make targets (and other make targets) for all books in logos/ will:
 1. gzip all json and csv and other large files they use or generate
 2. not be confused or fail when they input those .gz files
-3. for now, just this one, when you update the code of the pipeline to make this work, do a one-time pigz run over the files that the code will now expect to be in .gz form so our existing json and csv and so on files can be used in their now newly gzipped form as inputs to the code's make targets without deleting everything and rebuilding rhe world.
+3. for now, just this one, when you update the code of the pipeline to make this work, do a one-time pigz run over the files that the code will now expect to be in .gz form so our existing json and csv and so on files can be used in their now newly gzipped form as inputs to the code's make targets without deleting everything and rebuilding the world.
+
+CURRENT PROMPT:
+
+Still getting this error
+
+Total 10615 (delta 3511), reused 6806 (delta 35), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (3511/3511), completed with 3439 local objects.
+remote: error: Trace: 36bfc93bbb262897c8ace8ed72568dc2cffdb9c5f4b08a29bc5237217ba9590f
+remote: error: See https://gh.io/lfs for more information.
+remote: error: File logos/india-mahabharata/corpus.json is 106.09 MB; this exceeds GitHub's file size limit of 100.00 MB
+remote: error: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.
+To https://github.com/notarealdeveloper/we-the-nameless
+ ! [remote rejected]   master -> master (pre-receive hook declined)
+error: failed to push some refs to 'https://github.com/notarealdeveloper/we-the-nameless'
+
+even though the india-mahabharata file in question doesn't exist in the working tree and the gzipped version is way under 100 MB.
+
+What do? Fix this if you can.
 EOF

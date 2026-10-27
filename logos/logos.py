@@ -188,13 +188,15 @@ def main(argv=None):
     if args.action == 'help':
         help_text(args.book)
         return 0
-    failed = False
+    failed = []
+    succeeded = 0
     for book in books(args.book):
         try:
             perform(args.action, book, args)
+            succeeded += 1
         except (ValueError, OSError, KeyError, TypeError) as error:
             print(f"{book['id']}: {error}", file=sys.stderr)
-            failed = True
+            failed.append(book['id'])
         except Exception as error:
             # subprocess failures should identify the book and preserve the
             # command's own diagnostics, while allowing other books to proceed.
@@ -202,8 +204,11 @@ def main(argv=None):
             if not isinstance(error, subprocess.SubprocessError):
                 raise
             print(f"{book['id']}: {error}", file=sys.stderr)
-            failed = True
-    return int(failed)
+            failed.append(book['id'])
+    if failed:
+        print(f"{args.action}: {succeeded} succeeded; {len(failed)} failed: {', '.join(failed)}. "
+              'See diagnostics above.', file=sys.stderr)
+    return int(bool(failed))
 
 
 if __name__ == '__main__':

@@ -40,6 +40,16 @@ class EditableVerseTests(unittest.TestCase):
             file.write_text(file.read_text().replace('English prose.','Changed original translation.'))
             with self.assertRaisesRegex(ValueError,'Generated text'):
                 p.check_generated(book)
+            before = file.read_text()
+            with self.assertRaises(ValueError) as caught:
+                p.export(book,data)
+            message = str(caught.exception)
+            self.assertIn('fixture/tex/01-work/01.tex', message)
+            self.assertIn('third (commentary) argument', message)
+            self.assertIn('git diff -- fixture/tex/01-work/01.tex', message)
+            self.assertIn('corpus.json.gz', message)
+            self.assertIn('python3 logos.py normalize fixture', message)
+            self.assertEqual(file.read_text(), before)
 
     def test_edited_verse_does_not_silently_accept_regrouping(self):
         with tempfile.TemporaryDirectory() as td,patch.object(p,'HERE',Path(td)):

@@ -663,7 +663,7 @@ def export(book, corpus):
         corpus = brahmi(corpus)
     records = validate(corpus)
     directory = HERE / book['id']
-    from verses import body_hash, comments
+    from verses import body_hash, comments, edited_file_message
     authored = comments(directory)
     editable = {}
     groups = {}
@@ -767,7 +767,7 @@ def export(book, corpus):
             path = directory / relative
             allowed = allowed_edits.get(relative)
             if data_exists(path) and digest(path) != checksum and not (allowed and body_hash(read_text(path)) == allowed['body_sha256']):
-                raise ValueError(f'Generated file was edited: {relative}; move its edits into corpus.json before normalizing')
+                raise ValueError(edited_file_message(directory, relative))
         new = {}
         for path in staging.rglob('*'):
             if data_exists(path):

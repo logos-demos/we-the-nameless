@@ -1,5 +1,7 @@
 """Synthetic fixtures only: never compile or build any real book."""
 import copy
+import contextlib
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -26,6 +28,18 @@ def corpus(*records, complete=False):
 
 
 class TextTests(unittest.TestCase):
+    def test_cli_reports_failed_books_after_continuing(self):
+        selected = [dict(id='broken'), dict(id='healthy')]
+        errors = io.StringIO()
+        with patch.object(logos, 'books', return_value=selected), \
+                patch.object(logos, 'perform', side_effect=[ValueError('Explanation'), None]) as perform, \
+                contextlib.redirect_stderr(errors):
+            result = logos.main(['normalize', 'all'])
+        self.assertEqual(result, 1)
+        self.assertEqual(perform.call_count, 2)
+        self.assertIn('broken: Explanation', errors.getvalue())
+        self.assertIn('normalize: 1 succeeded; 1 failed: broken.', errors.getvalue())
+
     def test_overlap_rejected(self):
         with self.assertRaisesRegex(ValueError, 'Overlapping'):
             p.validate(corpus(fixture('1-3'), fixture('3-4')))
