@@ -1,5 +1,6 @@
 {
   "url": "https://github.com/PerseusDL/canonical-greekLit.git",
-  "status": "blocked",
-  "error": "Cloning into '/home/jason/obsidian/We The Nameless/logos/greece-odyssey/.src-clone-398mvpha/checkout'...\nfatal: unable to access 'https://github.com/PerseusDL/canonical-greekLit.git/': Could not resolve host: github.com"
+  "status": "cloned",
+  "path": "src/canonical-greekLit",
+  "commit": "0189b9c8d8d1f148133f2f0af309b4ee90ea4332"
 }

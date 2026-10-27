@@ -1,0 +1,93 @@
+[
+  {
+    "number": 1,
+    "content": "volumes/01.tex",
+    "chapters": [
+      {
+        "division": "01-gilgamesh",
+        "chapter": "01",
+        "path": "tex/01-gilgamesh/01.tex",
+        "characters": 28546,
+        "units": 300
+      },
+      {
+        "division": "01-gilgamesh",
+        "chapter": "02",
+        "path": "tex/01-gilgamesh/02.tex",
+        "characters": 14860,
+        "units": 187
+      },
+      {
+        "division": "01-gilgamesh",
+        "chapter": "03",
+        "path": "tex/01-gilgamesh/03.tex",
+        "characters": 17456,
+        "units": 209
+      },
+      {
+        "division": "01-gilgamesh",
+        "chapter": "04",
+        "path": "tex/01-gilgamesh/04.tex",
+        "characters": 15035,
+        "units": 175
+      },
+      {
+        "division": "01-gilgamesh",
+        "chapter": "05",
+        "path": "tex/01-gilgamesh/05.tex",
+        "characters": 24815,
+        "units": 274
+      },
+      {
+        "division": "01-gilgamesh",
+        "chapter": "06",
+        "path": "tex/01-gilgamesh/06.tex",
+        "characters": 16768,
+        "units": 183
+      },
+      {
+        "division": "01-gilgamesh",
+        "chapter": "07",
+        "path": "tex/01-gilgamesh/07.tex",
+        "characters": 19516,
+        "units": 219
+      },
+      {
+        "division": "01-gilgamesh",
+        "chapter": "08",
+        "path": "tex/01-gilgamesh/08.tex",
+        "characters": 19494,
+        "units": 206
+      },
+      {
+        "division": "01-gilgamesh",
+        "chapter": "09",
+        "path": "tex/01-gilgamesh/09.tex",
+        "characters": 11046,
+        "units": 137
+      },
+      {
+        "division": "01-gilgamesh",
+        "chapter": "10",
+        "path": "tex/01-gilgamesh/10.tex",
+        "characters": 30491,
+        "units": 325
+      },
+      {
+        "division": "01-gilgamesh",
+        "chapter": "11",
+        "path": "tex/01-gilgamesh/11.tex",
+        "characters": 30961,
+        "units": 329
+      },
+      {
+        "division": "01-gilgamesh",
+        "chapter": "12",
+        "path": "tex/01-gilgamesh/12.tex",
+        "characters": 13628,
+        "units": 139
+      }
+    ],
+    "title": ""
+  }
+]

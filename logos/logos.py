@@ -8,7 +8,7 @@ from pathlib import Path
 import shutil
 import sys
 
-from pipeline import CATALOG, HERE, ROOT, acquire_local, books, check_generated, clone, export, locked, read_json, readme, status, tex, validate, write
+from pipeline import CATALOG, HERE, ROOT, acquire_local, books, check_generated, fetch_repositories, export, locked, read_json, readme, status, tex, validate, write
 
 
 def scaffold():
@@ -29,13 +29,21 @@ def scaffold():
             '\\def\\ChapterLabel{' + chapter_label + '}\n'
             '\\def\\OriginalCJK{' + str(int(book['language'].startswith('zh'))) + '}\n'
             '\\def\\OriginalDevanagari{' + str(int(book['language'].startswith('sa'))) + '}\n'
+            '\\def\\OriginalBrahmi{' + str(int(book['language'] == 'sa-Brah')) + '}\n'
             '\\ifdefined\\CoverTrimWidth\\else\\def\\CoverTrimWidth{7}\\fi\n'
             '\\ifdefined\\CoverTrimHeight\\else\\def\\CoverTrimHeight{10}\\fi\n')
         files['edition.tex'] = (tex(book['title']) + '. Original text and English scaffolding.\\par\n'
             'English: ' + tex(book['english']['translator']) + '.\\par\n'
+            'Logos Demos draft edition. Translation, OCR, and passage boundaries await editorial proofing.\\par\n'
             'Source repository: \\url{https://github.com/' + book['repo'] + '}.\\par\n'
             'Preserved source and normalization provenance: \\texttt{sources/}, \\texttt{corpus.json}.\\par\n'
             'Editorial review and translation attribution remain pending.\\par\n')
+        if book['civilization'] == 'india':
+            files['edition.tex'] += 'Brahmi is a modern transliteration of the Sanskrit source, not a facsimile of an ancient manuscript.\\par\n'
+        if book['slug'] in ('ramayana','mahabharata'):
+            files['edition.tex'] += 'Chapter and passage labels follow the ordered source edition; they are not newly assigned canonical verse numbers.\\par\n'
+        if book['civilization'] == 'babylon':
+            files['edition.tex'] += 'Cuneiform renders an identified manuscript alongside the composite Akkadian. Unreadable or unencoded signs use x; textual gaps remain visible.\\par\n'
         for name, content in files.items():
             if name in ('book.tex', 'edition.tex') or not (directory / name).exists():
                 write(directory / name, content)
@@ -47,13 +55,16 @@ def help_text(name='all'):
     print('''
 No default build. Text and infrastructure commands:
   make status / doctor / validate / test
-  make fetch                 Clone each requested source into its own src/
+  make fetch                 Restore registered sources into src/<repository>/
   make import                Normalize supported upstream formats; no TeX run
   make normalize             Regenerate from reviewed corpus.json
   make plan                  Print KDP paths and settings; no build
+  make audit                 Verify current artifact evidence; no build
 
 Explicit artifact builds (only run when requested):
   make gilgamesh / babylon / babylon-gilgamesh
+  make gilgamesh-suite       All PDF/EPUB and print variants, including B&W
+  make gilgamesh-bw / gilgamesh-ebook-bw / gilgamesh-kdp-bw
   make bhagavad-gita-cover
   make bhagavad-gita-kdp / bhagavad-gita-lulu
   make bhagavad-gita-kdp-hardcover / bhagavad-gita-lulu-hardcover
@@ -64,7 +75,7 @@ Explicit artifact builds (only run when requested):
 Inside a book directory use make pdf, cover, kdp, lulu, ebook, etc.
 PRINT_PLAN=1 resolves print paths only. ALLOW_PARTIAL=1 permits a labeled
 reading PDF/EPUB of an aligned fragment; print/release still requires a whole
-work. Oversize print editions require editorial volume splits. No uploads.
+work. Long works use balanced chapter-bounded print volumes. No uploads.
 ''')
 
 
@@ -82,7 +93,19 @@ def doctor(book):
     import subprocess
     requirements = ('git', 'lualatex', 'fc-match', 'pdfinfo', 'pdffonts', 'pdftocairo', 'qpdf', 'gs', 'epubcheck')
     result = {name: shutil.which(name) for name in requirements}
-    for family in ('FreeSerif', book['font']):
+    for family in dict.fromkeys(('FreeSerif','Noto Serif Devanagari','DejaVu Sans',book['font'])):
+        if family == book['font'] and book.get('font_path'):
+            path = (HERE/book['id']/book['font_path']).resolve()
+            if not path.is_file():raise ValueError('Missing bundled font: '+str(path))
+            result['font:'+family] = str(path)
+            if book['language'].startswith('zh'):
+                # LuaTeX-ja uses the bundled static face; fontspec also resolves
+                # the named CJK family for Latin punctuation in original runs.
+                actual = subprocess.check_output(['fc-match','-f','%{family}',family],text=True)
+                if family.casefold() not in actual.casefold():
+                    raise ValueError('Required host CJK family is missing: '+family)
+                result['font:host '+family]=actual
+            continue
         if result['fc-match']:
             actual = subprocess.check_output(['fc-match', '-f', '%{family}', family], text=True)
             result['font:' + family] = actual
@@ -103,8 +126,10 @@ def perform(action, book, args):
         print(json.dumps(status(book), ensure_ascii=False))
     elif action == 'fetch':
         with locked(directory):
-            result = clone(book)
-            readme(book)
+            try:
+                result = fetch_repositories(book)
+            finally:
+                readme(book)
         if result['status'] != 'cloned':
             raise ValueError(result['error'])
     elif action in ('import', 'normalize'):
@@ -130,20 +155,22 @@ def perform(action, book, args):
     else:
         import publishing
         if action == 'plan' or (action.startswith(('kdp', 'lulu')) and args.plan):
-            publishing.print_book(book, 'kdp' if action == 'plan' else action, plan_only=True)
+            publishing.print_book(book, ('kdp' if action == 'plan' else action) + ('-bw' if args.monochrome else ''), plan_only=True)
             return
         with locked(directory):
             if action == 'pdf':
-                publishing.pdf(book, args.allow_partial)
+                publishing.pdf(book, args.allow_partial, args.monochrome)
             elif action == 'cover':
-                publishing.cover(book)
+                publishing.cover(book, args.monochrome)
             elif action in ('ebook', 'ebook-release'):
-                publishing.ebook(book, action == 'ebook-release', args.allow_partial)
+                publishing.ebook(book, action == 'ebook-release', args.allow_partial, args.monochrome)
             elif action == 'ebook-check':
-                publishing.check_epub(directory / 'ebook' / (book['slug'] + '.epub'))
+                publishing.check_epub(directory / 'ebook' / (book['slug'] + ('-bw' if args.monochrome else '') + '.epub'))
             elif action == 'plan' or action.startswith(('kdp', 'lulu')):
-                publishing.print_book(book, 'kdp' if action == 'plan' else action,
+                publishing.print_book(book, ('kdp' if action == 'plan' else action) + ('-bw' if args.monochrome else ''),
                                       action == 'plan' or args.plan, args.allow_partial)
+            elif action == 'suite':
+                publishing.suite(book)
             else:
                 raise ValueError('Unknown action: ' + action)
 
@@ -154,6 +181,7 @@ def main(argv=None):
     parser.add_argument('book', nargs='?', default='all')
     parser.add_argument('--plan', action='store_true')
     parser.add_argument('--allow-partial', action='store_true')
+    parser.add_argument('--monochrome', action='store_true', help='Black text and rules; grayscale cover')
     parser.add_argument('--corpus', help='Reviewed schema=1 corpus to import; never infers alignment')
     args = parser.parse_args(argv)
     if args.action == 'scaffold':
@@ -161,6 +189,10 @@ def main(argv=None):
         return 0
     if args.action == 'route':
         args.action, args.book = route(args.book)
+    if args.action == 'bw':
+        args.action, args.monochrome = 'pdf', True
+    elif args.action.endswith('-bw'):
+        args.action, args.monochrome = args.action[:-3], True
     if args.action == 'help':
         help_text(args.book)
         return 0

@@ -1,0 +1,100 @@
+[
+  {
+    "number": 1,
+    "content": "volumes/01.tex",
+    "chapters": [
+      {
+        "division": "01-art-of-war",
+        "chapter": "01",
+        "path": "tex/01-art-of-war/01.tex",
+        "characters": 3942,
+        "units": 3
+      },
+      {
+        "division": "01-art-of-war",
+        "chapter": "02",
+        "path": "tex/01-art-of-war/02.tex",
+        "characters": 3757,
+        "units": 4
+      },
+      {
+        "division": "01-art-of-war",
+        "chapter": "03",
+        "path": "tex/01-art-of-war/03.tex",
+        "characters": 4236,
+        "units": 4
+      },
+      {
+        "division": "01-art-of-war",
+        "chapter": "04",
+        "path": "tex/01-art-of-war/04.tex",
+        "characters": 3051,
+        "units": 3
+      },
+      {
+        "division": "01-art-of-war",
+        "chapter": "05",
+        "path": "tex/01-art-of-war/05.tex",
+        "characters": 5458,
+        "units": 4
+      },
+      {
+        "division": "01-art-of-war",
+        "chapter": "06",
+        "path": "tex/01-art-of-war/06.tex",
+        "characters": 6841,
+        "units": 6
+      },
+      {
+        "division": "01-art-of-war",
+        "chapter": "07",
+        "path": "tex/01-art-of-war/07.tex",
+        "characters": 5608,
+        "units": 5
+      },
+      {
+        "division": "01-art-of-war",
+        "chapter": "08",
+        "path": "tex/01-art-of-war/08.tex",
+        "characters": 3074,
+        "units": 3
+      },
+      {
+        "division": "01-art-of-war",
+        "chapter": "09",
+        "path": "tex/01-art-of-war/09.tex",
+        "characters": 7602,
+        "units": 5
+      },
+      {
+        "division": "01-art-of-war",
+        "chapter": "10",
+        "path": "tex/01-art-of-war/10.tex",
+        "characters": 9207,
+        "units": 5
+      },
+      {
+        "division": "01-art-of-war",
+        "chapter": "11",
+        "path": "tex/01-art-of-war/11.tex",
+        "characters": 20298,
+        "units": 10
+      },
+      {
+        "division": "01-art-of-war",
+        "chapter": "12",
+        "path": "tex/01-art-of-war/12.tex",
+        "characters": 6345,
+        "units": 3
+      },
+      {
+        "division": "01-art-of-war",
+        "chapter": "13",
+        "path": "tex/01-art-of-war/13.tex",
+        "characters": 6793,
+        "units": 5
+      }
+    ],
+    "title": ""
+  }
+]

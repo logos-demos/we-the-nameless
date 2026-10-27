@@ -1,0 +1,276 @@
+{
+  "corpus_sha256": "cbda0dd2720c6a33d3ef934670eec34f58384b12bea5129af8ba400bd0d630a5",
+  "edition_sha256": "bedfa4c38383337dd423761d30653746607a42ebb7dd496be88e489ef0789128",
+  "stages": {
+    "pdf": {
+      "status": "passed"
+    },
+    "ebook": {
+      "status": "passed"
+    },
+    "kdp": {
+      "status": "passed"
+    },
+    "lulu": {
+      "status": "passed"
+    },
+    "kdp-hardcover": {
+      "status": "passed"
+    },
+    "lulu-hardcover": {
+      "status": "passed"
+    },
+    "pdf-bw": {
+      "status": "passed"
+    },
+    "ebook-bw": {
+      "status": "passed"
+    },
+    "kdp-bw": {
+      "status": "passed"
+    },
+    "lulu-bw": {
+      "status": "passed"
+    },
+    "kdp-hardcover-bw": {
+      "status": "passed"
+    },
+    "lulu-hardcover-bw": {
+      "status": "passed"
+    }
+  },
+  "artifacts": {
+    "cover-bw.pdf": {
+      "bytes": 6599,
+      "sha256": "305c18300d3c21cde3841c9962c20f3306a1734cb78421f59117d287d1db887b"
+    },
+    "master.pdf": {
+      "bytes": 1730624,
+      "sha256": "bf3b20f59c1f5b55f7560dccd256887de2d929d02a3af20be4ed05c942cb0709"
+    },
+    "cover.pdf": {
+      "bytes": 5808,
+      "sha256": "5554e1d7b0a4fdc1ba2679dff9ed312fe717d94ab0b02b4320ff19dc8428c39c"
+    },
+    "master-bw.pdf": {
+      "bytes": 9564581,
+      "sha256": "d1b2e5a6976f6d47d8ef722300aad360926796dc30b2402e8834bfaf58fc99ca"
+    },
+    "pdf/aeneid-volume-02-bw.pdf": {
+      "bytes": 4998288,
+      "sha256": "322449d6fb893aacbb8a2ce4f0e73af54865b74ce741c9fc5a798d5bd928b284"
+    },
+    "pdf/aeneid-volume-01-bw.pdf": {
+      "bytes": 4601496,
+      "sha256": "ca18db47595d93c4c8d6eef60a9d56e7c013fb53b6827a9fd4ba77e57714a94e"
+    },
+    "pdf/aeneid-volume-01.pdf": {
+      "bytes": 769675,
+      "sha256": "0a6613f1ad286613523e87ab1f6edbe6b306e51eae0714ab8bbb728228a7d7ad"
+    },
+    "pdf/aeneid-volume-02.pdf": {
+      "bytes": 831060,
+      "sha256": "e80b8180c7957e15efe95849a8e2dde61830b96732154bf7d62993c0bf4709ac"
+    },
+    "ebook/aeneid-bw.epub": {
+      "bytes": 565498,
+      "sha256": "09f5d493ceb5571298d02450c5c608b8c6ccdf6f59f1b1de2591ed3bbe171236"
+    },
+    "ebook/aeneid.epub": {
+      "bytes": 570672,
+      "sha256": "453b2affe527969c04cbd85dbd19d96e90f0262eea10def3bc9954bb59204375"
+    },
+    "pub/lulu/aeneid-volume-01-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12022,
+      "sha256": "2875944686b58ab3080bbf7624978216b61523c2337af6fd42d656533da42f04"
+    },
+    "pub/lulu/aeneid-volume-01-interior-hardcover-7x10-original.pdf": {
+      "bytes": 769675,
+      "sha256": "0a6613f1ad286613523e87ab1f6edbe6b306e51eae0714ab8bbb728228a7d7ad"
+    },
+    "pub/lulu/aeneid-volume-01-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 4601496,
+      "sha256": "ca18db47595d93c4c8d6eef60a9d56e7c013fb53b6827a9fd4ba77e57714a94e"
+    },
+    "pub/lulu/aeneid-volume-01-interior-paperback-7x10-original.pdf": {
+      "bytes": 769675,
+      "sha256": "0a6613f1ad286613523e87ab1f6edbe6b306e51eae0714ab8bbb728228a7d7ad"
+    },
+    "pub/lulu/aeneid-volume-02-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 4998288,
+      "sha256": "322449d6fb893aacbb8a2ce4f0e73af54865b74ce741c9fc5a798d5bd928b284"
+    },
+    "pub/lulu/aeneid-volume-01-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12066,
+      "sha256": "42c8fc6fe835cb22c8f2048afd9a3b895b2666a2af395c8d7087dfdb4de9674c"
+    },
+    "pub/lulu/aeneid-volume-02-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12170,
+      "sha256": "c3b1ad43f3ba86ac1a7e98a1b7d1feedf1e1283e39fa0abd1be261ec1d6dd0d5"
+    },
+    "pub/lulu/aeneid-volume-01-cover-paperback-7x10-original.pdf": {
+      "bytes": 12027,
+      "sha256": "3794f320c89ca45e0290e004efbd8411af1da6de32fd4dc6c4fbf7b667dcce44"
+    },
+    "pub/lulu/aeneid-volume-02-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12121,
+      "sha256": "8665c1c842ea9b356287b5d9df8376819e784a59bb77746d1baf4876d7092c43"
+    },
+    "pub/lulu/aeneid-volume-02-interior-paperback-7x10-original.pdf": {
+      "bytes": 831060,
+      "sha256": "e80b8180c7957e15efe95849a8e2dde61830b96732154bf7d62993c0bf4709ac"
+    },
+    "pub/lulu/aeneid-volume-01-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12068,
+      "sha256": "0202589bedb1932af3ab12b86b58ffa38842407b9ba54f9f15f6ae89bdab0d0b"
+    },
+    "pub/lulu/aeneid-volume-02-cover-paperback-7x10-original.pdf": {
+      "bytes": 12128,
+      "sha256": "e5ff3ee6f3d5a6f6490bc180efd1abadf1ebeb0fcda94598143ff3d1f4ba9ced"
+    },
+    "pub/lulu/aeneid-volume-01-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 4601496,
+      "sha256": "ca18db47595d93c4c8d6eef60a9d56e7c013fb53b6827a9fd4ba77e57714a94e"
+    },
+    "pub/lulu/aeneid-volume-02-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12168,
+      "sha256": "670ee71cfdb8692bf7bd91daf326eee3bdeb57d2f45ab49e8dace5b3b00fb804"
+    },
+    "pub/lulu/aeneid-volume-02-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 4998288,
+      "sha256": "322449d6fb893aacbb8a2ce4f0e73af54865b74ce741c9fc5a798d5bd928b284"
+    },
+    "pub/lulu/aeneid-volume-02-interior-hardcover-7x10-original.pdf": {
+      "bytes": 831060,
+      "sha256": "e80b8180c7957e15efe95849a8e2dde61830b96732154bf7d62993c0bf4709ac"
+    },
+    "pub/kdp/aeneid-volume-02-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 25866,
+      "sha256": "df11bae754a7954115382acdcd2c0ff702c95793346750d343b972d370b3f03f"
+    },
+    "pub/kdp/aeneid-volume-02-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 25748,
+      "sha256": "b9751325fa11be193a7b26584bfaeeff1e853332d9ff21e15b187aa09a7f4ad7"
+    },
+    "pub/kdp/aeneid-volume-01-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12026,
+      "sha256": "a812af9a6c2bd7b9e85912d0c8403481886cca590046443372d6ebb2039e9de2"
+    },
+    "pub/kdp/aeneid-volume-02-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 25829,
+      "sha256": "ccd68aebbbcd7a8d27a9ef4d26bab6911371661523e96daf0cfb7ebf75bdfc78"
+    },
+    "pub/kdp/aeneid-volume-01-interior-hardcover-7x10-original.pdf": {
+      "bytes": 769675,
+      "sha256": "0a6613f1ad286613523e87ab1f6edbe6b306e51eae0714ab8bbb728228a7d7ad"
+    },
+    "pub/kdp/aeneid-volume-01-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 25616,
+      "sha256": "199ffb3ed0f89906c46d7044a41b22c4fb963ed2d32f007eb3aca47182f012cd"
+    },
+    "pub/kdp/aeneid-volume-01-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 4601496,
+      "sha256": "ca18db47595d93c4c8d6eef60a9d56e7c013fb53b6827a9fd4ba77e57714a94e"
+    },
+    "pub/kdp/aeneid-volume-01-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 151100398,
+      "sha256": "1be404df0248a1222e9c33c4ccb76115ff91213bc47397465575e3aec714331e"
+    },
+    "pub/kdp/aeneid-volume-01-interior-paperback-7x10-original.pdf": {
+      "bytes": 769675,
+      "sha256": "0a6613f1ad286613523e87ab1f6edbe6b306e51eae0714ab8bbb728228a7d7ad"
+    },
+    "pub/kdp/aeneid-volume-02-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 164786962,
+      "sha256": "501cff4a4bb2f8ca0e56319844983e1f3354dc7dd27aa04307fbeb10bfef8b13"
+    },
+    "pub/kdp/aeneid-volume-02-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 164781132,
+      "sha256": "dddfd91b56baeb7a8e85367428fe1331a73fff5af38061a9aa0657a7584196c3"
+    },
+    "pub/kdp/aeneid-volume-02-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 4998288,
+      "sha256": "322449d6fb893aacbb8a2ce4f0e73af54865b74ce741c9fc5a798d5bd928b284"
+    },
+    "pub/kdp/aeneid-volume-02-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 164781132,
+      "sha256": "dddfd91b56baeb7a8e85367428fe1331a73fff5af38061a9aa0657a7584196c3"
+    },
+    "pub/kdp/aeneid-volume-01-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12072,
+      "sha256": "47058dc4b0a800979f31ca2f313d427849c10973e331f6819d579312ebe132e0"
+    },
+    "pub/kdp/aeneid-volume-01-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 151094836,
+      "sha256": "0c7f9d7db50ffeecc52e6b13dab2a2902c8133c589421def949942d2dd484793"
+    },
+    "pub/kdp/aeneid-volume-01-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 25586,
+      "sha256": "e1d8f8da5f3dc3f4adec9a430decb66641a75f72f6d4e63f233d5f2750ae79ee"
+    },
+    "pub/kdp/aeneid-volume-02-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12167,
+      "sha256": "eaf7d4427a96ffc852ee40f7d051c1693604d33aec6354e3395c1d7a59578570"
+    },
+    "pub/kdp/aeneid-volume-01-cover-paperback-7x10-original.pdf": {
+      "bytes": 12031,
+      "sha256": "353900c98017ce27372129c69340aa647bc7a049114e44eaa0648795879c375e"
+    },
+    "pub/kdp/aeneid-volume-02-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12125,
+      "sha256": "58c4353a63aa33c4ba524b3c25b5d3e1023911f9ec2c660158fb0f8734bd8840"
+    },
+    "pub/kdp/aeneid-volume-02-interior-paperback-7x10-original.pdf": {
+      "bytes": 831060,
+      "sha256": "e80b8180c7957e15efe95849a8e2dde61830b96732154bf7d62993c0bf4709ac"
+    },
+    "pub/kdp/aeneid-volume-02-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 25773,
+      "sha256": "70c6c134c897e34756ecb258b48ce452dabf6fd6d4fd6f14008a4ef7665363e3"
+    },
+    "pub/kdp/aeneid-volume-01-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 151094836,
+      "sha256": "0c7f9d7db50ffeecc52e6b13dab2a2902c8133c589421def949942d2dd484793"
+    },
+    "pub/kdp/aeneid-volume-02-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 164786962,
+      "sha256": "501cff4a4bb2f8ca0e56319844983e1f3354dc7dd27aa04307fbeb10bfef8b13"
+    },
+    "pub/kdp/aeneid-volume-01-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 25567,
+      "sha256": "76ebfb1100162305e284c30e4dde118e50c30528a029d2ee8428995aba661cdb"
+    },
+    "pub/kdp/aeneid-volume-01-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 151100398,
+      "sha256": "1be404df0248a1222e9c33c4ccb76115ff91213bc47397465575e3aec714331e"
+    },
+    "pub/kdp/aeneid-volume-01-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12072,
+      "sha256": "df276c2174adea933c3b1d09ca4a9cfd08e0baa7c0d4274b38a2afda0349b315"
+    },
+    "pub/kdp/aeneid-volume-02-cover-paperback-7x10-original.pdf": {
+      "bytes": 12128,
+      "sha256": "270ddc7be86949feb1b77bf11e1d00fd4b94c242acdb71a77e6007a8e960e26d"
+    },
+    "pub/kdp/aeneid-volume-01-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 4601496,
+      "sha256": "ca18db47595d93c4c8d6eef60a9d56e7c013fb53b6827a9fd4ba77e57714a94e"
+    },
+    "pub/kdp/aeneid-volume-01-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 25607,
+      "sha256": "1b71fc4d0091d2d45d8a6e929e25bc5c340e971c57957afb8a054462502624ba"
+    },
+    "pub/kdp/aeneid-volume-02-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12170,
+      "sha256": "ba1845fa4f3662670cbdb06ba8b82d9210fdd2cecb3a3c59c8ede042743bde0c"
+    },
+    "pub/kdp/aeneid-volume-02-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 4998288,
+      "sha256": "322449d6fb893aacbb8a2ce4f0e73af54865b74ce741c9fc5a798d5bd928b284"
+    },
+    "pub/kdp/aeneid-volume-02-interior-hardcover-7x10-original.pdf": {
+      "bytes": 831060,
+      "sha256": "e80b8180c7957e15efe95849a8e2dde61830b96732154bf7d62993c0bf4709ac"
+    }
+  }
+}

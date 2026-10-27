@@ -1,0 +1,36 @@
+[
+  {
+    "path": "sources/beowulf-fitts.txt",
+    "sha256": "29fc920c26d5ed580c1e28fa0ec69c32f5c982562abea5295885595ea5c1c276",
+    "bytes": 470,
+    "url": "https://raw.githubusercontent.com/old-english-learner-texts/old-english-texts/117a910ab47b74b9b1964a589c044ab5fd59a307/beowulf/raw-data/chapters.txt"
+  },
+  {
+    "path": "sources/beowulf-hall.html",
+    "sha256": "5eb3191ae344e9251bc221868ab28e17b58910294c03128901e116d7996d1424",
+    "bytes": 508630,
+    "url": "https://www.gutenberg.org/cache/epub/16328/pg16328-images.html"
+  },
+  {
+    "path": "sources/beowulf-klaeber.md",
+    "sha256": "ca3c648771ea085ac6e0c4d02b66fe1f194f2c1ac8e23cd61bd184dac703ad11",
+    "bytes": 95414,
+    "url": "https://raw.githubusercontent.com/BenjaminNolan/beowulf-in-ipa/master/resources/Klaeber_edition.md"
+  },
+  {
+    "path": "sources/beowulf-original.txt",
+    "sha256": "2b24719d7ac15f4639bb1216a50198db13dbb218834c7763e5cb5540719dd0dd",
+    "bytes": 135826,
+    "url": "https://raw.githubusercontent.com/old-english-learner-texts/old-english-texts/117a910ab47b74b9b1964a589c044ab5fd59a307/beowulf/beowulf_with_line_numbers.txt"
+  },
+  {
+    "path": "sources/provenance.json",
+    "sha256": "c01cf92f87277f0b290027c2fd4ad24447d61fa9fb31c90e4a7092272c08b10e",
+    "bytes": 700
+  },
+  {
+    "path": "sources/repositories.json",
+    "sha256": "42130a256a262f58a5bcfdc5840f97c6c558626652f0c15053b8632c7289fe34",
+    "bytes": 235
+  }
+]

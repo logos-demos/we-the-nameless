@@ -1,24 +1,20 @@
 <!-- logos:status:start -->
 # Beowulf
 
-- 🟢 Book directory, `src/`, `ot/`, `nt/`, `tex/`, `pub/`, and `ebook/` created.
-- 🔴 Source clone: [old-english-learner-texts/old-english-texts](https://github.com/old-english-learner-texts/old-english-texts). Shell network cannot resolve github.com. Retry `make fetch`; browser snapshots in `sources/` are not Git clones.
-- 🟢 Indexing model recorded: 3182 Old English lines, conventionally grouped into fitts.
-- 🟢 OT normalized: 1 source units in 1 chapter/section files. Fallback Klaeber transcription ends at line 8367; conflicting labels require an unindexed source fragment, with every supplied label retained. Tolkien English unavailable.
-- ⚪ NT: 0 explicitly paired source units; 0 independently indexed chapter files. J. R. R. Tolkien (requested; not acquired).
-- ⚪ TeX: deferred until English is aligned; no guessed pairs generated.
-- 🟢 Simplified `master.tex`, `Makefile`, and simple LD `cover.tex` configured.
-- 🟢 KDP/Lulu paperback, hardcover, and EPUB targets configured; complete-work builds require validated text.
-- ⚪ PDF/cover/EPUB builds and visual/publisher review: not run (standing instruction: do not build books).
-- ⚪ Publication readiness: proofing, source/translation attribution, and platform review remain. No release files are claimed.
+- 🟢 Edition directories, shared PDF/EPUB/print tools, front cover and publication wraps configured.
+- 🟢 Requested repository: [old-english-learner-texts/old-english-texts](https://github.com/old-english-learner-texts/old-english-texts) in `src/old-english-texts`. Commit `117a910ab47b74b9b1964a589c044ab5fd59a307`.
+- 🟢 Structure: 43 fitts; supplied witness labels 1–3181, approximate internal passage spans.
+- 🟢 Text: 168 source units, 168 paired units, 43 chapters/sections.
+- 🟢 Import: Complete 43-fitt Old English witness (its labels end at 3181), paired with J. Lesslie Hall. Fitt agreement is explicit; passages of about 22 original lines use approximate internal boundaries. Hall poetic line breaks are retained. The usual 3182-line convention differs from this supplied witness.
+- 🟢 TeX: `\Verse` blocks; 1 deterministic print volume(s), split only between chapters; see `volumes.json`.
+- 🟢 Reading PDFs: 2/2 validated build targets.
+- 🟢 EPUBs (EPUBCheck): 2/2 validated build targets.
+- 🟢 KDP paperback and hardcover, color and monochrome: 4/4 validated build targets.
+- 🟢 Lulu paperback and hardcover, color and monochrome: 4/4 validated build targets.
+- ⚪ Editorial review: 168 draft passage boundaries. Similarity scores are diagnostics, not measured accuracy. See `alignment-review.csv`.
+- ⚪ Final visual proof, translation/boundary corrections, and comparison with the publisher’s current cover template remain editorial release work. Local build validation does not upload anything.
 
-- 🔴 The requested checkout is unavailable. The acquired fallback ends at line 2601 and contains overlapping range labels, so OT is preserved as an unindexed fragment. Acquire the complete Old English witness and the requested Tolkien English.
-- beowulf/ contains Brunetti, Perseus and Thorpe material; inspect whether the witness is complete before importing.
-- Tolkien's requested English was not found in the source repository. Obtain a supplied digital text and an explicit Old English line concordance; Thorpe is a named fallback, not Tolkien.
-- Keep half-line and full-line labels distinct; do not align token rows with translation sentences.
-- Fallback: BenjaminNolan/beowulf-in-ipa/resources/Klaeber_edition.md. It is incomplete and its physical lines are not treated as canonical verse numbers.
+English: [J. Lesslie Hall (1892)](https://www.gutenberg.org/ebooks/16328).
 
-English lead: [J. R. R. Tolkien (requested; not acquired)](https://github.com/old-english-learner-texts/old-english-texts/tree/master/beowulf).
-
-From this directory: `make fetch`, `make import`, `make validate`, `make plan`. See [the shared guide](../README.md). `make pdf`, `make kdp`, `make lulu`, and `make ebook` build only when explicitly requested.
+From this directory: `make suite` builds the whole draft package; `make pdf`, `make ebook`, `make kdp`, `make lulu`, `make kdp-hardcover`, and `make lulu-hardcover` build individual formats. Append `-bw` for monochrome. `make` alone shows help. See [the shared guide](../README.md).
 <!-- logos:status:end -->

@@ -1,0 +1,184 @@
+[
+  {
+    "number": 1,
+    "content": "volumes/01.tex",
+    "chapters": [
+      {
+        "division": "01-odyssey",
+        "chapter": "01",
+        "path": "tex/01-odyssey/01.tex",
+        "characters": 45143,
+        "units": 89
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "02",
+        "path": "tex/01-odyssey/02.tex",
+        "characters": 44410,
+        "units": 87
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "03",
+        "path": "tex/01-odyssey/03.tex",
+        "characters": 51276,
+        "units": 100
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "04",
+        "path": "tex/01-odyssey/04.tex",
+        "characters": 86252,
+        "units": 169
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "05",
+        "path": "tex/01-odyssey/05.tex",
+        "characters": 50468,
+        "units": 99
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "06",
+        "path": "tex/01-odyssey/06.tex",
+        "characters": 33834,
+        "units": 66
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "07",
+        "path": "tex/01-odyssey/07.tex",
+        "characters": 35174,
+        "units": 70
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "08",
+        "path": "tex/01-odyssey/08.tex",
+        "characters": 59707,
+        "units": 118
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "09",
+        "path": "tex/01-odyssey/09.tex",
+        "characters": 57778,
+        "units": 114
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "10",
+        "path": "tex/01-odyssey/10.tex",
+        "characters": 57993,
+        "units": 115
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "11",
+        "path": "tex/01-odyssey/11.tex",
+        "characters": 63902,
+        "units": 129
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "12",
+        "path": "tex/01-odyssey/12.tex",
+        "characters": 45335,
+        "units": 91
+      }
+    ],
+    "title": "Volume 1"
+  },
+  {
+    "number": 2,
+    "content": "volumes/02.tex",
+    "chapters": [
+      {
+        "division": "01-odyssey",
+        "chapter": "13",
+        "path": "tex/01-odyssey/13.tex",
+        "characters": 44740,
+        "units": 89
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "14",
+        "path": "tex/01-odyssey/14.tex",
+        "characters": 54961,
+        "units": 107
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "15",
+        "path": "tex/01-odyssey/15.tex",
+        "characters": 56470,
+        "units": 112
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "16",
+        "path": "tex/01-odyssey/16.tex",
+        "characters": 48914,
+        "units": 96
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "17",
+        "path": "tex/01-odyssey/17.tex",
+        "characters": 61557,
+        "units": 122
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "18",
+        "path": "tex/01-odyssey/18.tex",
+        "characters": 43969,
+        "units": 86
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "19",
+        "path": "tex/01-odyssey/19.tex",
+        "characters": 61754,
+        "units": 121
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "20",
+        "path": "tex/01-odyssey/20.tex",
+        "characters": 40189,
+        "units": 79
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "21",
+        "path": "tex/01-odyssey/21.tex",
+        "characters": 44079,
+        "units": 87
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "22",
+        "path": "tex/01-odyssey/22.tex",
+        "characters": 51303,
+        "units": 101
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "23",
+        "path": "tex/01-odyssey/23.tex",
+        "characters": 37693,
+        "units": 75
+      },
+      {
+        "division": "01-odyssey",
+        "chapter": "24",
+        "path": "tex/01-odyssey/24.tex",
+        "characters": 56227,
+        "units": 110
+      }
+    ],
+    "title": "Volume 2"
+  }
+]

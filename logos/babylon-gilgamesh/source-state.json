@@ -1,5 +1,6 @@
 {
   "url": "https://github.com/lurnake/world-myth-archive.git",
-  "status": "blocked",
-  "error": "Cloning into '/home/jason/obsidian/We The Nameless/logos/babylon-gilgamesh/.src-clone-tlr2qtbj/checkout'...\nfatal: unable to access 'https://github.com/lurnake/world-myth-archive.git/': Could not resolve host: github.com"
+  "status": "cloned",
+  "path": "src/world-myth-archive",
+  "commit": "6262fd68dafc4433bcb0cba0f6fdf9a9e2624a89"
 }

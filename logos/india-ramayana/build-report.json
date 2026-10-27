@@ -1,0 +1,900 @@
+{
+  "corpus_sha256": "a921b3af6cac53bc6c59e34b6de239f0a71ad54c0f2ac35678cc0bcc173145a7",
+  "edition_sha256": "26e9c18718aa1cbce8b943cb47860d5d7d536ae6dd751cc07e7d92017ccbeb44",
+  "stages": {
+    "pdf": {
+      "status": "passed"
+    },
+    "ebook": {
+      "status": "passed"
+    },
+    "kdp": {
+      "status": "passed"
+    },
+    "lulu": {
+      "status": "passed"
+    },
+    "kdp-hardcover": {
+      "status": "passed"
+    },
+    "lulu-hardcover": {
+      "status": "passed"
+    },
+    "pdf-bw": {
+      "status": "passed"
+    },
+    "ebook-bw": {
+      "status": "passed"
+    },
+    "kdp-bw": {
+      "status": "passed"
+    },
+    "lulu-bw": {
+      "status": "passed"
+    },
+    "kdp-hardcover-bw": {
+      "status": "passed"
+    },
+    "lulu-hardcover-bw": {
+      "status": "passed"
+    }
+  },
+  "artifacts": {
+    "cover-bw.pdf": {
+      "bytes": 6555,
+      "sha256": "6e258f8ada1a7cac7ef031a0cb7d9a18f908a48c23dc7c9d92a174facb0c2b1d"
+    },
+    "master.pdf": {
+      "bytes": 12221220,
+      "sha256": "ad83b6569b70437d7e2988fe48a57c6a000c2f2119fb6ffd64531c6c9232d7af"
+    },
+    "cover.pdf": {
+      "bytes": 5761,
+      "sha256": "5d9c784cb2f5961231d7ada66ab5a00312a08dad162e0153ead05bdfde2477c2"
+    },
+    "master-bw.pdf": {
+      "bytes": 59940165,
+      "sha256": "977041941665e8cd26548985bb2a13685e9f8ad6275367910ef53fd5803ab786"
+    },
+    "pdf/ramayana-volume-04.pdf": {
+      "bytes": 1402170,
+      "sha256": "f456b46ccd271d65ba2eadeb7d81be7bbbde3672646aeb243cb4f0ee5210eac5"
+    },
+    "pdf/ramayana-volume-06-bw.pdf": {
+      "bytes": 7563264,
+      "sha256": "5de0e057169802461e21e3155eabb0d94252d28e7feb9734bcf56eb1fad31c71"
+    },
+    "pdf/ramayana-volume-04-bw.pdf": {
+      "bytes": 7610107,
+      "sha256": "4a7a629f3bf30fe3ec59fddb511f26d28b20ec251662beec9d07ea90695f4196"
+    },
+    "pdf/ramayana-volume-01-bw.pdf": {
+      "bytes": 7510387,
+      "sha256": "819c0bfdd370efeb6dcdd83f843f3236a563db53da6eb4a78575eb94265dee73"
+    },
+    "pdf/ramayana-volume-01.pdf": {
+      "bytes": 1389366,
+      "sha256": "047e25f811e7cb0b64404df5ebfaf3ad8109fd5b43826899b4b1d12b5d65a2f0"
+    },
+    "pdf/ramayana-volume-02-bw.pdf": {
+      "bytes": 7602802,
+      "sha256": "c2aa97e7f1b81113c42f2324659edf1e8ff8cde304e18c3483e6323cdd65802a"
+    },
+    "pdf/ramayana-volume-06.pdf": {
+      "bytes": 1402422,
+      "sha256": "08ada59120c6bd1770358475247ede37290d33d9ec42d477ab28d3cf5d015d07"
+    },
+    "pdf/ramayana-volume-07-bw.pdf": {
+      "bytes": 7551771,
+      "sha256": "ad361ef6677b1a09ec91058f4227283a538e6ebd0dcb03caf6f627bac8d5490b"
+    },
+    "pdf/ramayana-volume-03.pdf": {
+      "bytes": 1425004,
+      "sha256": "2f2e8e43284af909080093e1d7246b84aa5a13689536832ce054d028e70d14e2"
+    },
+    "pdf/ramayana-volume-07.pdf": {
+      "bytes": 1399401,
+      "sha256": "fa16fcd34f0c94a83c2465b088dd62270198733c543fe917705aa59614610ccd"
+    },
+    "pdf/ramayana-volume-08.pdf": {
+      "bytes": 1394687,
+      "sha256": "7cfb6433044fd5aa21bd8768c23048f8e06805511f52433dc7d3e7911b823428"
+    },
+    "pdf/ramayana-volume-02.pdf": {
+      "bytes": 1403827,
+      "sha256": "3736f56eff764ed6f28aaa7aeeaa2897a3450dcee3ea6c1b65800d16e4095ceb"
+    },
+    "pdf/ramayana-volume-05-bw.pdf": {
+      "bytes": 7487297,
+      "sha256": "8bb515347b4cd0bed42eaab4015e26218f2bbdfe1850bc30c8d12a30f827aade"
+    },
+    "pdf/ramayana-volume-08-bw.pdf": {
+      "bytes": 7490025,
+      "sha256": "ffa30392a6aa94114723baf74d7ec3e6f55f2447a3f15d489ac53a5872c1e9f3"
+    },
+    "pdf/ramayana-volume-03-bw.pdf": {
+      "bytes": 7574605,
+      "sha256": "d75a57517587e77c9be893739d9cee9f5558d18b0e8ec7ce9d959859a35999a5"
+    },
+    "pdf/ramayana-volume-05.pdf": {
+      "bytes": 1388279,
+      "sha256": "75750ec6e706d7c3bdd83adbeeca93f46fe2debea0fee617da2b0c03cd7cbda5"
+    },
+    "ebook/ramayana.epub": {
+      "bytes": 3923096,
+      "sha256": "9f719a2ec881b4cad72b171d60543fb53783aa9d58d9bd2e6a2beb3e2151fa95"
+    },
+    "ebook/ramayana-bw.epub": {
+      "bytes": 3917932,
+      "sha256": "2bf8b5dd6911f0908274958c55efdfaba91515f45836c554da46127e100d8747"
+    },
+    "pub/lulu/ramayana-volume-01-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1389366,
+      "sha256": "047e25f811e7cb0b64404df5ebfaf3ad8109fd5b43826899b4b1d12b5d65a2f0"
+    },
+    "pub/lulu/ramayana-volume-01-cover-hardcover-7x10-original.pdf": {
+      "bytes": 11975,
+      "sha256": "1e9cdb352beb6b5edd2152ec97eb9ee780d76558d07aa155e98d88fd43f46894"
+    },
+    "pub/lulu/ramayana-volume-06-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7563264,
+      "sha256": "5de0e057169802461e21e3155eabb0d94252d28e7feb9734bcf56eb1fad31c71"
+    },
+    "pub/lulu/ramayana-volume-06-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12169,
+      "sha256": "70468d5eb7e942c37926423d66a3b787e6278d9dcab9807a8c06793702feb92a"
+    },
+    "pub/lulu/ramayana-volume-04-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7610107,
+      "sha256": "4a7a629f3bf30fe3ec59fddb511f26d28b20ec251662beec9d07ea90695f4196"
+    },
+    "pub/lulu/ramayana-volume-08-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12120,
+      "sha256": "5276362356c717543512e8de7573c1ea3b06d8abf24be29e6b289fb1c9a11475"
+    },
+    "pub/lulu/ramayana-volume-05-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12214,
+      "sha256": "3a84468c9a460b7c8c555db34bd3e0c0a392dc9efc7921022b77a355284c0e46"
+    },
+    "pub/lulu/ramayana-volume-07-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12071,
+      "sha256": "e2b8a683c86b2185c2a7cc171e5e91faa2513fe7c725f54922ea225bd67d01af"
+    },
+    "pub/lulu/ramayana-volume-01-cover-paperback-7x10-original.pdf": {
+      "bytes": 11966,
+      "sha256": "3c0d62e9de53b7b86e7f75d5afb06f1e745f5a707cbc3c8cb004a8733b76869f"
+    },
+    "pub/lulu/ramayana-volume-05-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12263,
+      "sha256": "ed6524ac03ee816e016d9c0a28669ce8e4523fcecfc81c90f3214668e004fefc"
+    },
+    "pub/lulu/ramayana-volume-06-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1402422,
+      "sha256": "08ada59120c6bd1770358475247ede37290d33d9ec42d477ab28d3cf5d015d07"
+    },
+    "pub/lulu/ramayana-volume-04-cover-hardcover-7x10-original.pdf": {
+      "bytes": 11998,
+      "sha256": "f4a546ec3a6c8b3dce7918a7980a0afd22d0d2644b016d7ef7ec1c82658554a0"
+    },
+    "pub/lulu/ramayana-volume-06-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12169,
+      "sha256": "5f7e4d1e3ebea2ac3b0cc14e9701c2e9149d0cc0d4b031ef0cc7a67b73ba66bc"
+    },
+    "pub/lulu/ramayana-volume-07-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12030,
+      "sha256": "09ab574f0fa821d020aa3ab880f61e3c6590df9edf0d9005f66064d1cd806199"
+    },
+    "pub/lulu/ramayana-volume-01-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7510387,
+      "sha256": "819c0bfdd370efeb6dcdd83f843f3236a563db53da6eb4a78575eb94265dee73"
+    },
+    "pub/lulu/ramayana-volume-06-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12116,
+      "sha256": "109def7cc84aa9511bb8fc6255e4296831cd96f5404cbdc08e67af3cfebe344f"
+    },
+    "pub/lulu/ramayana-volume-08-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7490025,
+      "sha256": "ffa30392a6aa94114723baf74d7ec3e6f55f2447a3f15d489ac53a5872c1e9f3"
+    },
+    "pub/lulu/ramayana-volume-05-cover-paperback-7x10-original.pdf": {
+      "bytes": 12206,
+      "sha256": "dbf80455e2ab11964f9e6160a68396ad21872b60e4af173b06344d0809776063"
+    },
+    "pub/lulu/ramayana-volume-03-cover-paperback-7x10-original.pdf": {
+      "bytes": 12145,
+      "sha256": "409dfb4aabd59798bd46febb580e1260cc88e94ee701e3f2a26c4f67c9ce53f0"
+    },
+    "pub/lulu/ramayana-volume-02-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7602802,
+      "sha256": "c2aa97e7f1b81113c42f2324659edf1e8ff8cde304e18c3483e6323cdd65802a"
+    },
+    "pub/lulu/ramayana-volume-04-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12035,
+      "sha256": "deb4f9bf5c518d2050570a83e940701239ec4092809da0881753b71776ef4722"
+    },
+    "pub/lulu/ramayana-volume-03-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1425004,
+      "sha256": "2f2e8e43284af909080093e1d7246b84aa5a13689536832ce054d028e70d14e2"
+    },
+    "pub/lulu/ramayana-volume-01-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12032,
+      "sha256": "e41300a866586121404e4ecf10b94e5e7554e182a7adc80d118d015b474d6128"
+    },
+    "pub/lulu/ramayana-volume-05-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7487297,
+      "sha256": "8bb515347b4cd0bed42eaab4015e26218f2bbdfe1850bc30c8d12a30f827aade"
+    },
+    "pub/lulu/ramayana-volume-08-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7490025,
+      "sha256": "ffa30392a6aa94114723baf74d7ec3e6f55f2447a3f15d489ac53a5872c1e9f3"
+    },
+    "pub/lulu/ramayana-volume-05-interior-paperback-7x10-original.pdf": {
+      "bytes": 1388279,
+      "sha256": "75750ec6e706d7c3bdd83adbeeca93f46fe2debea0fee617da2b0c03cd7cbda5"
+    },
+    "pub/lulu/ramayana-volume-03-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7574605,
+      "sha256": "d75a57517587e77c9be893739d9cee9f5558d18b0e8ec7ce9d959859a35999a5"
+    },
+    "pub/lulu/ramayana-volume-03-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7574605,
+      "sha256": "d75a57517587e77c9be893739d9cee9f5558d18b0e8ec7ce9d959859a35999a5"
+    },
+    "pub/lulu/ramayana-volume-03-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12205,
+      "sha256": "18bb0945d21963ca14064d756fa0db803cce16304f1666f2403d7d05ed51b3c3"
+    },
+    "pub/lulu/ramayana-volume-02-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12123,
+      "sha256": "8e4da823ab73e792b30523eac7fe49ff2b0d516b162c1a04f617bf1f459e0fd7"
+    },
+    "pub/lulu/ramayana-volume-07-cover-paperback-7x10-original.pdf": {
+      "bytes": 12026,
+      "sha256": "15e113b61b3df79bf4e758bc4b382283553dba00eccca925d120903b95828348"
+    },
+    "pub/lulu/ramayana-volume-04-interior-paperback-7x10-original.pdf": {
+      "bytes": 1402170,
+      "sha256": "f456b46ccd271d65ba2eadeb7d81be7bbbde3672646aeb243cb4f0ee5210eac5"
+    },
+    "pub/lulu/ramayana-volume-07-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12071,
+      "sha256": "f214795c4a0282fcbd1730d0fa840fe12e9315de9da6c25aab2c385253331ca3"
+    },
+    "pub/lulu/ramayana-volume-07-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1399401,
+      "sha256": "fa16fcd34f0c94a83c2465b088dd62270198733c543fe917705aa59614610ccd"
+    },
+    "pub/lulu/ramayana-volume-05-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7487297,
+      "sha256": "8bb515347b4cd0bed42eaab4015e26218f2bbdfe1850bc30c8d12a30f827aade"
+    },
+    "pub/lulu/ramayana-volume-03-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12148,
+      "sha256": "f4672d97b50c6f74f6f92a4954bbf1f8c7e0e85b040d1177c9dae413d363c8e4"
+    },
+    "pub/lulu/ramayana-volume-05-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1388279,
+      "sha256": "75750ec6e706d7c3bdd83adbeeca93f46fe2debea0fee617da2b0c03cd7cbda5"
+    },
+    "pub/lulu/ramayana-volume-01-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7510387,
+      "sha256": "819c0bfdd370efeb6dcdd83f843f3236a563db53da6eb4a78575eb94265dee73"
+    },
+    "pub/lulu/ramayana-volume-03-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12206,
+      "sha256": "cb27918f369853cdda2b14409855590c4c0ec2438858c34f677d6bfdb1af03d7"
+    },
+    "pub/lulu/ramayana-volume-02-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7602802,
+      "sha256": "c2aa97e7f1b81113c42f2324659edf1e8ff8cde304e18c3483e6323cdd65802a"
+    },
+    "pub/lulu/ramayana-volume-07-interior-paperback-7x10-original.pdf": {
+      "bytes": 1399401,
+      "sha256": "fa16fcd34f0c94a83c2465b088dd62270198733c543fe917705aa59614610ccd"
+    },
+    "pub/lulu/ramayana-volume-02-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12074,
+      "sha256": "4e9c3fb39bfb520bfd740df6361a7ebf7fa881bc3b0fd10b6eed4fde0e5532af"
+    },
+    "pub/lulu/ramayana-volume-02-cover-paperback-7x10-original.pdf": {
+      "bytes": 12068,
+      "sha256": "996ccdecbd31f54d48dfdcd214dba19821afa243985b530a84090065ee77e69e"
+    },
+    "pub/lulu/ramayana-volume-05-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12257,
+      "sha256": "f1505754994be948567d7f6b80f6b7eb3ba025b8f06a1c083c257bc8a7ea08ea"
+    },
+    "pub/lulu/ramayana-volume-02-interior-paperback-7x10-original.pdf": {
+      "bytes": 1403827,
+      "sha256": "3736f56eff764ed6f28aaa7aeeaa2897a3450dcee3ea6c1b65800d16e4095ceb"
+    },
+    "pub/lulu/ramayana-volume-03-interior-paperback-7x10-original.pdf": {
+      "bytes": 1425004,
+      "sha256": "2f2e8e43284af909080093e1d7246b84aa5a13689536832ce054d028e70d14e2"
+    },
+    "pub/lulu/ramayana-volume-08-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12181,
+      "sha256": "a4870ee9b3572743760f79d12d1e78eac8b10949b127275c18a767accf678487"
+    },
+    "pub/lulu/ramayana-volume-04-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1402170,
+      "sha256": "f456b46ccd271d65ba2eadeb7d81be7bbbde3672646aeb243cb4f0ee5210eac5"
+    },
+    "pub/lulu/ramayana-volume-04-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12037,
+      "sha256": "864f5e54ba1857cda238f801fa5fe3bb5802eec43a31062a929513ba698a0437"
+    },
+    "pub/lulu/ramayana-volume-08-cover-paperback-7x10-original.pdf": {
+      "bytes": 12113,
+      "sha256": "319cd444799650b211beed0c03c6cf4e010a2057a0c0e4a15e3e50ccfd12e350"
+    },
+    "pub/lulu/ramayana-volume-08-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1394687,
+      "sha256": "7cfb6433044fd5aa21bd8768c23048f8e06805511f52433dc7d3e7911b823428"
+    },
+    "pub/lulu/ramayana-volume-08-interior-paperback-7x10-original.pdf": {
+      "bytes": 1394687,
+      "sha256": "7cfb6433044fd5aa21bd8768c23048f8e06805511f52433dc7d3e7911b823428"
+    },
+    "pub/lulu/ramayana-volume-01-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12025,
+      "sha256": "13bb71bf555a9df408332695377c070cb1ce4e1150cfe21bdff524b3bbf598f6"
+    },
+    "pub/lulu/ramayana-volume-06-interior-paperback-7x10-original.pdf": {
+      "bytes": 1402422,
+      "sha256": "08ada59120c6bd1770358475247ede37290d33d9ec42d477ab28d3cf5d015d07"
+    },
+    "pub/lulu/ramayana-volume-04-cover-paperback-7x10-original.pdf": {
+      "bytes": 11989,
+      "sha256": "572eeeaa6dc13ec7a8a37c3eab5656e1965871ea57dad3181fcf4b901a2c527c"
+    },
+    "pub/lulu/ramayana-volume-02-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12116,
+      "sha256": "b8f3e9b590a612d513e1bd87e6d686e59f610b2444b8b9056d1da6cfd8cc1635"
+    },
+    "pub/lulu/ramayana-volume-04-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7610107,
+      "sha256": "4a7a629f3bf30fe3ec59fddb511f26d28b20ec251662beec9d07ea90695f4196"
+    },
+    "pub/lulu/ramayana-volume-07-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7551771,
+      "sha256": "ad361ef6677b1a09ec91058f4227283a538e6ebd0dcb03caf6f627bac8d5490b"
+    },
+    "pub/lulu/ramayana-volume-06-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7563264,
+      "sha256": "5de0e057169802461e21e3155eabb0d94252d28e7feb9734bcf56eb1fad31c71"
+    },
+    "pub/lulu/ramayana-volume-02-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1403827,
+      "sha256": "3736f56eff764ed6f28aaa7aeeaa2897a3450dcee3ea6c1b65800d16e4095ceb"
+    },
+    "pub/lulu/ramayana-volume-06-cover-paperback-7x10-original.pdf": {
+      "bytes": 12121,
+      "sha256": "40f4765177cdf649d0ef6a9953a249d194daad39b41d9f495852f1190c6055bc"
+    },
+    "pub/lulu/ramayana-volume-01-interior-paperback-7x10-original.pdf": {
+      "bytes": 1389366,
+      "sha256": "047e25f811e7cb0b64404df5ebfaf3ad8109fd5b43826899b4b1d12b5d65a2f0"
+    },
+    "pub/lulu/ramayana-volume-07-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7551771,
+      "sha256": "ad361ef6677b1a09ec91058f4227283a538e6ebd0dcb03caf6f627bac8d5490b"
+    },
+    "pub/lulu/ramayana-volume-08-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12174,
+      "sha256": "fdd7ce4b8d805b98bd74fb96d7968bf50d76653719bf00c2dbd2ca2f38c155dd"
+    },
+    "pub/kdp/ramayana-volume-01-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1389366,
+      "sha256": "047e25f811e7cb0b64404df5ebfaf3ad8109fd5b43826899b4b1d12b5d65a2f0"
+    },
+    "pub/kdp/ramayana-volume-01-cover-hardcover-7x10-original.pdf": {
+      "bytes": 11963,
+      "sha256": "c933d388c6d08c2c47799e0feebb236d49cab80e96f9af6c3ab80cca0b76b2ff"
+    },
+    "pub/kdp/ramayana-volume-06-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7563264,
+      "sha256": "5de0e057169802461e21e3155eabb0d94252d28e7feb9734bcf56eb1fad31c71"
+    },
+    "pub/kdp/ramayana-volume-07-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 27511,
+      "sha256": "f13136bec7bcc970c2c91448885b63c1d1eced4aa3711110c9d770ad2c493e70"
+    },
+    "pub/kdp/ramayana-volume-03-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 154776752,
+      "sha256": "6280ed919e9ef945ff6d331975dcc38637bf6d2ce76e355506e49c36636c2030"
+    },
+    "pub/kdp/ramayana-volume-06-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12177,
+      "sha256": "74f34410e33610b3b236041dc28fd219384de3af8e7292410b3e1c03f65b4e23"
+    },
+    "pub/kdp/ramayana-volume-04-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7610107,
+      "sha256": "4a7a629f3bf30fe3ec59fddb511f26d28b20ec251662beec9d07ea90695f4196"
+    },
+    "pub/kdp/ramayana-volume-01-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 27404,
+      "sha256": "c34720d3b10fe8bc95cd82c68d5103f30aad1e8a598f45a320d34e8d9f205729"
+    },
+    "pub/kdp/ramayana-volume-02-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 27694,
+      "sha256": "61e364965c383427d83ddf5cf513af2f35be6d20a214da56170962b75938930e"
+    },
+    "pub/kdp/ramayana-volume-04-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 156027870,
+      "sha256": "9c14836ad8c3487fa2afa02e6f7ae313e7a5d25f83f1f24fbfde017e59aad9ee"
+    },
+    "pub/kdp/ramayana-volume-08-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12113,
+      "sha256": "bd854b654899bacece1bdcbc1ca702b8ea3b7de8bf2b9ff7c22003984fe116dd"
+    },
+    "pub/kdp/ramayana-volume-07-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 27516,
+      "sha256": "a59b4de4a8172988807f0fb841c7053950e3fb22319ef3dc59848849635ac68e"
+    },
+    "pub/kdp/ramayana-volume-02-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 27625,
+      "sha256": "af7e417549e00a589cabac4747a2dbf407b4428f08678a59b4ee7148b5f00bd1"
+    },
+    "pub/kdp/ramayana-volume-03-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 27917,
+      "sha256": "72969e8afa88c7249a432b23b0625a28ea826baa97e077ddec338840341625bd"
+    },
+    "pub/kdp/ramayana-volume-07-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 156378121,
+      "sha256": "5865c21624b0cb6a6b806e93153c123f8179607cb960d5daf4fb672874bb0e4a"
+    },
+    "pub/kdp/ramayana-volume-05-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12217,
+      "sha256": "c9fa237c07e86348a458a62cfa8f72b52fd68083226872d501a0a3ad1af581a9"
+    },
+    "pub/kdp/ramayana-volume-08-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 27856,
+      "sha256": "2abe53def1adb9af691ecf60c1ca454cf2e03e1ddf2c6c0dd43d74243c12fea0"
+    },
+    "pub/kdp/ramayana-volume-07-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12074,
+      "sha256": "9109233343d4bdc77518f92ab679343b2a41c6b744086a4940dc8d31d697af3c"
+    },
+    "pub/kdp/ramayana-volume-01-cover-paperback-7x10-original.pdf": {
+      "bytes": 11964,
+      "sha256": "3ea30db4fd3fc502c04c23b2a56aa8d57ca0e37bc11c0e521fce2fa239d3be99"
+    },
+    "pub/kdp/ramayana-volume-04-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 156027870,
+      "sha256": "9c14836ad8c3487fa2afa02e6f7ae313e7a5d25f83f1f24fbfde017e59aad9ee"
+    },
+    "pub/kdp/ramayana-volume-06-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 27771,
+      "sha256": "803590ae618a401b4ac8af32a93ced975450e42572d244b52ce065b1c91c1ab8"
+    },
+    "pub/kdp/ramayana-volume-05-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12262,
+      "sha256": "47a7d65d95787f5e8fc1a03917919667cdd8eb70a3fb828539064538d25efed0"
+    },
+    "pub/kdp/ramayana-volume-06-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 156839484,
+      "sha256": "ac0a02faf3ccac96e58da723690fbb6556f1c09edfa91a1db37318a6775bdd56"
+    },
+    "pub/kdp/ramayana-volume-08-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 27773,
+      "sha256": "dc1d44c6c88186684fcaa7331e173622e84d1c6482a130725651b726d968769c"
+    },
+    "pub/kdp/ramayana-volume-01-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 27414,
+      "sha256": "a0e4e5abf8b44064d331108b1fd52f1d69c816624fbc346ec1a74b8af9a1f62f"
+    },
+    "pub/kdp/ramayana-volume-06-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1402422,
+      "sha256": "08ada59120c6bd1770358475247ede37290d33d9ec42d477ab28d3cf5d015d07"
+    },
+    "pub/kdp/ramayana-volume-01-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 27418,
+      "sha256": "0cf42988a31ef4ebdfe04427ec137c386936d9b9cf5d9fcf4c8d0f6bcddc1316"
+    },
+    "pub/kdp/ramayana-volume-04-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 27515,
+      "sha256": "ae3c98d83496e9d04afa270c524d80bed3059fb6d304ac6f8a41068fb9315f1c"
+    },
+    "pub/kdp/ramayana-volume-08-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 152621270,
+      "sha256": "b253221776557c811dfb58072097be98928a64c0b239d61d654d97e053dcc6d3"
+    },
+    "pub/kdp/ramayana-volume-07-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 27563,
+      "sha256": "3b7fe9e2ec1b07257b4024e8fcec7840a3dffe2796d0fd8430355d62c4ea2e07"
+    },
+    "pub/kdp/ramayana-volume-04-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 155984272,
+      "sha256": "b609d25e87ac2d3c2556afd1ee8a00c09df793f229d295ea7ed6aaab1c994ecd"
+    },
+    "pub/kdp/ramayana-volume-04-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 27513,
+      "sha256": "a989999a5eb3c7f9feaf3c369c7ccedb18971e7499694e5e9bdf401ddce22e07"
+    },
+    "pub/kdp/ramayana-volume-04-cover-hardcover-7x10-original.pdf": {
+      "bytes": 11996,
+      "sha256": "2fbbf1c1ee8cb1fd08289f563603f635a2e9efd78d503c7eaf4f15b20d0688ce"
+    },
+    "pub/kdp/ramayana-volume-08-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 27780,
+      "sha256": "49574005ca1e96d88fe7f216e782fd5f9e144d8515e05173ddb7e279ad0aa0fe"
+    },
+    "pub/kdp/ramayana-volume-06-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12174,
+      "sha256": "732f518401afc5bce56f7d85756c35779577954fd3215d3a914321c6dc63cff0"
+    },
+    "pub/kdp/ramayana-volume-08-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 152660498,
+      "sha256": "179af04fbd09b4044400f8b26f904fc393560d8eda165d6359d762c5a119b3ea"
+    },
+    "pub/kdp/ramayana-volume-05-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 153931112,
+      "sha256": "b0027e23a28b6b4ef88561f46688ffc9a238b8ba71c4a9d252082a0253289f79"
+    },
+    "pub/kdp/ramayana-volume-07-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 156421935,
+      "sha256": "9abdbeb7b2898ef569472d1b3b9dfee9f0ca5fab86c86b77754ee4f8c882db5c"
+    },
+    "pub/kdp/ramayana-volume-02-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 154812201,
+      "sha256": "bc725e63ab53aadc9b444194b41b21d568094966550aa2c886773253d85f95fa"
+    },
+    "pub/kdp/ramayana-volume-07-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12026,
+      "sha256": "68e0e26164bbd16c2720737a0ddc7fa011e263036525da618be8dc53805b5e3e"
+    },
+    "pub/kdp/ramayana-volume-06-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 156839484,
+      "sha256": "ac0a02faf3ccac96e58da723690fbb6556f1c09edfa91a1db37318a6775bdd56"
+    },
+    "pub/kdp/ramayana-volume-01-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7510387,
+      "sha256": "819c0bfdd370efeb6dcdd83f843f3236a563db53da6eb4a78575eb94265dee73"
+    },
+    "pub/kdp/ramayana-volume-03-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 27898,
+      "sha256": "7f0edabadcbae947e20e9b120b3c063930f9c0062746bd02e5ebafd7b374e225"
+    },
+    "pub/kdp/ramayana-volume-06-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12128,
+      "sha256": "b3f3143f8c4e401b339cc7c24873e2e07f788847d9b36fca557fee036d79fe1d"
+    },
+    "pub/kdp/ramayana-volume-02-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 154812201,
+      "sha256": "bc725e63ab53aadc9b444194b41b21d568094966550aa2c886773253d85f95fa"
+    },
+    "pub/kdp/ramayana-volume-06-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 27790,
+      "sha256": "ef4f71be4f24bb7e5514b05e96cddb1ed8ed0c30e3743d2cb809d37bca1ef247"
+    },
+    "pub/kdp/ramayana-volume-01-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 156634827,
+      "sha256": "7f533e4e7a8e0dc416fbc1ed65a23b422175676f0b054f12c58a205005aa8a64"
+    },
+    "pub/kdp/ramayana-volume-08-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7490025,
+      "sha256": "ffa30392a6aa94114723baf74d7ec3e6f55f2447a3f15d489ac53a5872c1e9f3"
+    },
+    "pub/kdp/ramayana-volume-05-cover-paperback-7x10-original.pdf": {
+      "bytes": 12207,
+      "sha256": "a7e5f4071064497ce914a4952c07e9c44cc8c147f63da51ce9b42e96c72a9260"
+    },
+    "pub/kdp/ramayana-volume-06-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 156794698,
+      "sha256": "936c7640248227590711356417b0509ac89d5d1b91d025afd49bf30253015823"
+    },
+    "pub/kdp/ramayana-volume-03-cover-paperback-7x10-original.pdf": {
+      "bytes": 12146,
+      "sha256": "75b5e9a255411f34b997fee7e8d00b7d5104c6d68e362751bb516e0bfc235950"
+    },
+    "pub/kdp/ramayana-volume-02-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 27667,
+      "sha256": "9e0684203478a8c2735d93d954bf575a726a06f1793977987896831f14248c44"
+    },
+    "pub/kdp/ramayana-volume-06-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 27725,
+      "sha256": "f7d03aa83c008fc55340195a4682ca6990701bc729e96b1e0508d6c81370616b"
+    },
+    "pub/kdp/ramayana-volume-02-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7602802,
+      "sha256": "c2aa97e7f1b81113c42f2324659edf1e8ff8cde304e18c3483e6323cdd65802a"
+    },
+    "pub/kdp/ramayana-volume-04-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12035,
+      "sha256": "e5614e0b7a14591f2f2f4e4c36f27b3ed3a6ba5cb1ca87918f09ee6d004d7eb4"
+    },
+    "pub/kdp/ramayana-volume-05-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 153887064,
+      "sha256": "3285ed032f6a9c7f12aa1ad68c2e619b5722bc5207b13241b6aa0fb9d641ef15"
+    },
+    "pub/kdp/ramayana-volume-03-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1425004,
+      "sha256": "2f2e8e43284af909080093e1d7246b84aa5a13689536832ce054d028e70d14e2"
+    },
+    "pub/kdp/ramayana-volume-04-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 27484,
+      "sha256": "548700b2713f555bf1cb0199c2fa14d68e8052fb0a3597c27532d0ca714e05e4"
+    },
+    "pub/kdp/ramayana-volume-01-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12033,
+      "sha256": "65ced2e7183713ef1a009f4be01e5eba23a677748050d6faa28beafa849b4c1a"
+    },
+    "pub/kdp/ramayana-volume-08-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 27806,
+      "sha256": "034693879e7bc29546d9dd344117181a0e20887d58e92007f1bb442f3a06b03d"
+    },
+    "pub/kdp/ramayana-volume-07-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 156421935,
+      "sha256": "9abdbeb7b2898ef569472d1b3b9dfee9f0ca5fab86c86b77754ee4f8c882db5c"
+    },
+    "pub/kdp/ramayana-volume-04-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 27519,
+      "sha256": "b421c57189e5d6d560f2612426c8ba626ab6c01a7a69a75994b764420c32b706"
+    },
+    "pub/kdp/ramayana-volume-05-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7487297,
+      "sha256": "8bb515347b4cd0bed42eaab4015e26218f2bbdfe1850bc30c8d12a30f827aade"
+    },
+    "pub/kdp/ramayana-volume-08-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7490025,
+      "sha256": "ffa30392a6aa94114723baf74d7ec3e6f55f2447a3f15d489ac53a5872c1e9f3"
+    },
+    "pub/kdp/ramayana-volume-05-interior-paperback-7x10-original.pdf": {
+      "bytes": 1388279,
+      "sha256": "75750ec6e706d7c3bdd83adbeeca93f46fe2debea0fee617da2b0c03cd7cbda5"
+    },
+    "pub/kdp/ramayana-volume-03-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7574605,
+      "sha256": "d75a57517587e77c9be893739d9cee9f5558d18b0e8ec7ce9d959859a35999a5"
+    },
+    "pub/kdp/ramayana-volume-03-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7574605,
+      "sha256": "d75a57517587e77c9be893739d9cee9f5558d18b0e8ec7ce9d959859a35999a5"
+    },
+    "pub/kdp/ramayana-volume-03-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12206,
+      "sha256": "024aabe08eedc5ccbb6f7d4a64f0c17a7bafb4112e46606b25bf8ca7bba64639"
+    },
+    "pub/kdp/ramayana-volume-02-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12120,
+      "sha256": "870efec8053edee239d59063864b4dd241a2c63a07ca4af726dfe48ab41ef52d"
+    },
+    "pub/kdp/ramayana-volume-07-cover-paperback-7x10-original.pdf": {
+      "bytes": 12026,
+      "sha256": "2dc2f65981dcf824d3cd548c8942593db3991a3ef2c20094534c70111092af45"
+    },
+    "pub/kdp/ramayana-volume-04-interior-paperback-7x10-original.pdf": {
+      "bytes": 1402170,
+      "sha256": "f456b46ccd271d65ba2eadeb7d81be7bbbde3672646aeb243cb4f0ee5210eac5"
+    },
+    "pub/kdp/ramayana-volume-04-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 155984272,
+      "sha256": "b609d25e87ac2d3c2556afd1ee8a00c09df793f229d295ea7ed6aaab1c994ecd"
+    },
+    "pub/kdp/ramayana-volume-02-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 154766351,
+      "sha256": "9deca6dc1cbb9f723e7b9b62bf3efb53a85e216508cada06b90313559cfe42c5"
+    },
+    "pub/kdp/ramayana-volume-07-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12068,
+      "sha256": "55d08e5c2e93940c1c3c26ef11a2e9951eb6fd8386cf5b79eeb2b1d789e7d0a0"
+    },
+    "pub/kdp/ramayana-volume-07-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1399401,
+      "sha256": "fa16fcd34f0c94a83c2465b088dd62270198733c543fe917705aa59614610ccd"
+    },
+    "pub/kdp/ramayana-volume-03-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 27916,
+      "sha256": "b734ffcf91d03ccefd286573f3c4d0f514c0821e3294bc35c9e6020b67162355"
+    },
+    "pub/kdp/ramayana-volume-03-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 154732424,
+      "sha256": "ebd14ba12d28c1fd89952d941f630c9c3f43fdc64a8b584c241b3cb43a14594d"
+    },
+    "pub/kdp/ramayana-volume-06-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 156794698,
+      "sha256": "936c7640248227590711356417b0509ac89d5d1b91d025afd49bf30253015823"
+    },
+    "pub/kdp/ramayana-volume-05-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7487297,
+      "sha256": "8bb515347b4cd0bed42eaab4015e26218f2bbdfe1850bc30c8d12a30f827aade"
+    },
+    "pub/kdp/ramayana-volume-03-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12151,
+      "sha256": "e7abd9fb7633ec3c0ef8e63de57dc37642e5f0d37cf1ecb1b8f088fd74059a78"
+    },
+    "pub/kdp/ramayana-volume-05-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 27932,
+      "sha256": "684050ec2f56ba38b50cc8c9dfd2c2173f9c4d5a1f703db23110d769e01f9bee"
+    },
+    "pub/kdp/ramayana-volume-03-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 154776752,
+      "sha256": "6280ed919e9ef945ff6d331975dcc38637bf6d2ce76e355506e49c36636c2030"
+    },
+    "pub/kdp/ramayana-volume-02-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 154766351,
+      "sha256": "9deca6dc1cbb9f723e7b9b62bf3efb53a85e216508cada06b90313559cfe42c5"
+    },
+    "pub/kdp/ramayana-volume-05-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1388279,
+      "sha256": "75750ec6e706d7c3bdd83adbeeca93f46fe2debea0fee617da2b0c03cd7cbda5"
+    },
+    "pub/kdp/ramayana-volume-05-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 27951,
+      "sha256": "48350155c9a32a596c551e48438010734b988ac09d86a3ef0fcb95572d6be8ce"
+    },
+    "pub/kdp/ramayana-volume-01-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7510387,
+      "sha256": "819c0bfdd370efeb6dcdd83f843f3236a563db53da6eb4a78575eb94265dee73"
+    },
+    "pub/kdp/ramayana-volume-07-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 27530,
+      "sha256": "a3ecd17978c51cb1e90235d15e104d7c496daed9fda500b3766276120d88edea"
+    },
+    "pub/kdp/ramayana-volume-03-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12210,
+      "sha256": "a9c4842e4353a08528dd4142d5c9ea3e9ddfa0779a579b7406ad0872a44e00b5"
+    },
+    "pub/kdp/ramayana-volume-02-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7602802,
+      "sha256": "c2aa97e7f1b81113c42f2324659edf1e8ff8cde304e18c3483e6323cdd65802a"
+    },
+    "pub/kdp/ramayana-volume-08-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 152660498,
+      "sha256": "179af04fbd09b4044400f8b26f904fc393560d8eda165d6359d762c5a119b3ea"
+    },
+    "pub/kdp/ramayana-volume-07-interior-paperback-7x10-original.pdf": {
+      "bytes": 1399401,
+      "sha256": "fa16fcd34f0c94a83c2465b088dd62270198733c543fe917705aa59614610ccd"
+    },
+    "pub/kdp/ramayana-volume-02-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12077,
+      "sha256": "679cca11cbe3f4831d5d84bd69adee738911cd7f301949f0235db11709ad83d6"
+    },
+    "pub/kdp/ramayana-volume-02-cover-paperback-7x10-original.pdf": {
+      "bytes": 12071,
+      "sha256": "07966a5dcfb82c2094fa8003923e685afc5ea6652a586d764150e77a8a5c6be6"
+    },
+    "pub/kdp/ramayana-volume-05-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12262,
+      "sha256": "1a1ae9033cd1cea6e5004bdf0343621cd592b0a1c2cf17204e3449ea389f3f50"
+    },
+    "pub/kdp/ramayana-volume-05-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 153887064,
+      "sha256": "3285ed032f6a9c7f12aa1ad68c2e619b5722bc5207b13241b6aa0fb9d641ef15"
+    },
+    "pub/kdp/ramayana-volume-07-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 156378121,
+      "sha256": "5865c21624b0cb6a6b806e93153c123f8179607cb960d5daf4fb672874bb0e4a"
+    },
+    "pub/kdp/ramayana-volume-02-interior-paperback-7x10-original.pdf": {
+      "bytes": 1403827,
+      "sha256": "3736f56eff764ed6f28aaa7aeeaa2897a3450dcee3ea6c1b65800d16e4095ceb"
+    },
+    "pub/kdp/ramayana-volume-01-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 156634827,
+      "sha256": "7f533e4e7a8e0dc416fbc1ed65a23b422175676f0b054f12c58a205005aa8a64"
+    },
+    "pub/kdp/ramayana-volume-03-interior-paperback-7x10-original.pdf": {
+      "bytes": 1425004,
+      "sha256": "2f2e8e43284af909080093e1d7246b84aa5a13689536832ce054d028e70d14e2"
+    },
+    "pub/kdp/ramayana-volume-08-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12178,
+      "sha256": "b566f4baa7416869844cb549601e0a1e9e2f2df19ac54179456c1739a9c5afb5"
+    },
+    "pub/kdp/ramayana-volume-04-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1402170,
+      "sha256": "f456b46ccd271d65ba2eadeb7d81be7bbbde3672646aeb243cb4f0ee5210eac5"
+    },
+    "pub/kdp/ramayana-volume-01-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 156677211,
+      "sha256": "914cab910a522884cb4f531e1f77232601124e1714229cbf74311399e111972a"
+    },
+    "pub/kdp/ramayana-volume-05-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 27941,
+      "sha256": "15fca742866fedd38c398bc6230f485f261dea512a3eb65de5fc8dd2233310f4"
+    },
+    "pub/kdp/ramayana-volume-04-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12037,
+      "sha256": "6ab420161c4e38f441473283e82f279eae89022c48b4462231decf0ad141ed35"
+    },
+    "pub/kdp/ramayana-volume-01-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 156677211,
+      "sha256": "914cab910a522884cb4f531e1f77232601124e1714229cbf74311399e111972a"
+    },
+    "pub/kdp/ramayana-volume-08-cover-paperback-7x10-original.pdf": {
+      "bytes": 12108,
+      "sha256": "ad932608dcd789035d3db0b17909ba457b8c9ff0caaa3734e6b3ecca05537644"
+    },
+    "pub/kdp/ramayana-volume-02-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 27666,
+      "sha256": "fdaad9fbfe7f217956977c6584aee3ad882eac73509a2653d90c516494f01164"
+    },
+    "pub/kdp/ramayana-volume-08-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1394687,
+      "sha256": "7cfb6433044fd5aa21bd8768c23048f8e06805511f52433dc7d3e7911b823428"
+    },
+    "pub/kdp/ramayana-volume-08-interior-paperback-7x10-original.pdf": {
+      "bytes": 1394687,
+      "sha256": "7cfb6433044fd5aa21bd8768c23048f8e06805511f52433dc7d3e7911b823428"
+    },
+    "pub/kdp/ramayana-volume-01-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12024,
+      "sha256": "a98843409df1bb531c73ba572f845578a8efba518c3b307f58c29bfd40b68102"
+    },
+    "pub/kdp/ramayana-volume-03-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 27933,
+      "sha256": "3121cca3dec12a481b388c33366f217aa41007e3800293d2d537a89c75379e1e"
+    },
+    "pub/kdp/ramayana-volume-06-interior-paperback-7x10-original.pdf": {
+      "bytes": 1402422,
+      "sha256": "08ada59120c6bd1770358475247ede37290d33d9ec42d477ab28d3cf5d015d07"
+    },
+    "pub/kdp/ramayana-volume-04-cover-paperback-7x10-original.pdf": {
+      "bytes": 11988,
+      "sha256": "0a10c5540ff896e8fe8351a00a3a5066138589cd7504fc886adcceeb55dc3373"
+    },
+    "pub/kdp/ramayana-volume-02-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12118,
+      "sha256": "8be3b95d6ff5f3b4b0978b565e60886f99ec8e3c3e30daeb2d0bf2228c46a3f4"
+    },
+    "pub/kdp/ramayana-volume-04-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7610107,
+      "sha256": "4a7a629f3bf30fe3ec59fddb511f26d28b20ec251662beec9d07ea90695f4196"
+    },
+    "pub/kdp/ramayana-volume-07-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7551771,
+      "sha256": "ad361ef6677b1a09ec91058f4227283a538e6ebd0dcb03caf6f627bac8d5490b"
+    },
+    "pub/kdp/ramayana-volume-06-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7563264,
+      "sha256": "5de0e057169802461e21e3155eabb0d94252d28e7feb9734bcf56eb1fad31c71"
+    },
+    "pub/kdp/ramayana-volume-02-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1403827,
+      "sha256": "3736f56eff764ed6f28aaa7aeeaa2897a3450dcee3ea6c1b65800d16e4095ceb"
+    },
+    "pub/kdp/ramayana-volume-05-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 153931112,
+      "sha256": "b0027e23a28b6b4ef88561f46688ffc9a238b8ba71c4a9d252082a0253289f79"
+    },
+    "pub/kdp/ramayana-volume-06-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 27810,
+      "sha256": "6e5d8e6c203a6f3a99e89ecc2ce9e5299a0f8cf0a0a6db98e0030683ee10b111"
+    },
+    "pub/kdp/ramayana-volume-05-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 27969,
+      "sha256": "5752e6b34e2ca48cc6e52b528ead20d16c636d39fa3276ced61231801f7ab1ad"
+    },
+    "pub/kdp/ramayana-volume-06-cover-paperback-7x10-original.pdf": {
+      "bytes": 12128,
+      "sha256": "6d197f1f52c60083691a2a841fde4b894c9323fb0b7c364b6772c9495a6df611"
+    },
+    "pub/kdp/ramayana-volume-08-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 152621270,
+      "sha256": "b253221776557c811dfb58072097be98928a64c0b239d61d654d97e053dcc6d3"
+    },
+    "pub/kdp/ramayana-volume-01-interior-paperback-7x10-original.pdf": {
+      "bytes": 1389366,
+      "sha256": "047e25f811e7cb0b64404df5ebfaf3ad8109fd5b43826899b4b1d12b5d65a2f0"
+    },
+    "pub/kdp/ramayana-volume-07-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7551771,
+      "sha256": "ad361ef6677b1a09ec91058f4227283a538e6ebd0dcb03caf6f627bac8d5490b"
+    },
+    "pub/kdp/ramayana-volume-08-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12179,
+      "sha256": "d774069b58bca2d8f1720e18a6257e5cbdf61140a7eaf3fba12b5d11bbef51bf"
+    },
+    "pub/kdp/ramayana-volume-01-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 27449,
+      "sha256": "b8458f23f0b9b469f54f6ed0312e40abf229ec0b7aff2cd2bc2cee80247e5f81"
+    },
+    "pub/kdp/ramayana-volume-03-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 154732424,
+      "sha256": "ebd14ba12d28c1fd89952d941f630c9c3f43fdc64a8b584c241b3cb43a14594d"
+    }
+  }
+}

@@ -1,23 +1,23 @@
 <!-- logos:status:start -->
 # Ramayana
 
-- 🟢 Book directory, `src/`, `ot/`, `nt/`, `tex/`, `pub/`, and `ebook/` created.
-- 🔴 Source clone: [cltk/sanskrit_text_sacred_texts](https://github.com/cltk/sanskrit_text_sacred_texts). Shell network cannot resolve github.com. Retry `make fetch`; browser snapshots in `sources/` are not Git clones.
-- 🟢 Indexing model recorded: 7 kandas, sargas, numbered shlokas.
-- ⚪ OT extraction, NT acquisition, and aligned TeX: pending source acquisition and edition review.
-- 🟢 Simplified `master.tex`, `Makefile`, and simple LD `cover.tex` configured.
-- 🟢 KDP/Lulu paperback, hardcover, and EPUB targets configured; complete-work builds require validated text.
-- ⚪ PDF/cover/EPUB builds and visual/publisher review: not run (standing instruction: do not build books).
-- ⚪ Publication readiness: proofing, source/translation attribution, and platform review remain. No release files are claimed.
+- 🟢 Edition directories, shared PDF/EPUB/print tools, front cover and publication wraps configured.
+- 🟢 Requested repository: [cltk/sanskrit_text_sacred_texts](https://github.com/cltk/sanskrit_text_sacred_texts) in `src/sanskrit_text_sacred_texts`. Commit `586185ccbb50d3afbd1579991b4135bf69a9e94f`.
+- 🟢 Additional source: `src/itihasa-original`, commit `a9e3807cdd20d46a0757f6d94760b92eefd46464`.
+- 🟢 Additional source: `src/sanskrit_parallel_gitasupersite`, commit `34979dc7fe3e1267f3fb0f435ee06f7da2c7d8aa`.
+- 🟢 Structure: 7 kāṇḍas, source chapters, paired passage ordinals; canonical shloka numbering is not asserted.
+- 🟢 Text: 19,371 source units, 19,371 paired units, 642 chapters/sections.
+- 🟢 Import: All 7 books in the ordered Itihāsa/Dutt source: 642 chapters, 19371 paired passages. Chapter files and passage IDs are dataset-order positions; source_chapter preserves OCR labels (including duplicates and 1O). These are not newly asserted canonical shloka numbers. OCR and the published alignment need editorial review.
+- 🟢 Script: Brahmi is a modern mechanical transliteration using indic-transliteration 2.3.82; upstream Devanagari is retained in ot_devanagari and source files. It is not an ancient manuscript witness. Unmapped source marks retain a Devanagari fallback glyph.
+- 🟢 TeX: `\Verse` blocks; 8 deterministic print volume(s), split only between chapters; see `volumes.json`.
+- 🟢 Reading PDFs: 2/2 validated build targets.
+- 🟢 EPUBs (EPUBCheck): 2/2 validated build targets.
+- 🟢 KDP paperback and hardcover, color and monochrome: 4/4 validated build targets.
+- 🟢 Lulu paperback and hardcover, color and monochrome: 4/4 validated build targets.
+- ⚪ OCR and the upstream passage alignment need human proofreading; draft status does not omit the work.
+- ⚪ Final visual proof, translation/boundary corrections, and comparison with the publisher’s current cover template remain editorial release work. Local build validation does not upload anything.
 
-- 🔴 Full source acquisition is blocked by shell DNS. Retry make fetch with network access, inspect the source files and stripped numeric labels, and add an edition-specific original-text adapter. English candidates are recorded, but are not downloaded or aligned.
-- 🔴 Requested Brahmi is not supplied upstream. The original-text adapter must preserve Devanagari and add a separately verified Brahmi rendering.
-- Use devangari/ (upstream spelling), retaining kanda/sarga/shloka IDs. latin/ contains Sanskrit transliteration, not English.
-- Griffith is a candidate English translation. Its canto/verse arrangement is not automatically one-to-one with this Sanskrit edition.
-- The upstream text uses Devanagari; Brahmi conversion remains a separate task.
-- The inspected Mahabharata scraper removes numeric labels before writing text. Recover verse numbering from the original source HTML rather than relabeling physical text lines as canonical shlokas.
+English: [Manmatha Nath Dutt; ordered Itihāsa parallel corpus (OCR and alignment unreviewed)](https://github.com/rahular/itihasa/tree/gh-pages/res).
 
-English lead: [Ralph T. H. Griffith (candidate)](https://sacred-texts.com/hin/rama/).
-
-From this directory: `make fetch`, `make import`, `make validate`, `make plan`. See [the shared guide](../README.md). `make pdf`, `make kdp`, `make lulu`, and `make ebook` build only when explicitly requested.
+From this directory: `make suite` builds the whole draft package; `make pdf`, `make ebook`, `make kdp`, `make lulu`, `make kdp-hardcover`, and `make lulu-hardcover` build individual formats. Append `-bw` for monochrome. `make` alone shows help. See [the shared guide](../README.md).
 <!-- logos:status:end -->

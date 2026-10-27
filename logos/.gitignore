@@ -9,3 +9,8 @@
 /*/pub/**/*.txt
 /*/pub/**/*.png
 /*/pub/**/*.html
+/.cache/
+/*/sources/draft-corpus.json
+/*/sources/cuneiform-cache/
+/*/sources/alignment-cache/
+/*/sources/ebl-[IVX]*.json

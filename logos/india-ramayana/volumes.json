@@ -1,0 +1,4552 @@
+[
+  {
+    "number": 1,
+    "content": "volumes/01.tex",
+    "chapters": [
+      {
+        "division": "01-bala",
+        "chapter": "001",
+        "path": "tex/01-bala/001.tex",
+        "characters": 21873,
+        "units": 81
+      },
+      {
+        "division": "01-bala",
+        "chapter": "002",
+        "path": "tex/01-bala/002.tex",
+        "characters": 9402,
+        "units": 39
+      },
+      {
+        "division": "01-bala",
+        "chapter": "003",
+        "path": "tex/01-bala/003.tex",
+        "characters": 8624,
+        "units": 31
+      },
+      {
+        "division": "01-bala",
+        "chapter": "004",
+        "path": "tex/01-bala/004.tex",
+        "characters": 8305,
+        "units": 20
+      },
+      {
+        "division": "01-bala",
+        "chapter": "005",
+        "path": "tex/01-bala/005.tex",
+        "characters": 5165,
+        "units": 19
+      },
+      {
+        "division": "01-bala",
+        "chapter": "006",
+        "path": "tex/01-bala/006.tex",
+        "characters": 6750,
+        "units": 25
+      },
+      {
+        "division": "01-bala",
+        "chapter": "007",
+        "path": "tex/01-bala/007.tex",
+        "characters": 5698,
+        "units": 19
+      },
+      {
+        "division": "01-bala",
+        "chapter": "008",
+        "path": "tex/01-bala/008.tex",
+        "characters": 5617,
+        "units": 17
+      },
+      {
+        "division": "01-bala",
+        "chapter": "009",
+        "path": "tex/01-bala/009.tex",
+        "characters": 4696,
+        "units": 15
+      },
+      {
+        "division": "01-bala",
+        "chapter": "010",
+        "path": "tex/01-bala/010.tex",
+        "characters": 6830,
+        "units": 31
+      },
+      {
+        "division": "01-bala",
+        "chapter": "011",
+        "path": "tex/01-bala/011.tex",
+        "characters": 6637,
+        "units": 22
+      },
+      {
+        "division": "01-bala",
+        "chapter": "012",
+        "path": "tex/01-bala/012.tex",
+        "characters": 4798,
+        "units": 20
+      },
+      {
+        "division": "01-bala",
+        "chapter": "013",
+        "path": "tex/01-bala/013.tex",
+        "characters": 8725,
+        "units": 28
+      },
+      {
+        "division": "01-bala",
+        "chapter": "014",
+        "path": "tex/01-bala/014.tex",
+        "characters": 13124,
+        "units": 45
+      },
+      {
+        "division": "01-bala",
+        "chapter": "015",
+        "path": "tex/01-bala/015.tex",
+        "characters": 8069,
+        "units": 26
+      },
+      {
+        "division": "01-bala",
+        "chapter": "016",
+        "path": "tex/01-bala/016.tex",
+        "characters": 7418,
+        "units": 23
+      },
+      {
+        "division": "01-bala",
+        "chapter": "017",
+        "path": "tex/01-bala/017.tex",
+        "characters": 7850,
+        "units": 27
+      },
+      {
+        "division": "01-bala",
+        "chapter": "018",
+        "path": "tex/01-bala/018.tex",
+        "characters": 13691,
+        "units": 38
+      },
+      {
+        "division": "01-bala",
+        "chapter": "019",
+        "path": "tex/01-bala/019.tex",
+        "characters": 5094,
+        "units": 13
+      },
+      {
+        "division": "01-bala",
+        "chapter": "020",
+        "path": "tex/01-bala/020.tex",
+        "characters": 6301,
+        "units": 20
+      },
+      {
+        "division": "01-bala",
+        "chapter": "021",
+        "path": "tex/01-bala/021.tex",
+        "characters": 5614,
+        "units": 23
+      },
+      {
+        "division": "01-bala",
+        "chapter": "022",
+        "path": "tex/01-bala/022.tex",
+        "characters": 5419,
+        "units": 15
+      },
+      {
+        "division": "01-bala",
+        "chapter": "023",
+        "path": "tex/01-bala/023.tex",
+        "characters": 5392,
+        "units": 20
+      },
+      {
+        "division": "01-bala",
+        "chapter": "024",
+        "path": "tex/01-bala/024.tex",
+        "characters": 7277,
+        "units": 27
+      },
+      {
+        "division": "01-bala",
+        "chapter": "025",
+        "path": "tex/01-bala/025.tex",
+        "characters": 4935,
+        "units": 20
+      },
+      {
+        "division": "01-bala",
+        "chapter": "026",
+        "path": "tex/01-bala/026.tex",
+        "characters": 7884,
+        "units": 30
+      },
+      {
+        "division": "01-bala",
+        "chapter": "027",
+        "path": "tex/01-bala/027.tex",
+        "characters": 5734,
+        "units": 17
+      },
+      {
+        "division": "01-bala",
+        "chapter": "028",
+        "path": "tex/01-bala/028.tex",
+        "characters": 4576,
+        "units": 10
+      },
+      {
+        "division": "01-bala",
+        "chapter": "029",
+        "path": "tex/01-bala/029.tex",
+        "characters": 7093,
+        "units": 21
+      },
+      {
+        "division": "01-bala",
+        "chapter": "030",
+        "path": "tex/01-bala/030.tex",
+        "characters": 5750,
+        "units": 20
+      },
+      {
+        "division": "01-bala",
+        "chapter": "031",
+        "path": "tex/01-bala/031.tex",
+        "characters": 5167,
+        "units": 21
+      },
+      {
+        "division": "01-bala",
+        "chapter": "032",
+        "path": "tex/01-bala/032.tex",
+        "characters": 5599,
+        "units": 17
+      },
+      {
+        "division": "01-bala",
+        "chapter": "033",
+        "path": "tex/01-bala/033.tex",
+        "characters": 6340,
+        "units": 26
+      },
+      {
+        "division": "01-bala",
+        "chapter": "034",
+        "path": "tex/01-bala/034.tex",
+        "characters": 4944,
+        "units": 23
+      },
+      {
+        "division": "01-bala",
+        "chapter": "035",
+        "path": "tex/01-bala/035.tex",
+        "characters": 5207,
+        "units": 19
+      },
+      {
+        "division": "01-bala",
+        "chapter": "036",
+        "path": "tex/01-bala/036.tex",
+        "characters": 6014,
+        "units": 25
+      },
+      {
+        "division": "01-bala",
+        "chapter": "037",
+        "path": "tex/01-bala/037.tex",
+        "characters": 6787,
+        "units": 30
+      },
+      {
+        "division": "01-bala",
+        "chapter": "038",
+        "path": "tex/01-bala/038.tex",
+        "characters": 5101,
+        "units": 23
+      },
+      {
+        "division": "01-bala",
+        "chapter": "039",
+        "path": "tex/01-bala/039.tex",
+        "characters": 5610,
+        "units": 19
+      },
+      {
+        "division": "01-bala",
+        "chapter": "040",
+        "path": "tex/01-bala/040.tex",
+        "characters": 6377,
+        "units": 26
+      },
+      {
+        "division": "01-bala",
+        "chapter": "041",
+        "path": "tex/01-bala/041.tex",
+        "characters": 5874,
+        "units": 26
+      },
+      {
+        "division": "01-bala",
+        "chapter": "042",
+        "path": "tex/01-bala/042.tex",
+        "characters": 5469,
+        "units": 22
+      },
+      {
+        "division": "01-bala",
+        "chapter": "043",
+        "path": "tex/01-bala/043.tex",
+        "characters": 8298,
+        "units": 29
+      },
+      {
+        "division": "01-bala",
+        "chapter": "044",
+        "path": "tex/01-bala/044.tex",
+        "characters": 4892,
+        "units": 19
+      },
+      {
+        "division": "01-bala",
+        "chapter": "045",
+        "path": "tex/01-bala/045.tex",
+        "characters": 9818,
+        "units": 40
+      },
+      {
+        "division": "01-bala",
+        "chapter": "046",
+        "path": "tex/01-bala/046.tex",
+        "characters": 5035,
+        "units": 21
+      },
+      {
+        "division": "01-bala",
+        "chapter": "047",
+        "path": "tex/01-bala/047.tex",
+        "characters": 4417,
+        "units": 20
+      },
+      {
+        "division": "01-bala",
+        "chapter": "048",
+        "path": "tex/01-bala/048.tex",
+        "characters": 7116,
+        "units": 24
+      },
+      {
+        "division": "01-bala",
+        "chapter": "049",
+        "path": "tex/01-bala/049.tex",
+        "characters": 5125,
+        "units": 19
+      },
+      {
+        "division": "01-bala",
+        "chapter": "050",
+        "path": "tex/01-bala/050.tex",
+        "characters": 5375,
+        "units": 16
+      },
+      {
+        "division": "01-bala",
+        "chapter": "051",
+        "path": "tex/01-bala/051.tex",
+        "characters": 5719,
+        "units": 21
+      },
+      {
+        "division": "01-bala",
+        "chapter": "052",
+        "path": "tex/01-bala/052.tex",
+        "characters": 5070,
+        "units": 22
+      },
+      {
+        "division": "01-bala",
+        "chapter": "053",
+        "path": "tex/01-bala/053.tex",
+        "characters": 5675,
+        "units": 19
+      },
+      {
+        "division": "01-bala",
+        "chapter": "054",
+        "path": "tex/01-bala/054.tex",
+        "characters": 5100,
+        "units": 17
+      },
+      {
+        "division": "01-bala",
+        "chapter": "055",
+        "path": "tex/01-bala/055.tex",
+        "characters": 6417,
+        "units": 25
+      },
+      {
+        "division": "01-bala",
+        "chapter": "056",
+        "path": "tex/01-bala/056.tex",
+        "characters": 4950,
+        "units": 17
+      },
+      {
+        "division": "01-bala",
+        "chapter": "057",
+        "path": "tex/01-bala/057.tex",
+        "characters": 4803,
+        "units": 14
+      },
+      {
+        "division": "01-bala",
+        "chapter": "058",
+        "path": "tex/01-bala/058.tex",
+        "characters": 5347,
+        "units": 16
+      },
+      {
+        "division": "01-bala",
+        "chapter": "059",
+        "path": "tex/01-bala/059.tex",
+        "characters": 4739,
+        "units": 15
+      },
+      {
+        "division": "01-bala",
+        "chapter": "060",
+        "path": "tex/01-bala/060.tex",
+        "characters": 7050,
+        "units": 24
+      },
+      {
+        "division": "01-bala",
+        "chapter": "061",
+        "path": "tex/01-bala/061.tex",
+        "characters": 5051,
+        "units": 20
+      },
+      {
+        "division": "01-bala",
+        "chapter": "062",
+        "path": "tex/01-bala/062.tex",
+        "characters": 6160,
+        "units": 24
+      },
+      {
+        "division": "01-bala",
+        "chapter": "063",
+        "path": "tex/01-bala/063.tex",
+        "characters": 5876,
+        "units": 20
+      },
+      {
+        "division": "01-bala",
+        "chapter": "064",
+        "path": "tex/01-bala/064.tex",
+        "characters": 4377,
+        "units": 18
+      },
+      {
+        "division": "01-bala",
+        "chapter": "065",
+        "path": "tex/01-bala/065.tex",
+        "characters": 9010,
+        "units": 32
+      },
+      {
+        "division": "01-bala",
+        "chapter": "066",
+        "path": "tex/01-bala/066.tex",
+        "characters": 5774,
+        "units": 19
+      },
+      {
+        "division": "01-bala",
+        "chapter": "067",
+        "path": "tex/01-bala/067.tex",
+        "characters": 5783,
+        "units": 21
+      },
+      {
+        "division": "01-bala",
+        "chapter": "068",
+        "path": "tex/01-bala/068.tex",
+        "characters": 4014,
+        "units": 16
+      },
+      {
+        "division": "01-bala",
+        "chapter": "069",
+        "path": "tex/01-bala/069.tex",
+        "characters": 4119,
+        "units": 16
+      },
+      {
+        "division": "01-bala",
+        "chapter": "070",
+        "path": "tex/01-bala/070.tex",
+        "characters": 9945,
+        "units": 36
+      },
+      {
+        "division": "01-bala",
+        "chapter": "071",
+        "path": "tex/01-bala/071.tex",
+        "characters": 5213,
+        "units": 21
+      },
+      {
+        "division": "01-bala",
+        "chapter": "072",
+        "path": "tex/01-bala/072.tex",
+        "characters": 5591,
+        "units": 22
+      },
+      {
+        "division": "01-bala",
+        "chapter": "073",
+        "path": "tex/01-bala/073.tex",
+        "characters": 8918,
+        "units": 22
+      },
+      {
+        "division": "01-bala",
+        "chapter": "074",
+        "path": "tex/01-bala/074.tex",
+        "characters": 5179,
+        "units": 14
+      },
+      {
+        "division": "01-bala",
+        "chapter": "075",
+        "path": "tex/01-bala/075.tex",
+        "characters": 6352,
+        "units": 22
+      },
+      {
+        "division": "01-bala",
+        "chapter": "076",
+        "path": "tex/01-bala/076.tex",
+        "characters": 5438,
+        "units": 23
+      },
+      {
+        "division": "01-bala",
+        "chapter": "077",
+        "path": "tex/01-bala/077.tex",
+        "characters": 6518,
+        "units": 22
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "001",
+        "path": "tex/02-ayodhya/001.tex",
+        "characters": 12912,
+        "units": 45
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "002",
+        "path": "tex/02-ayodhya/002.tex",
+        "characters": 13654,
+        "units": 45
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "003",
+        "path": "tex/02-ayodhya/003.tex",
+        "characters": 11508,
+        "units": 35
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "004",
+        "path": "tex/02-ayodhya/004.tex",
+        "characters": 10208,
+        "units": 37
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "005",
+        "path": "tex/02-ayodhya/005.tex",
+        "characters": 5426,
+        "units": 24
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "006",
+        "path": "tex/02-ayodhya/006.tex",
+        "characters": 6298,
+        "units": 22
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "007",
+        "path": "tex/02-ayodhya/007.tex",
+        "characters": 7927,
+        "units": 28
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "008",
+        "path": "tex/02-ayodhya/008.tex",
+        "characters": 9094,
+        "units": 38
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "009",
+        "path": "tex/02-ayodhya/009.tex",
+        "characters": 14999,
+        "units": 54
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "010",
+        "path": "tex/02-ayodhya/010.tex",
+        "characters": 8914,
+        "units": 25
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "011",
+        "path": "tex/02-ayodhya/011.tex",
+        "characters": 6442,
+        "units": 25
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "012",
+        "path": "tex/02-ayodhya/012.tex",
+        "characters": 26300,
+        "units": 100
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "013",
+        "path": "tex/02-ayodhya/013.tex",
+        "characters": 5887,
+        "units": 25
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "014",
+        "path": "tex/02-ayodhya/014.tex",
+        "characters": 15033,
+        "units": 49
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "015",
+        "path": "tex/02-ayodhya/015.tex",
+        "characters": 11218,
+        "units": 22
+      }
+    ],
+    "title": "Volume 1"
+  },
+  {
+    "number": 2,
+    "content": "volumes/02.tex",
+    "chapters": [
+      {
+        "division": "02-ayodhya",
+        "chapter": "016",
+        "path": "tex/02-ayodhya/016.tex",
+        "characters": 10442,
+        "units": 37
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "017",
+        "path": "tex/02-ayodhya/017.tex",
+        "characters": 4610,
+        "units": 14
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "018",
+        "path": "tex/02-ayodhya/018.tex",
+        "characters": 8857,
+        "units": 38
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "019",
+        "path": "tex/02-ayodhya/019.tex",
+        "characters": 8987,
+        "units": 38
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "020",
+        "path": "tex/02-ayodhya/020.tex",
+        "characters": 13946,
+        "units": 46
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "021",
+        "path": "tex/02-ayodhya/021.tex",
+        "characters": 15788,
+        "units": 61
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "022",
+        "path": "tex/02-ayodhya/022.tex",
+        "characters": 6936,
+        "units": 25
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "023",
+        "path": "tex/02-ayodhya/023.tex",
+        "characters": 10326,
+        "units": 29
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "024",
+        "path": "tex/02-ayodhya/024.tex",
+        "characters": 8433,
+        "units": 32
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "025",
+        "path": "tex/02-ayodhya/025.tex",
+        "characters": 11344,
+        "units": 34
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "026",
+        "path": "tex/02-ayodhya/026.tex",
+        "characters": 8367,
+        "units": 35
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "027",
+        "path": "tex/02-ayodhya/027.tex",
+        "characters": 5901,
+        "units": 20
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "028",
+        "path": "tex/02-ayodhya/028.tex",
+        "characters": 5896,
+        "units": 23
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "029",
+        "path": "tex/02-ayodhya/029.tex",
+        "characters": 5244,
+        "units": 23
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "030",
+        "path": "tex/02-ayodhya/030.tex",
+        "characters": 10108,
+        "units": 42
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "031",
+        "path": "tex/02-ayodhya/031.tex",
+        "characters": 7991,
+        "units": 30
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "032",
+        "path": "tex/02-ayodhya/032.tex",
+        "characters": 9918,
+        "units": 29
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "033",
+        "path": "tex/02-ayodhya/033.tex",
+        "characters": 7158,
+        "units": 26
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "034",
+        "path": "tex/02-ayodhya/034.tex",
+        "characters": 13726,
+        "units": 51
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "035",
+        "path": "tex/02-ayodhya/035.tex",
+        "characters": 7889,
+        "units": 29
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "036",
+        "path": "tex/02-ayodhya/036.tex",
+        "characters": 7139,
+        "units": 31
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "037",
+        "path": "tex/02-ayodhya/037.tex",
+        "characters": 8389,
+        "units": 32
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "038",
+        "path": "tex/02-ayodhya/038.tex",
+        "characters": 4015,
+        "units": 14
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "039",
+        "path": "tex/02-ayodhya/039.tex",
+        "characters": 8980,
+        "units": 39
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "040",
+        "path": "tex/02-ayodhya/040.tex",
+        "characters": 11007,
+        "units": 47
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "041",
+        "path": "tex/02-ayodhya/041.tex",
+        "characters": 4183,
+        "units": 20
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "042",
+        "path": "tex/02-ayodhya/042.tex",
+        "characters": 7853,
+        "units": 30
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "043",
+        "path": "tex/02-ayodhya/043.tex",
+        "characters": 4671,
+        "units": 20
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "044",
+        "path": "tex/02-ayodhya/044.tex",
+        "characters": 6955,
+        "units": 27
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "045",
+        "path": "tex/02-ayodhya/045.tex",
+        "characters": 7272,
+        "units": 32
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "046",
+        "path": "tex/02-ayodhya/046.tex",
+        "characters": 7388,
+        "units": 32
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "047",
+        "path": "tex/02-ayodhya/047.tex",
+        "characters": 4093,
+        "units": 17
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "048",
+        "path": "tex/02-ayodhya/048.tex",
+        "characters": 8432,
+        "units": 30
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "049",
+        "path": "tex/02-ayodhya/049.tex",
+        "characters": 4087,
+        "units": 15
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "050",
+        "path": "tex/02-ayodhya/050.tex",
+        "characters": 11206,
+        "units": 32
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "051",
+        "path": "tex/02-ayodhya/051.tex",
+        "characters": 5741,
+        "units": 22
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "052",
+        "path": "tex/02-ayodhya/052.tex",
+        "characters": 22231,
+        "units": 87
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "053",
+        "path": "tex/02-ayodhya/053.tex",
+        "characters": 7758,
+        "units": 34
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "054",
+        "path": "tex/02-ayodhya/054.tex",
+        "characters": 9219,
+        "units": 34
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "055",
+        "path": "tex/02-ayodhya/055.tex",
+        "characters": 7160,
+        "units": 27
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "056",
+        "path": "tex/02-ayodhya/056.tex",
+        "characters": 8275,
+        "units": 32
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "057",
+        "path": "tex/02-ayodhya/057.tex",
+        "characters": 7322,
+        "units": 29
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "058",
+        "path": "tex/02-ayodhya/058.tex",
+        "characters": 7985,
+        "units": 31
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "059",
+        "path": "tex/02-ayodhya/059.tex",
+        "characters": 7520,
+        "units": 26
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "060",
+        "path": "tex/02-ayodhya/060.tex",
+        "characters": 5109,
+        "units": 21
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "061",
+        "path": "tex/02-ayodhya/061.tex",
+        "characters": 6276,
+        "units": 26
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "062",
+        "path": "tex/02-ayodhya/062.tex",
+        "characters": 4296,
+        "units": 18
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "063",
+        "path": "tex/02-ayodhya/063.tex",
+        "characters": 11982,
+        "units": 38
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "064",
+        "path": "tex/02-ayodhya/064.tex",
+        "characters": 16862,
+        "units": 67
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "065",
+        "path": "tex/02-ayodhya/065.tex",
+        "characters": 6475,
+        "units": 24
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "066",
+        "path": "tex/02-ayodhya/066.tex",
+        "characters": 6740,
+        "units": 23
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "067",
+        "path": "tex/02-ayodhya/067.tex",
+        "characters": 8063,
+        "units": 32
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "068",
+        "path": "tex/02-ayodhya/068.tex",
+        "characters": 4890,
+        "units": 21
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "069",
+        "path": "tex/02-ayodhya/069.tex",
+        "characters": 4465,
+        "units": 17
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "070",
+        "path": "tex/02-ayodhya/070.tex",
+        "characters": 6482,
+        "units": 30
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "071",
+        "path": "tex/02-ayodhya/071.tex",
+        "characters": 10630,
+        "units": 31
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "072",
+        "path": "tex/02-ayodhya/072.tex",
+        "characters": 12174,
+        "units": 47
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "073",
+        "path": "tex/02-ayodhya/073.tex",
+        "characters": 6094,
+        "units": 28
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "074",
+        "path": "tex/02-ayodhya/074.tex",
+        "characters": 8432,
+        "units": 32
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "075",
+        "path": "tex/02-ayodhya/075.tex",
+        "characters": 15103,
+        "units": 58
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "076",
+        "path": "tex/02-ayodhya/076.tex",
+        "characters": 5188,
+        "units": 20
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "077",
+        "path": "tex/02-ayodhya/077.tex",
+        "characters": 5691,
+        "units": 24
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "078",
+        "path": "tex/02-ayodhya/078.tex",
+        "characters": 5584,
+        "units": 25
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "079",
+        "path": "tex/02-ayodhya/079.tex",
+        "characters": 3856,
+        "units": 15
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "080",
+        "path": "tex/02-ayodhya/080.tex",
+        "characters": 4688,
+        "units": 13
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "081",
+        "path": "tex/02-ayodhya/081.tex",
+        "characters": 3575,
+        "units": 13
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "082",
+        "path": "tex/02-ayodhya/082.tex",
+        "characters": 7415,
+        "units": 31
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "083",
+        "path": "tex/02-ayodhya/083.tex",
+        "characters": 5156,
+        "units": 19
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "084",
+        "path": "tex/02-ayodhya/084.tex",
+        "characters": 3685,
+        "units": 17
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "085",
+        "path": "tex/02-ayodhya/085.tex",
+        "characters": 4829,
+        "units": 21
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "086",
+        "path": "tex/02-ayodhya/086.tex",
+        "characters": 5098,
+        "units": 20
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "087",
+        "path": "tex/02-ayodhya/087.tex",
+        "characters": 5098,
+        "units": 21
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "088",
+        "path": "tex/02-ayodhya/088.tex",
+        "characters": 6462,
+        "units": 23
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "089",
+        "path": "tex/02-ayodhya/089.tex",
+        "characters": 5012,
+        "units": 20
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "090",
+        "path": "tex/02-ayodhya/090.tex",
+        "characters": 5355,
+        "units": 20
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "091",
+        "path": "tex/02-ayodhya/091.tex",
+        "characters": 17375,
+        "units": 70
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "092",
+        "path": "tex/02-ayodhya/092.tex",
+        "characters": 8336,
+        "units": 31
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "093",
+        "path": "tex/02-ayodhya/093.tex",
+        "characters": 5857,
+        "units": 28
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "094",
+        "path": "tex/02-ayodhya/094.tex",
+        "characters": 5956,
+        "units": 22
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "095",
+        "path": "tex/02-ayodhya/095.tex",
+        "characters": 4468,
+        "units": 18
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "096",
+        "path": "tex/02-ayodhya/096.tex",
+        "characters": 6523,
+        "units": 24
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "097",
+        "path": "tex/02-ayodhya/097.tex",
+        "characters": 6588,
+        "units": 27
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "098",
+        "path": "tex/02-ayodhya/098.tex",
+        "characters": 3884,
+        "units": 17
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "099",
+        "path": "tex/02-ayodhya/099.tex",
+        "characters": 8775,
+        "units": 32
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "100",
+        "path": "tex/02-ayodhya/100.tex",
+        "characters": 18104,
+        "units": 64
+      }
+    ],
+    "title": "Volume 2"
+  },
+  {
+    "number": 3,
+    "content": "volumes/03.tex",
+    "chapters": [
+      {
+        "division": "02-ayodhya",
+        "chapter": "101",
+        "path": "tex/02-ayodhya/101.tex",
+        "characters": 5867,
+        "units": 24
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "102",
+        "path": "tex/02-ayodhya/102.tex",
+        "characters": 2105,
+        "units": 9
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "103",
+        "path": "tex/02-ayodhya/103.tex",
+        "characters": 10926,
+        "units": 40
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "104",
+        "path": "tex/02-ayodhya/104.tex",
+        "characters": 7346,
+        "units": 30
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "105",
+        "path": "tex/02-ayodhya/105.tex",
+        "characters": 10385,
+        "units": 33
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "106",
+        "path": "tex/02-ayodhya/106.tex",
+        "characters": 8227,
+        "units": 33
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "107",
+        "path": "tex/02-ayodhya/107.tex",
+        "characters": 4364,
+        "units": 18
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "108",
+        "path": "tex/02-ayodhya/108.tex",
+        "characters": 4156,
+        "units": 16
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "109",
+        "path": "tex/02-ayodhya/109.tex",
+        "characters": 10662,
+        "units": 38
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "110",
+        "path": "tex/02-ayodhya/110.tex",
+        "characters": 7728,
+        "units": 31
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "111",
+        "path": "tex/02-ayodhya/111.tex",
+        "characters": 7653,
+        "units": 28
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "112",
+        "path": "tex/02-ayodhya/112.tex",
+        "characters": 7008,
+        "units": 28
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "113",
+        "path": "tex/02-ayodhya/113.tex",
+        "characters": 5025,
+        "units": 24
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "114",
+        "path": "tex/02-ayodhya/114.tex",
+        "characters": 6495,
+        "units": 24
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "115",
+        "path": "tex/02-ayodhya/115.tex",
+        "characters": 5272,
+        "units": 23
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "116",
+        "path": "tex/02-ayodhya/116.tex",
+        "characters": 5685,
+        "units": 23
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "117",
+        "path": "tex/02-ayodhya/117.tex",
+        "characters": 6506,
+        "units": 23
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "118",
+        "path": "tex/02-ayodhya/118.tex",
+        "characters": 11557,
+        "units": 52
+      },
+      {
+        "division": "02-ayodhya",
+        "chapter": "119",
+        "path": "tex/02-ayodhya/119.tex",
+        "characters": 4802,
+        "units": 20
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "001",
+        "path": "tex/03-aranya/001.tex",
+        "characters": 5367,
+        "units": 12
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "002",
+        "path": "tex/03-aranya/002.tex",
+        "characters": 5801,
+        "units": 16
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "003",
+        "path": "tex/03-aranya/003.tex",
+        "characters": 6393,
+        "units": 22
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "004",
+        "path": "tex/03-aranya/004.tex",
+        "characters": 8057,
+        "units": 28
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "005",
+        "path": "tex/03-aranya/005.tex",
+        "characters": 8886,
+        "units": 34
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "006",
+        "path": "tex/03-aranya/006.tex",
+        "characters": 5770,
+        "units": 21
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "007",
+        "path": "tex/03-aranya/007.tex",
+        "characters": 5211,
+        "units": 22
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "008",
+        "path": "tex/03-aranya/008.tex",
+        "characters": 3929,
+        "units": 15
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "009",
+        "path": "tex/03-aranya/009.tex",
+        "characters": 7548,
+        "units": 28
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "010",
+        "path": "tex/03-aranya/010.tex",
+        "characters": 5059,
+        "units": 19
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "011",
+        "path": "tex/03-aranya/011.tex",
+        "characters": 19264,
+        "units": 76
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "012",
+        "path": "tex/03-aranya/012.tex",
+        "characters": 13034,
+        "units": 48
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "013",
+        "path": "tex/03-aranya/013.tex",
+        "characters": 7095,
+        "units": 30
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "014",
+        "path": "tex/03-aranya/014.tex",
+        "characters": 6208,
+        "units": 22
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "015",
+        "path": "tex/03-aranya/015.tex",
+        "characters": 9808,
+        "units": 39
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "016",
+        "path": "tex/03-aranya/016.tex",
+        "characters": 6563,
+        "units": 24
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "017",
+        "path": "tex/03-aranya/017.tex",
+        "characters": 6078,
+        "units": 25
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "018",
+        "path": "tex/03-aranya/018.tex",
+        "characters": 5458,
+        "units": 21
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "019",
+        "path": "tex/03-aranya/019.tex",
+        "characters": 5367,
+        "units": 21
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "020",
+        "path": "tex/03-aranya/020.tex",
+        "characters": 4802,
+        "units": 17
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "021",
+        "path": "tex/03-aranya/021.tex",
+        "characters": 5198,
+        "units": 18
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "022",
+        "path": "tex/03-aranya/022.tex",
+        "characters": 7257,
+        "units": 26
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "023",
+        "path": "tex/03-aranya/023.tex",
+        "characters": 7967,
+        "units": 29
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "024",
+        "path": "tex/03-aranya/024.tex",
+        "characters": 9842,
+        "units": 36
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "025",
+        "path": "tex/03-aranya/025.tex",
+        "characters": 8263,
+        "units": 29
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "026",
+        "path": "tex/03-aranya/026.tex",
+        "characters": 4216,
+        "units": 19
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "027",
+        "path": "tex/03-aranya/027.tex",
+        "characters": 6904,
+        "units": 26
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "028",
+        "path": "tex/03-aranya/028.tex",
+        "characters": 6087,
+        "units": 26
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "029",
+        "path": "tex/03-aranya/029.tex",
+        "characters": 9416,
+        "units": 35
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "030",
+        "path": "tex/03-aranya/030.tex",
+        "characters": 10930,
+        "units": 45
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "031",
+        "path": "tex/03-aranya/031.tex",
+        "characters": 5596,
+        "units": 16
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "032",
+        "path": "tex/03-aranya/032.tex",
+        "characters": 5538,
+        "units": 22
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "033",
+        "path": "tex/03-aranya/033.tex",
+        "characters": 5535,
+        "units": 20
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "034",
+        "path": "tex/03-aranya/034.tex",
+        "characters": 8647,
+        "units": 23
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "035",
+        "path": "tex/03-aranya/035.tex",
+        "characters": 5061,
+        "units": 16
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "036",
+        "path": "tex/03-aranya/036.tex",
+        "characters": 5436,
+        "units": 21
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "037",
+        "path": "tex/03-aranya/037.tex",
+        "characters": 7485,
+        "units": 27
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "038",
+        "path": "tex/03-aranya/038.tex",
+        "characters": 5385,
+        "units": 20
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "039",
+        "path": "tex/03-aranya/039.tex",
+        "characters": 5735,
+        "units": 23
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "040",
+        "path": "tex/03-aranya/040.tex",
+        "characters": 4722,
+        "units": 20
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "041",
+        "path": "tex/03-aranya/041.tex",
+        "characters": 7329,
+        "units": 26
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "042",
+        "path": "tex/03-aranya/042.tex",
+        "characters": 11041,
+        "units": 42
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "043",
+        "path": "tex/03-aranya/043.tex",
+        "characters": 5713,
+        "units": 18
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "044",
+        "path": "tex/03-aranya/044.tex",
+        "characters": 9025,
+        "units": 30
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "045",
+        "path": "tex/03-aranya/045.tex",
+        "characters": 8237,
+        "units": 31
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "046",
+        "path": "tex/03-aranya/046.tex",
+        "characters": 10325,
+        "units": 38
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "047",
+        "path": "tex/03-aranya/047.tex",
+        "characters": 5327,
+        "units": 21
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "048",
+        "path": "tex/03-aranya/048.tex",
+        "characters": 8639,
+        "units": 35
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "049",
+        "path": "tex/03-aranya/049.tex",
+        "characters": 6228,
+        "units": 25
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "050",
+        "path": "tex/03-aranya/050.tex",
+        "characters": 9777,
+        "units": 37
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "051",
+        "path": "tex/03-aranya/051.tex",
+        "characters": 9623,
+        "units": 37
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "052",
+        "path": "tex/03-aranya/052.tex",
+        "characters": 5747,
+        "units": 19
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "053",
+        "path": "tex/03-aranya/053.tex",
+        "characters": 6431,
+        "units": 25
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "054",
+        "path": "tex/03-aranya/054.tex",
+        "characters": 7848,
+        "units": 29
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "055",
+        "path": "tex/03-aranya/055.tex",
+        "characters": 14052,
+        "units": 54
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "056",
+        "path": "tex/03-aranya/056.tex",
+        "characters": 9551,
+        "units": 38
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "057",
+        "path": "tex/03-aranya/057.tex",
+        "characters": 5685,
+        "units": 26
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "058",
+        "path": "tex/03-aranya/058.tex",
+        "characters": 8185,
+        "units": 31
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "059",
+        "path": "tex/03-aranya/059.tex",
+        "characters": 6309,
+        "units": 21
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "060",
+        "path": "tex/03-aranya/060.tex",
+        "characters": 4264,
+        "units": 18
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "061",
+        "path": "tex/03-aranya/061.tex",
+        "characters": 5689,
+        "units": 20
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "062",
+        "path": "tex/03-aranya/062.tex",
+        "characters": 16032,
+        "units": 55
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "063",
+        "path": "tex/03-aranya/063.tex",
+        "characters": 3853,
+        "units": 10
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "064",
+        "path": "tex/03-aranya/064.tex",
+        "characters": 4131,
+        "units": 19
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "065",
+        "path": "tex/03-aranya/065.tex",
+        "characters": 6064,
+        "units": 24
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "066",
+        "path": "tex/03-aranya/066.tex",
+        "characters": 8735,
+        "units": 33
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "067",
+        "path": "tex/03-aranya/067.tex",
+        "characters": 10978,
+        "units": 39
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "068",
+        "path": "tex/03-aranya/068.tex",
+        "characters": 4526,
+        "units": 18
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "069",
+        "path": "tex/03-aranya/069.tex",
+        "characters": 7282,
+        "units": 25
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "070",
+        "path": "tex/03-aranya/070.tex",
+        "characters": 6420,
+        "units": 17
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "071",
+        "path": "tex/03-aranya/071.tex",
+        "characters": 10970,
+        "units": 26
+      },
+      {
+        "division": "03-aranya",
+        "chapter": "072",
+        "path": "tex/03-aranya/072.tex",
+        "characters": 7619,
+        "units": 28
+      }
+    ],
+    "title": "Volume 3"
+  },
+  {
+    "number": 4,
+    "content": "volumes/04.tex",
+    "chapters": [
+      {
+        "division": "03-aranya",
+        "chapter": "073",
+        "path": "tex/03-aranya/073.tex",
+        "characters": 6676,
+        "units": 16
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "001",
+        "path": "tex/04-kishkindha/001.tex",
+        "characters": 27565,
+        "units": 110
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "002",
+        "path": "tex/04-kishkindha/002.tex",
+        "characters": 6327,
+        "units": 28
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "003",
+        "path": "tex/04-kishkindha/003.tex",
+        "characters": 7999,
+        "units": 27
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "004",
+        "path": "tex/04-kishkindha/004.tex",
+        "characters": 8040,
+        "units": 31
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "005",
+        "path": "tex/04-kishkindha/005.tex",
+        "characters": 6919,
+        "units": 27
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "006",
+        "path": "tex/04-kishkindha/006.tex",
+        "characters": 5400,
+        "units": 21
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "007",
+        "path": "tex/04-kishkindha/007.tex",
+        "characters": 5671,
+        "units": 25
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "008",
+        "path": "tex/04-kishkindha/008.tex",
+        "characters": 9737,
+        "units": 46
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "009",
+        "path": "tex/04-kishkindha/009.tex",
+        "characters": 5451,
+        "units": 22
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "010",
+        "path": "tex/04-kishkindha/010.tex",
+        "characters": 7415,
+        "units": 32
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "011",
+        "path": "tex/04-kishkindha/011.tex",
+        "characters": 19668,
+        "units": 85
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "012",
+        "path": "tex/04-kishkindha/012.tex",
+        "characters": 8487,
+        "units": 39
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "013",
+        "path": "tex/04-kishkindha/013.tex",
+        "characters": 6112,
+        "units": 22
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "014",
+        "path": "tex/04-kishkindha/014.tex",
+        "characters": 4901,
+        "units": 17
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "015",
+        "path": "tex/04-kishkindha/015.tex",
+        "characters": 6815,
+        "units": 27
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "016",
+        "path": "tex/04-kishkindha/016.tex",
+        "characters": 8482,
+        "units": 37
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "017",
+        "path": "tex/04-kishkindha/017.tex",
+        "characters": 12347,
+        "units": 45
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "018",
+        "path": "tex/04-kishkindha/018.tex",
+        "characters": 15138,
+        "units": 54
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "019",
+        "path": "tex/04-kishkindha/019.tex",
+        "characters": 5960,
+        "units": 24
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "020",
+        "path": "tex/04-kishkindha/020.tex",
+        "characters": 5605,
+        "units": 24
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "021",
+        "path": "tex/04-kishkindha/021.tex",
+        "characters": 4395,
+        "units": 17
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "022",
+        "path": "tex/04-kishkindha/022.tex",
+        "characters": 7146,
+        "units": 29
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "023",
+        "path": "tex/04-kishkindha/023.tex",
+        "characters": 6302,
+        "units": 29
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "024",
+        "path": "tex/04-kishkindha/024.tex",
+        "characters": 12203,
+        "units": 44
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "025",
+        "path": "tex/04-kishkindha/025.tex",
+        "characters": 10835,
+        "units": 50
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "026",
+        "path": "tex/04-kishkindha/026.tex",
+        "characters": 8806,
+        "units": 26
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "027",
+        "path": "tex/04-kishkindha/027.tex",
+        "characters": 10129,
+        "units": 37
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "028",
+        "path": "tex/04-kishkindha/028.tex",
+        "characters": 17082,
+        "units": 66
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "029",
+        "path": "tex/04-kishkindha/029.tex",
+        "characters": 7667,
+        "units": 24
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "030",
+        "path": "tex/04-kishkindha/030.tex",
+        "characters": 20839,
+        "units": 81
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "031",
+        "path": "tex/04-kishkindha/031.tex",
+        "characters": 11562,
+        "units": 41
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "032",
+        "path": "tex/04-kishkindha/032.tex",
+        "characters": 4993,
+        "units": 21
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "033",
+        "path": "tex/04-kishkindha/033.tex",
+        "characters": 14603,
+        "units": 53
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "034",
+        "path": "tex/04-kishkindha/034.tex",
+        "characters": 4558,
+        "units": 18
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "035",
+        "path": "tex/04-kishkindha/035.tex",
+        "characters": 5236,
+        "units": 20
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "036",
+        "path": "tex/04-kishkindha/036.tex",
+        "characters": 4429,
+        "units": 22
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "037",
+        "path": "tex/04-kishkindha/037.tex",
+        "characters": 7564,
+        "units": 30
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "038",
+        "path": "tex/04-kishkindha/038.tex",
+        "characters": 7044,
+        "units": 25
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "039",
+        "path": "tex/04-kishkindha/039.tex",
+        "characters": 9132,
+        "units": 36
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "040",
+        "path": "tex/04-kishkindha/040.tex",
+        "characters": 15073,
+        "units": 49
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "041",
+        "path": "tex/04-kishkindha/041.tex",
+        "characters": 11067,
+        "units": 26
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "042",
+        "path": "tex/04-kishkindha/042.tex",
+        "characters": 12506,
+        "units": 39
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "043",
+        "path": "tex/04-kishkindha/043.tex",
+        "characters": 13508,
+        "units": 52
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "044",
+        "path": "tex/04-kishkindha/044.tex",
+        "characters": 4272,
+        "units": 16
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "045",
+        "path": "tex/04-kishkindha/045.tex",
+        "characters": 3237,
+        "units": 9
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "046",
+        "path": "tex/04-kishkindha/046.tex",
+        "characters": 5078,
+        "units": 19
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "047",
+        "path": "tex/04-kishkindha/047.tex",
+        "characters": 3320,
+        "units": 12
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "048",
+        "path": "tex/04-kishkindha/048.tex",
+        "characters": 5135,
+        "units": 15
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "049",
+        "path": "tex/04-kishkindha/049.tex",
+        "characters": 4401,
+        "units": 19
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "050",
+        "path": "tex/04-kishkindha/050.tex",
+        "characters": 8237,
+        "units": 17
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "051",
+        "path": "tex/04-kishkindha/051.tex",
+        "characters": 4189,
+        "units": 15
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "052",
+        "path": "tex/04-kishkindha/052.tex",
+        "characters": 6826,
+        "units": 25
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "053",
+        "path": "tex/04-kishkindha/053.tex",
+        "characters": 6029,
+        "units": 20
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "054",
+        "path": "tex/04-kishkindha/054.tex",
+        "characters": 5666,
+        "units": 18
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "055",
+        "path": "tex/04-kishkindha/055.tex",
+        "characters": 4947,
+        "units": 16
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "056",
+        "path": "tex/04-kishkindha/056.tex",
+        "characters": 5491,
+        "units": 19
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "057",
+        "path": "tex/04-kishkindha/057.tex",
+        "characters": 4377,
+        "units": 16
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "058",
+        "path": "tex/04-kishkindha/058.tex",
+        "characters": 8153,
+        "units": 27
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "059",
+        "path": "tex/04-kishkindha/059.tex",
+        "characters": 6354,
+        "units": 25
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "060",
+        "path": "tex/04-kishkindha/060.tex",
+        "characters": 4568,
+        "units": 21
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "061",
+        "path": "tex/04-kishkindha/061.tex",
+        "characters": 3914,
+        "units": 11
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "062",
+        "path": "tex/04-kishkindha/062.tex",
+        "characters": 4177,
+        "units": 15
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "063",
+        "path": "tex/04-kishkindha/063.tex",
+        "characters": 3670,
+        "units": 15
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "064",
+        "path": "tex/04-kishkindha/064.tex",
+        "characters": 4626,
+        "units": 19
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "065",
+        "path": "tex/04-kishkindha/065.tex",
+        "characters": 6922,
+        "units": 30
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "066",
+        "path": "tex/04-kishkindha/066.tex",
+        "characters": 8361,
+        "units": 32
+      },
+      {
+        "division": "04-kishkindha",
+        "chapter": "067",
+        "path": "tex/04-kishkindha/067.tex",
+        "characters": 10256,
+        "units": 35
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "001",
+        "path": "tex/05-sundara/001.tex",
+        "characters": 43795,
+        "units": 159
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "002",
+        "path": "tex/05-sundara/002.tex",
+        "characters": 12365,
+        "units": 41
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "003",
+        "path": "tex/05-sundara/003.tex",
+        "characters": 11078,
+        "units": 37
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "004",
+        "path": "tex/05-sundara/004.tex",
+        "characters": 8163,
+        "units": 16
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "005",
+        "path": "tex/05-sundara/005.tex",
+        "characters": 8843,
+        "units": 22
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "006",
+        "path": "tex/05-sundara/006.tex",
+        "characters": 10416,
+        "units": 24
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "007",
+        "path": "tex/05-sundara/007.tex",
+        "characters": 5746,
+        "units": 14
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "008",
+        "path": "tex/05-sundara/008.tex",
+        "characters": 2896,
+        "units": 7
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "009",
+        "path": "tex/05-sundara/009.tex",
+        "characters": 18634,
+        "units": 52
+      }
+    ],
+    "title": "Volume 4"
+  },
+  {
+    "number": 5,
+    "content": "volumes/05.tex",
+    "chapters": [
+      {
+        "division": "05-sundara",
+        "chapter": "010",
+        "path": "tex/05-sundara/010.tex",
+        "characters": 12189,
+        "units": 37
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "011",
+        "path": "tex/05-sundara/011.tex",
+        "characters": 10534,
+        "units": 37
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "012",
+        "path": "tex/05-sundara/012.tex",
+        "characters": 5888,
+        "units": 22
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "013",
+        "path": "tex/05-sundara/013.tex",
+        "characters": 15918,
+        "units": 62
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "014",
+        "path": "tex/05-sundara/014.tex",
+        "characters": 11443,
+        "units": 38
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "015",
+        "path": "tex/05-sundara/015.tex",
+        "characters": 11966,
+        "units": 39
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "016",
+        "path": "tex/05-sundara/016.tex",
+        "characters": 7240,
+        "units": 30
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "017",
+        "path": "tex/05-sundara/017.tex",
+        "characters": 7895,
+        "units": 25
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "018",
+        "path": "tex/05-sundara/018.tex",
+        "characters": 6940,
+        "units": 27
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "019",
+        "path": "tex/05-sundara/019.tex",
+        "characters": 4985,
+        "units": 16
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "020",
+        "path": "tex/05-sundara/020.tex",
+        "characters": 7951,
+        "units": 34
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "021",
+        "path": "tex/05-sundara/021.tex",
+        "characters": 7988,
+        "units": 31
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "022",
+        "path": "tex/05-sundara/022.tex",
+        "characters": 10387,
+        "units": 41
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "023",
+        "path": "tex/05-sundara/023.tex",
+        "characters": 14172,
+        "units": 50
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "024",
+        "path": "tex/05-sundara/024.tex",
+        "characters": 3949,
+        "units": 18
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "025",
+        "path": "tex/05-sundara/025.tex",
+        "characters": 10055,
+        "units": 47
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "026",
+        "path": "tex/05-sundara/026.tex",
+        "characters": 10572,
+        "units": 37
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "027",
+        "path": "tex/05-sundara/027.tex",
+        "characters": 5704,
+        "units": 18
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "028",
+        "path": "tex/05-sundara/028.tex",
+        "characters": 2495,
+        "units": 8
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "029",
+        "path": "tex/05-sundara/029.tex",
+        "characters": 9456,
+        "units": 41
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "030",
+        "path": "tex/05-sundara/030.tex",
+        "characters": 3892,
+        "units": 16
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "031",
+        "path": "tex/05-sundara/031.tex",
+        "characters": 3530,
+        "units": 13
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "032",
+        "path": "tex/05-sundara/032.tex",
+        "characters": 6654,
+        "units": 26
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "033",
+        "path": "tex/05-sundara/033.tex",
+        "characters": 8649,
+        "units": 35
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "034",
+        "path": "tex/05-sundara/034.tex",
+        "characters": 20309,
+        "units": 70
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "035",
+        "path": "tex/05-sundara/035.tex",
+        "characters": 10157,
+        "units": 44
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "036",
+        "path": "tex/05-sundara/036.tex",
+        "characters": 14246,
+        "units": 64
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "037",
+        "path": "tex/05-sundara/037.tex",
+        "characters": 16103,
+        "units": 55
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "038",
+        "path": "tex/05-sundara/038.tex",
+        "characters": 11900,
+        "units": 50
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "039",
+        "path": "tex/05-sundara/039.tex",
+        "characters": 5635,
+        "units": 24
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "040",
+        "path": "tex/05-sundara/040.tex",
+        "characters": 6402,
+        "units": 18
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "041",
+        "path": "tex/05-sundara/041.tex",
+        "characters": 9451,
+        "units": 38
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "042",
+        "path": "tex/05-sundara/042.tex",
+        "characters": 5652,
+        "units": 18
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "043",
+        "path": "tex/05-sundara/043.tex",
+        "characters": 4499,
+        "units": 18
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "044",
+        "path": "tex/05-sundara/044.tex",
+        "characters": 3827,
+        "units": 13
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "045",
+        "path": "tex/05-sundara/045.tex",
+        "characters": 9184,
+        "units": 33
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "046",
+        "path": "tex/05-sundara/046.tex",
+        "characters": 12403,
+        "units": 36
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "047",
+        "path": "tex/05-sundara/047.tex",
+        "characters": 17586,
+        "units": 56
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "048",
+        "path": "tex/05-sundara/048.tex",
+        "characters": 4311,
+        "units": 6
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "049",
+        "path": "tex/05-sundara/049.tex",
+        "characters": 4349,
+        "units": 12
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "050",
+        "path": "tex/05-sundara/050.tex",
+        "characters": 10257,
+        "units": 42
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "051",
+        "path": "tex/05-sundara/051.tex",
+        "characters": 7847,
+        "units": 23
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "052",
+        "path": "tex/05-sundara/052.tex",
+        "characters": 8547,
+        "units": 34
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "053",
+        "path": "tex/05-sundara/053.tex",
+        "characters": 12333,
+        "units": 39
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "054",
+        "path": "tex/05-sundara/054.tex",
+        "characters": 7599,
+        "units": 33
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "055",
+        "path": "tex/05-sundara/055.tex",
+        "characters": 10695,
+        "units": 34
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "056",
+        "path": "tex/05-sundara/056.tex",
+        "characters": 11008,
+        "units": 41
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "057",
+        "path": "tex/05-sundara/057.tex",
+        "characters": 34508,
+        "units": 129
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "058",
+        "path": "tex/05-sundara/058.tex",
+        "characters": 7020,
+        "units": 25
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "059",
+        "path": "tex/05-sundara/059.tex",
+        "characters": 4567,
+        "units": 14
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "060",
+        "path": "tex/05-sundara/060.tex",
+        "characters": 5405,
+        "units": 20
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "061",
+        "path": "tex/05-sundara/061.tex",
+        "characters": 8165,
+        "units": 29
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "062",
+        "path": "tex/05-sundara/062.tex",
+        "characters": 7186,
+        "units": 27
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "063",
+        "path": "tex/05-sundara/063.tex",
+        "characters": 9047,
+        "units": 38
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "064",
+        "path": "tex/05-sundara/064.tex",
+        "characters": 6010,
+        "units": 19
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "065",
+        "path": "tex/05-sundara/065.tex",
+        "characters": 3146,
+        "units": 15
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "066",
+        "path": "tex/05-sundara/066.tex",
+        "characters": 8858,
+        "units": 37
+      },
+      {
+        "division": "05-sundara",
+        "chapter": "067",
+        "path": "tex/05-sundara/067.tex",
+        "characters": 6035,
+        "units": 28
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "001",
+        "path": "tex/06-yuddha/001.tex",
+        "characters": 4429,
+        "units": 19
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "002",
+        "path": "tex/06-yuddha/002.tex",
+        "characters": 5854,
+        "units": 23
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "003",
+        "path": "tex/06-yuddha/003.tex",
+        "characters": 7169,
+        "units": 27
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "004",
+        "path": "tex/06-yuddha/004.tex",
+        "characters": 26099,
+        "units": 95
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "005",
+        "path": "tex/06-yuddha/005.tex",
+        "characters": 4702,
+        "units": 23
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "006",
+        "path": "tex/06-yuddha/006.tex",
+        "characters": 4218,
+        "units": 17
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "007",
+        "path": "tex/06-yuddha/007.tex",
+        "characters": 5223,
+        "units": 19
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "008",
+        "path": "tex/06-yuddha/008.tex",
+        "characters": 5125,
+        "units": 19
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "009",
+        "path": "tex/06-yuddha/009.tex",
+        "characters": 5463,
+        "units": 16
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "010",
+        "path": "tex/06-yuddha/010.tex",
+        "characters": 7282,
+        "units": 20
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "011",
+        "path": "tex/06-yuddha/011.tex",
+        "characters": 7159,
+        "units": 28
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "012",
+        "path": "tex/06-yuddha/012.tex",
+        "characters": 9040,
+        "units": 36
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "013",
+        "path": "tex/06-yuddha/013.tex",
+        "characters": 4416,
+        "units": 20
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "014",
+        "path": "tex/06-yuddha/014.tex",
+        "characters": 6174,
+        "units": 20
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "015",
+        "path": "tex/06-yuddha/015.tex",
+        "characters": 4001,
+        "units": 15
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "016",
+        "path": "tex/06-yuddha/016.tex",
+        "characters": 5808,
+        "units": 25
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "017",
+        "path": "tex/06-yuddha/017.tex",
+        "characters": 14729,
+        "units": 64
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "018",
+        "path": "tex/06-yuddha/018.tex",
+        "characters": 8876,
+        "units": 37
+      }
+    ],
+    "title": "Volume 5"
+  },
+  {
+    "number": 6,
+    "content": "volumes/06.tex",
+    "chapters": [
+      {
+        "division": "06-yuddha",
+        "chapter": "019",
+        "path": "tex/06-yuddha/019.tex",
+        "characters": 8721,
+        "units": 35
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "020",
+        "path": "tex/06-yuddha/020.tex",
+        "characters": 8173,
+        "units": 26
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "021",
+        "path": "tex/06-yuddha/021.tex",
+        "characters": 7891,
+        "units": 23
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "022",
+        "path": "tex/06-yuddha/022.tex",
+        "characters": 18828,
+        "units": 71
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "023",
+        "path": "tex/06-yuddha/023.tex",
+        "characters": 3631,
+        "units": 16
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "024",
+        "path": "tex/06-yuddha/024.tex",
+        "characters": 9810,
+        "units": 43
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "025",
+        "path": "tex/06-yuddha/025.tex",
+        "characters": 7143,
+        "units": 26
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "026",
+        "path": "tex/06-yuddha/026.tex",
+        "characters": 9512,
+        "units": 23
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "027",
+        "path": "tex/06-yuddha/027.tex",
+        "characters": 9946,
+        "units": 19
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "028",
+        "path": "tex/06-yuddha/028.tex",
+        "characters": 8934,
+        "units": 21
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "029",
+        "path": "tex/06-yuddha/029.tex",
+        "characters": 6658,
+        "units": 23
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "030",
+        "path": "tex/06-yuddha/030.tex",
+        "characters": 7338,
+        "units": 35
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "031",
+        "path": "tex/06-yuddha/031.tex",
+        "characters": 9281,
+        "units": 38
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "032",
+        "path": "tex/06-yuddha/032.tex",
+        "characters": 9696,
+        "units": 39
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "033",
+        "path": "tex/06-yuddha/033.tex",
+        "characters": 8260,
+        "units": 30
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "034",
+        "path": "tex/06-yuddha/034.tex",
+        "characters": 6151,
+        "units": 27
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "035",
+        "path": "tex/06-yuddha/035.tex",
+        "characters": 8528,
+        "units": 33
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "036",
+        "path": "tex/06-yuddha/036.tex",
+        "characters": 4665,
+        "units": 21
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "037",
+        "path": "tex/06-yuddha/037.tex",
+        "characters": 8049,
+        "units": 28
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "038",
+        "path": "tex/06-yuddha/038.tex",
+        "characters": 3225,
+        "units": 11
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "039",
+        "path": "tex/06-yuddha/039.tex",
+        "characters": 6010,
+        "units": 15
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "040",
+        "path": "tex/06-yuddha/040.tex",
+        "characters": 7087,
+        "units": 19
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "041",
+        "path": "tex/06-yuddha/041.tex",
+        "characters": 20933,
+        "units": 84
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "042",
+        "path": "tex/06-yuddha/042.tex",
+        "characters": 9584,
+        "units": 42
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "043",
+        "path": "tex/06-yuddha/043.tex",
+        "characters": 9862,
+        "units": 40
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "044",
+        "path": "tex/06-yuddha/044.tex",
+        "characters": 8465,
+        "units": 34
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "045",
+        "path": "tex/06-yuddha/045.tex",
+        "characters": 6219,
+        "units": 24
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "046",
+        "path": "tex/06-yuddha/046.tex",
+        "characters": 10849,
+        "units": 43
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "047",
+        "path": "tex/06-yuddha/047.tex",
+        "characters": 4982,
+        "units": 18
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "048",
+        "path": "tex/06-yuddha/048.tex",
+        "characters": 8410,
+        "units": 34
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "049",
+        "path": "tex/06-yuddha/049.tex",
+        "characters": 6715,
+        "units": 29
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "050",
+        "path": "tex/06-yuddha/050.tex",
+        "characters": 13721,
+        "units": 58
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "051",
+        "path": "tex/06-yuddha/051.tex",
+        "characters": 7799,
+        "units": 28
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "052",
+        "path": "tex/06-yuddha/052.tex",
+        "characters": 9627,
+        "units": 38
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "053",
+        "path": "tex/06-yuddha/053.tex",
+        "characters": 6947,
+        "units": 27
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "054",
+        "path": "tex/06-yuddha/054.tex",
+        "characters": 8217,
+        "units": 33
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "055",
+        "path": "tex/06-yuddha/055.tex",
+        "characters": 6831,
+        "units": 28
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "056",
+        "path": "tex/06-yuddha/056.tex",
+        "characters": 8144,
+        "units": 37
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "057",
+        "path": "tex/06-yuddha/057.tex",
+        "characters": 9800,
+        "units": 37
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "058",
+        "path": "tex/06-yuddha/058.tex",
+        "characters": 12695,
+        "units": 49
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "059",
+        "path": "tex/06-yuddha/059.tex",
+        "characters": 37172,
+        "units": 134
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "060",
+        "path": "tex/06-yuddha/060.tex",
+        "characters": 21632,
+        "units": 84
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "061",
+        "path": "tex/06-yuddha/061.tex",
+        "characters": 8730,
+        "units": 36
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "062",
+        "path": "tex/06-yuddha/062.tex",
+        "characters": 5081,
+        "units": 21
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "063",
+        "path": "tex/06-yuddha/063.tex",
+        "characters": 12991,
+        "units": 49
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "064",
+        "path": "tex/06-yuddha/064.tex",
+        "characters": 8073,
+        "units": 30
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "065",
+        "path": "tex/06-yuddha/065.tex",
+        "characters": 12461,
+        "units": 48
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "066",
+        "path": "tex/06-yuddha/066.tex",
+        "characters": 6984,
+        "units": 30
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "067",
+        "path": "tex/06-yuddha/067.tex",
+        "characters": 42494,
+        "units": 159
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "068",
+        "path": "tex/06-yuddha/068.tex",
+        "characters": 5191,
+        "units": 20
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "069",
+        "path": "tex/06-yuddha/069.tex",
+        "characters": 22395,
+        "units": 85
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "070",
+        "path": "tex/06-yuddha/070.tex",
+        "characters": 15124,
+        "units": 57
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "071",
+        "path": "tex/06-yuddha/071.tex",
+        "characters": 25638,
+        "units": 95
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "072",
+        "path": "tex/06-yuddha/072.tex",
+        "characters": 3773,
+        "units": 12
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "073",
+        "path": "tex/06-yuddha/073.tex",
+        "characters": 16922,
+        "units": 64
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "074",
+        "path": "tex/06-yuddha/074.tex",
+        "characters": 18432,
+        "units": 63
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "075",
+        "path": "tex/06-yuddha/075.tex",
+        "characters": 15721,
+        "units": 56
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "076",
+        "path": "tex/06-yuddha/076.tex",
+        "characters": 20605,
+        "units": 74
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "077",
+        "path": "tex/06-yuddha/077.tex",
+        "characters": 5671,
+        "units": 21
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "078",
+        "path": "tex/06-yuddha/078.tex",
+        "characters": 4335,
+        "units": 18
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "079",
+        "path": "tex/06-yuddha/079.tex",
+        "characters": 8862,
+        "units": 37
+      }
+    ],
+    "title": "Volume 6"
+  },
+  {
+    "number": 7,
+    "content": "volumes/07.tex",
+    "chapters": [
+      {
+        "division": "06-yuddha",
+        "chapter": "080",
+        "path": "tex/06-yuddha/080.tex",
+        "characters": 9358,
+        "units": 42
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "081",
+        "path": "tex/06-yuddha/081.tex",
+        "characters": 7932,
+        "units": 32
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "082",
+        "path": "tex/06-yuddha/082.tex",
+        "characters": 5655,
+        "units": 24
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "083",
+        "path": "tex/06-yuddha/083.tex",
+        "characters": 11139,
+        "units": 42
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "084",
+        "path": "tex/06-yuddha/084.tex",
+        "characters": 5072,
+        "units": 21
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "085",
+        "path": "tex/06-yuddha/085.tex",
+        "characters": 7928,
+        "units": 31
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "086",
+        "path": "tex/06-yuddha/086.tex",
+        "characters": 7433,
+        "units": 29
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "087",
+        "path": "tex/06-yuddha/087.tex",
+        "characters": 7162,
+        "units": 28
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "088",
+        "path": "tex/06-yuddha/088.tex",
+        "characters": 16942,
+        "units": 68
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "089",
+        "path": "tex/06-yuddha/089.tex",
+        "characters": 12251,
+        "units": 40
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "090",
+        "path": "tex/06-yuddha/090.tex",
+        "characters": 21163,
+        "units": 75
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "091",
+        "path": "tex/06-yuddha/091.tex",
+        "characters": 6283,
+        "units": 22
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "092",
+        "path": "tex/06-yuddha/092.tex",
+        "characters": 14957,
+        "units": 57
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "093",
+        "path": "tex/06-yuddha/093.tex",
+        "characters": 8050,
+        "units": 32
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "094",
+        "path": "tex/06-yuddha/094.tex",
+        "characters": 8948,
+        "units": 34
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "095",
+        "path": "tex/06-yuddha/095.tex",
+        "characters": 10915,
+        "units": 47
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "096",
+        "path": "tex/06-yuddha/096.tex",
+        "characters": 7218,
+        "units": 30
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "097",
+        "path": "tex/06-yuddha/097.tex",
+        "characters": 7623,
+        "units": 34
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "098",
+        "path": "tex/06-yuddha/098.tex",
+        "characters": 5195,
+        "units": 14
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "099",
+        "path": "tex/06-yuddha/099.tex",
+        "characters": 10615,
+        "units": 38
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "100",
+        "path": "tex/06-yuddha/100.tex",
+        "characters": 13750,
+        "units": 51
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "101",
+        "path": "tex/06-yuddha/101.tex",
+        "characters": 12120,
+        "units": 49
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "102",
+        "path": "tex/06-yuddha/102.tex",
+        "characters": 15336,
+        "units": 58
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "103",
+        "path": "tex/06-yuddha/103.tex",
+        "characters": 6699,
+        "units": 29
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "104",
+        "path": "tex/06-yuddha/104.tex",
+        "characters": 6141,
+        "units": 26
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "105",
+        "path": "tex/06-yuddha/105.tex",
+        "characters": 10812,
+        "units": 18
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "106",
+        "path": "tex/06-yuddha/106.tex",
+        "characters": 7491,
+        "units": 28
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "107",
+        "path": "tex/06-yuddha/107.tex",
+        "characters": 13734,
+        "units": 47
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "108",
+        "path": "tex/06-yuddha/108.tex",
+        "characters": 6961,
+        "units": 30
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "109",
+        "path": "tex/06-yuddha/109.tex",
+        "characters": 6183,
+        "units": 23
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "110",
+        "path": "tex/06-yuddha/110.tex",
+        "characters": 5549,
+        "units": 24
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "111",
+        "path": "tex/06-yuddha/111.tex",
+        "characters": 27444,
+        "units": 83
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "112",
+        "path": "tex/06-yuddha/112.tex",
+        "characters": 5093,
+        "units": 18
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "113",
+        "path": "tex/06-yuddha/113.tex",
+        "characters": 11012,
+        "units": 36
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "114",
+        "path": "tex/06-yuddha/114.tex",
+        "characters": 7164,
+        "units": 33
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "115",
+        "path": "tex/06-yuddha/115.tex",
+        "characters": 5428,
+        "units": 23
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "116",
+        "path": "tex/06-yuddha/116.tex",
+        "characters": 8730,
+        "units": 43
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "117",
+        "path": "tex/06-yuddha/117.tex",
+        "characters": 7764,
+        "units": 21
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "118",
+        "path": "tex/06-yuddha/118.tex",
+        "characters": 4673,
+        "units": 18
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "119",
+        "path": "tex/06-yuddha/119.tex",
+        "characters": 7674,
+        "units": 34
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "120",
+        "path": "tex/06-yuddha/120.tex",
+        "characters": 5174,
+        "units": 21
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "121",
+        "path": "tex/06-yuddha/121.tex",
+        "characters": 6160,
+        "units": 22
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "122",
+        "path": "tex/06-yuddha/122.tex",
+        "characters": 5705,
+        "units": 25
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "123",
+        "path": "tex/06-yuddha/123.tex",
+        "characters": 11257,
+        "units": 43
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "124",
+        "path": "tex/06-yuddha/124.tex",
+        "characters": 11257,
+        "units": 43
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "125",
+        "path": "tex/06-yuddha/125.tex",
+        "characters": 10102,
+        "units": 28
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "126",
+        "path": "tex/06-yuddha/126.tex",
+        "characters": 11385,
+        "units": 41
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "127",
+        "path": "tex/06-yuddha/127.tex",
+        "characters": 12434,
+        "units": 46
+      },
+      {
+        "division": "06-yuddha",
+        "chapter": "128",
+        "path": "tex/06-yuddha/128.tex",
+        "characters": 25629,
+        "units": 101
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "001",
+        "path": "tex/07-uttara/001.tex",
+        "characters": 9159,
+        "units": 29
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "002",
+        "path": "tex/07-uttara/002.tex",
+        "characters": 7677,
+        "units": 28
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "003",
+        "path": "tex/07-uttara/003.tex",
+        "characters": 8055,
+        "units": 21
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "004",
+        "path": "tex/07-uttara/004.tex",
+        "characters": 7051,
+        "units": 29
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "005",
+        "path": "tex/07-uttara/005.tex",
+        "characters": 10929,
+        "units": 28
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "006",
+        "path": "tex/07-uttara/006.tex",
+        "characters": 16324,
+        "units": 52
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "007",
+        "path": "tex/07-uttara/007.tex",
+        "characters": 13572,
+        "units": 47
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "008",
+        "path": "tex/07-uttara/008.tex",
+        "characters": 7037,
+        "units": 28
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "009",
+        "path": "tex/07-uttara/009.tex",
+        "characters": 10787,
+        "units": 36
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "010",
+        "path": "tex/07-uttara/010.tex",
+        "characters": 11200,
+        "units": 39
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "011",
+        "path": "tex/07-uttara/011.tex",
+        "characters": 11408,
+        "units": 40
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "012",
+        "path": "tex/07-uttara/012.tex",
+        "characters": 6876,
+        "units": 21
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "013",
+        "path": "tex/07-uttara/013.tex",
+        "characters": 8718,
+        "units": 30
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "014",
+        "path": "tex/07-uttara/014.tex",
+        "characters": 6708,
+        "units": 23
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "015",
+        "path": "tex/07-uttara/015.tex",
+        "characters": 9526,
+        "units": 36
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "016",
+        "path": "tex/07-uttara/016.tex",
+        "characters": 10326,
+        "units": 36
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "017",
+        "path": "tex/07-uttara/017.tex",
+        "characters": 8163,
+        "units": 33
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "018",
+        "path": "tex/07-uttara/018.tex",
+        "characters": 7888,
+        "units": 26
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "019",
+        "path": "tex/07-uttara/019.tex",
+        "characters": 6965,
+        "units": 23
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "020",
+        "path": "tex/07-uttara/020.tex",
+        "characters": 7579,
+        "units": 27
+      }
+    ],
+    "title": "Volume 7"
+  },
+  {
+    "number": 8,
+    "content": "volumes/08.tex",
+    "chapters": [
+      {
+        "division": "07-uttara",
+        "chapter": "021",
+        "path": "tex/07-uttara/021.tex",
+        "characters": 10441,
+        "units": 31
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "022",
+        "path": "tex/07-uttara/022.tex",
+        "characters": 10630,
+        "units": 40
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "023",
+        "path": "tex/07-uttara/023.tex",
+        "characters": 72229,
+        "units": 116
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "024",
+        "path": "tex/07-uttara/024.tex",
+        "characters": 8979,
+        "units": 25
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "025",
+        "path": "tex/07-uttara/025.tex",
+        "characters": 10825,
+        "units": 37
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "026",
+        "path": "tex/07-uttara/026.tex",
+        "characters": 11947,
+        "units": 45
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "027",
+        "path": "tex/07-uttara/027.tex",
+        "characters": 10220,
+        "units": 38
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "028",
+        "path": "tex/07-uttara/028.tex",
+        "characters": 9636,
+        "units": 40
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "029",
+        "path": "tex/07-uttara/029.tex",
+        "characters": 8468,
+        "units": 39
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "030",
+        "path": "tex/07-uttara/030.tex",
+        "characters": 11419,
+        "units": 43
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "031",
+        "path": "tex/07-uttara/031.tex",
+        "characters": 8882,
+        "units": 28
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "032",
+        "path": "tex/07-uttara/032.tex",
+        "characters": 14375,
+        "units": 61
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "033",
+        "path": "tex/07-uttara/033.tex",
+        "characters": 5307,
+        "units": 22
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "034",
+        "path": "tex/07-uttara/034.tex",
+        "characters": 9274,
+        "units": 43
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "035",
+        "path": "tex/07-uttara/035.tex",
+        "characters": 13922,
+        "units": 60
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "036",
+        "path": "tex/07-uttara/036.tex",
+        "characters": 12483,
+        "units": 59
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "037",
+        "path": "tex/07-uttara/037.tex",
+        "characters": 41014,
+        "units": 59
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "038",
+        "path": "tex/07-uttara/038.tex",
+        "characters": 6314,
+        "units": 22
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "039",
+        "path": "tex/07-uttara/039.tex",
+        "characters": 5662,
+        "units": 17
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "040",
+        "path": "tex/07-uttara/040.tex",
+        "characters": 6326,
+        "units": 19
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "041",
+        "path": "tex/07-uttara/041.tex",
+        "characters": 4489,
+        "units": 18
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "042",
+        "path": "tex/07-uttara/042.tex",
+        "characters": 6940,
+        "units": 20
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "043",
+        "path": "tex/07-uttara/043.tex",
+        "characters": 4502,
+        "units": 15
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "044",
+        "path": "tex/07-uttara/044.tex",
+        "characters": 4238,
+        "units": 18
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "045",
+        "path": "tex/07-uttara/045.tex",
+        "characters": 5089,
+        "units": 20
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "046",
+        "path": "tex/07-uttara/046.tex",
+        "characters": 6557,
+        "units": 25
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "047",
+        "path": "tex/07-uttara/047.tex",
+        "characters": 3689,
+        "units": 11
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "048",
+        "path": "tex/07-uttara/048.tex",
+        "characters": 5648,
+        "units": 23
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "049",
+        "path": "tex/07-uttara/049.tex",
+        "characters": 4851,
+        "units": 14
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "050",
+        "path": "tex/07-uttara/050.tex",
+        "characters": 4249,
+        "units": 15
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "051",
+        "path": "tex/07-uttara/051.tex",
+        "characters": 6145,
+        "units": 26
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "052",
+        "path": "tex/07-uttara/052.tex",
+        "characters": 3873,
+        "units": 15
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "053",
+        "path": "tex/07-uttara/053.tex",
+        "characters": 5218,
+        "units": 19
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "054",
+        "path": "tex/07-uttara/054.tex",
+        "characters": 3982,
+        "units": 15
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "055",
+        "path": "tex/07-uttara/055.tex",
+        "characters": 4132,
+        "units": 19
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "056",
+        "path": "tex/07-uttara/056.tex",
+        "characters": 5727,
+        "units": 26
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "057",
+        "path": "tex/07-uttara/057.tex",
+        "characters": 4661,
+        "units": 19
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "058",
+        "path": "tex/07-uttara/058.tex",
+        "characters": 4850,
+        "units": 18
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "059",
+        "path": "tex/07-uttara/059.tex",
+        "characters": 35630,
+        "units": 82
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "060",
+        "path": "tex/07-uttara/060.tex",
+        "characters": 4021,
+        "units": 13
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "061",
+        "path": "tex/07-uttara/061.tex",
+        "characters": 5236,
+        "units": 23
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "062",
+        "path": "tex/07-uttara/062.tex",
+        "characters": 4258,
+        "units": 14
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "063",
+        "path": "tex/07-uttara/063.tex",
+        "characters": 6817,
+        "units": 23
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "064",
+        "path": "tex/07-uttara/064.tex",
+        "characters": 3770,
+        "units": 12
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "065",
+        "path": "tex/07-uttara/065.tex",
+        "characters": 7685,
+        "units": 28
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "066",
+        "path": "tex/07-uttara/066.tex",
+        "characters": 3492,
+        "units": 11
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "067",
+        "path": "tex/07-uttara/067.tex",
+        "characters": 5312,
+        "units": 21
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "068",
+        "path": "tex/07-uttara/068.tex",
+        "characters": 4333,
+        "units": 18
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "069",
+        "path": "tex/07-uttara/069.tex",
+        "characters": 7879,
+        "units": 28
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "070",
+        "path": "tex/07-uttara/070.tex",
+        "characters": 3899,
+        "units": 14
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "071",
+        "path": "tex/07-uttara/071.tex",
+        "characters": 5122,
+        "units": 20
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "072",
+        "path": "tex/07-uttara/072.tex",
+        "characters": 4392,
+        "units": 18
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "073",
+        "path": "tex/07-uttara/073.tex",
+        "characters": 4173,
+        "units": 12
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "074",
+        "path": "tex/07-uttara/074.tex",
+        "characters": 7629,
+        "units": 26
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "075",
+        "path": "tex/07-uttara/075.tex",
+        "characters": 3957,
+        "units": 11
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "076",
+        "path": "tex/07-uttara/076.tex",
+        "characters": 10494,
+        "units": 33
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "077",
+        "path": "tex/07-uttara/077.tex",
+        "characters": 4154,
+        "units": 11
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "078",
+        "path": "tex/07-uttara/078.tex",
+        "characters": 5918,
+        "units": 23
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "079",
+        "path": "tex/07-uttara/079.tex",
+        "characters": 3888,
+        "units": 17
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "080",
+        "path": "tex/07-uttara/080.tex",
+        "characters": 4868,
+        "units": 17
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "081",
+        "path": "tex/07-uttara/081.tex",
+        "characters": 4782,
+        "units": 20
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "082",
+        "path": "tex/07-uttara/082.tex",
+        "characters": 3940,
+        "units": 17
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "083",
+        "path": "tex/07-uttara/083.tex",
+        "characters": 3992,
+        "units": 15
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "084",
+        "path": "tex/07-uttara/084.tex",
+        "characters": 3834,
+        "units": 17
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "085",
+        "path": "tex/07-uttara/085.tex",
+        "characters": 4789,
+        "units": 19
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "086",
+        "path": "tex/07-uttara/086.tex",
+        "characters": 4120,
+        "units": 13
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "087",
+        "path": "tex/07-uttara/087.tex",
+        "characters": 6232,
+        "units": 20
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "088",
+        "path": "tex/07-uttara/088.tex",
+        "characters": 4443,
+        "units": 19
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "089",
+        "path": "tex/07-uttara/089.tex",
+        "characters": 5051,
+        "units": 22
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "090",
+        "path": "tex/07-uttara/090.tex",
+        "characters": 4739,
+        "units": 17
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "091",
+        "path": "tex/07-uttara/091.tex",
+        "characters": 5502,
+        "units": 19
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "092",
+        "path": "tex/07-uttara/092.tex",
+        "characters": 4031,
+        "units": 10
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "093",
+        "path": "tex/07-uttara/093.tex",
+        "characters": 3845,
+        "units": 16
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "094",
+        "path": "tex/07-uttara/094.tex",
+        "characters": 6699,
+        "units": 16
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "095",
+        "path": "tex/07-uttara/095.tex",
+        "characters": 3300,
+        "units": 14
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "096",
+        "path": "tex/07-uttara/096.tex",
+        "characters": 4707,
+        "units": 12
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "097",
+        "path": "tex/07-uttara/097.tex",
+        "characters": 5800,
+        "units": 22
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "098",
+        "path": "tex/07-uttara/098.tex",
+        "characters": 5675,
+        "units": 23
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "099",
+        "path": "tex/07-uttara/099.tex",
+        "characters": 3569,
+        "units": 15
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "100",
+        "path": "tex/07-uttara/100.tex",
+        "characters": 6326,
+        "units": 20
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "101",
+        "path": "tex/07-uttara/101.tex",
+        "characters": 3728,
+        "units": 15
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "102",
+        "path": "tex/07-uttara/102.tex",
+        "characters": 3623,
+        "units": 15
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "103",
+        "path": "tex/07-uttara/103.tex",
+        "characters": 3473,
+        "units": 15
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "104",
+        "path": "tex/07-uttara/104.tex",
+        "characters": 4217,
+        "units": 16
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "105",
+        "path": "tex/07-uttara/105.tex",
+        "characters": 3505,
+        "units": 14
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "106",
+        "path": "tex/07-uttara/106.tex",
+        "characters": 3957,
+        "units": 17
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "107",
+        "path": "tex/07-uttara/107.tex",
+        "characters": 3737,
+        "units": 15
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "108",
+        "path": "tex/07-uttara/108.tex",
+        "characters": 6622,
+        "units": 17
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "109",
+        "path": "tex/07-uttara/109.tex",
+        "characters": 4097,
+        "units": 19
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "110",
+        "path": "tex/07-uttara/110.tex",
+        "characters": 6374,
+        "units": 21
+      },
+      {
+        "division": "07-uttara",
+        "chapter": "111",
+        "path": "tex/07-uttara/111.tex",
+        "characters": 2355,
+        "units": 11
+      }
+    ],
+    "title": "Volume 8"
+  }
+]

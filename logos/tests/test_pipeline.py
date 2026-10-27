@@ -185,7 +185,7 @@ class PublicationTests(unittest.TestCase):
     def test_print_profiles_and_aliases(self):
         self.assertEqual(logos.route('babylon-gilgamesh-kdp'), ('kdp','babylon-gilgamesh'))
         self.assertEqual(logos.route('babylon'), ('pdf','babylon'))
-        self.assertEqual(pub.print_profile('kdp-hardcover')['trim'], '8.25x11')
+        self.assertEqual(pub.print_profile('kdp-hardcover')['trim'], '7x10')
         self.assertEqual(pub.print_profile('lulu-hardcover')['processing'], 'original')
         self.assertEqual(pub.print_profile('kdp-paperback-original-7x10')['binding'], 'paperback')
         with self.assertRaisesRegex(ValueError, 'Unknown make target'):

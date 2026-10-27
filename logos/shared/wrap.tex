@@ -15,6 +15,15 @@
   \fill[CoverBackground] (current page.south west) rectangle (current page.north east);
   \coordinate (frontSW) at ([xshift=\CoverFrontLeft]current page.south west);
   \LogosFrontAt{frontSW}{\CoverPanelWidthNumber}{\CoverTrimHeight}{\CoverBaselineNumber}
+  \node[CoverForeground,align=center,text width=0.70\CoverPanelWidth] at
+    ([xshift=\dimexpr\CoverBleed+\CoverPanelWidth/2\relax,yshift=0.66\paperheight]current page.south west)
+    {\LogosCoverFace\Large\BookTitle\par\medskip\normalsize\VolumeTitle};
+  \node[CoverForeground] at
+    ([xshift=\dimexpr\CoverBleed+\CoverPanelWidth/2\relax,yshift=0.46\paperheight]current page.south west)
+    {\LD[0.9in][0.703125in]};
+  \node[CoverForeground,align=center,text width=0.70\CoverPanelWidth] at
+    ([xshift=\dimexpr\CoverBleed+\CoverPanelWidth/2\relax,yshift=0.31\paperheight]current page.south west)
+    {\LogosCoverFace\large Original text\par English translation\par\medskip Logos Demos};
   \ifnum\CoverShowSpine=1
     \node[CoverForeground,rotate=90] at
       ([xshift=\CoverSpineCenterX,yshift=0.70\paperheight]current page.south west)

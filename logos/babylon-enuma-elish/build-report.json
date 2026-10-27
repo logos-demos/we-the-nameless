@@ -1,0 +1,164 @@
+{
+  "corpus_sha256": "8c767ebd919f240e940abae0e3c4e78bd11ff096687674738ab07d1695d2f3d2",
+  "edition_sha256": "f785e98dff50bd482185d61ca36209eb53d196c28960a5237c7aa811810ee52e",
+  "stages": {
+    "pdf": {
+      "status": "passed"
+    },
+    "ebook": {
+      "status": "passed"
+    },
+    "kdp": {
+      "status": "passed"
+    },
+    "lulu": {
+      "status": "passed"
+    },
+    "kdp-hardcover": {
+      "status": "passed"
+    },
+    "lulu-hardcover": {
+      "status": "passed"
+    },
+    "pdf-bw": {
+      "status": "passed"
+    },
+    "ebook-bw": {
+      "status": "passed"
+    },
+    "kdp-bw": {
+      "status": "passed"
+    },
+    "lulu-bw": {
+      "status": "passed"
+    },
+    "kdp-hardcover-bw": {
+      "status": "passed"
+    },
+    "lulu-hardcover-bw": {
+      "status": "passed"
+    }
+  },
+  "artifacts": {
+    "cover-bw.pdf": {
+      "bytes": 6792,
+      "sha256": "a36e99b3112de86ec7688c4c5c701ac783ea08e9e5da2f642d7ab54d6222b056"
+    },
+    "master.pdf": {
+      "bytes": 455542,
+      "sha256": "004e4430c9f257c641121e1591e65698a30dcebd16a4e245d5e9b442d5579df3"
+    },
+    "cover.pdf": {
+      "bytes": 5994,
+      "sha256": "0f8c784ba5c0aa1cef68f2de380b449d68f5b4f9b77bb57505a8c537300a5d41"
+    },
+    "master-bw.pdf": {
+      "bytes": 1572347,
+      "sha256": "1528f382fb4b70ba77afd034ab6304d01314abd4bf11f427bce02d54bd3285f7"
+    },
+    "ebook/enuma-elish-bw.epub": {
+      "bytes": 250881,
+      "sha256": "b395933da7d1f9d6fe9309c6ceb766557ec449b53ed82eced4e6c8c0cc08c6d0"
+    },
+    "ebook/enuma-elish.epub": {
+      "bytes": 256043,
+      "sha256": "8918ad7068d4113b899e81b155d906d68fd4e7c5e786c25e38da51d045074e05"
+    },
+    "pub/lulu/enuma-elish-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 1578202,
+      "sha256": "f1cb9cefc76c28da53f39d999d6a542a8d208acfc3f8d187d19e508e9f7e7185"
+    },
+    "pub/lulu/enuma-elish-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 10026,
+      "sha256": "574b940755a20f3ba5c841c180c57d8b7d7a40de9be545a51e869873b9d51584"
+    },
+    "pub/lulu/enuma-elish-interior-hardcover-7x10-original.pdf": {
+      "bytes": 398164,
+      "sha256": "5005e319ca6cf6ba3e15a57389f2249d4e785b644b594da0282e621fd2bd6d44"
+    },
+    "pub/lulu/enuma-elish-cover-paperback-7x10-original.pdf": {
+      "bytes": 9733,
+      "sha256": "a86e8111084ea43dbd24ec16740f95e11081570e234cba701b988bba53e2dca6"
+    },
+    "pub/lulu/enuma-elish-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 10026,
+      "sha256": "35a91244801852d95057c9784847c98eb8c117646445ec58b030c1d2ce47bfe8"
+    },
+    "pub/lulu/enuma-elish-cover-hardcover-7x10-original.pdf": {
+      "bytes": 9736,
+      "sha256": "2b6dc9402ba30946b52a2809d59f583ff2cf4cce80f9b92156de53a4f0e555c5"
+    },
+    "pub/lulu/enuma-elish-interior-paperback-7x10-original.pdf": {
+      "bytes": 398164,
+      "sha256": "5005e319ca6cf6ba3e15a57389f2249d4e785b644b594da0282e621fd2bd6d44"
+    },
+    "pub/lulu/enuma-elish-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 1578202,
+      "sha256": "f1cb9cefc76c28da53f39d999d6a542a8d208acfc3f8d187d19e508e9f7e7185"
+    },
+    "pub/kdp/enuma-elish-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 49355619,
+      "sha256": "89ff7389ed713bc8939f8c16a1dc756ead33184fecc365910a4db308ca5b5a02"
+    },
+    "pub/kdp/enuma-elish-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 1578202,
+      "sha256": "f1cb9cefc76c28da53f39d999d6a542a8d208acfc3f8d187d19e508e9f7e7185"
+    },
+    "pub/kdp/enuma-elish-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 10027,
+      "sha256": "85c6dc7dcc7d72f67395e69ea7f2847c8c86b6923675f20dd3aebb3614ca207b"
+    },
+    "pub/kdp/enuma-elish-interior-hardcover-7x10-original.pdf": {
+      "bytes": 398164,
+      "sha256": "5005e319ca6cf6ba3e15a57389f2249d4e785b644b594da0282e621fd2bd6d44"
+    },
+    "pub/kdp/enuma-elish-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 24393,
+      "sha256": "4e012b1b3fb281d6f2d65d12dbb820607dbaa1ffec2e2ea35db4caba4552711b"
+    },
+    "pub/kdp/enuma-elish-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 49335574,
+      "sha256": "f1b7177be42b6557df6c73424cca7eac1ad79eca01b6cdbf3266d8b6d9023567"
+    },
+    "pub/kdp/enuma-elish-cover-paperback-7x10-original.pdf": {
+      "bytes": 9739,
+      "sha256": "530ee04e6688b24b2ddb9d3ee92d02741d25a9b0f4e4de460ffc62169b162eec"
+    },
+    "pub/kdp/enuma-elish-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 49335574,
+      "sha256": "f1b7177be42b6557df6c73424cca7eac1ad79eca01b6cdbf3266d8b6d9023567"
+    },
+    "pub/kdp/enuma-elish-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 10031,
+      "sha256": "669015b8124e6a316ebd2f232ae1b5184ee20cc8de6a219e586ef3fffb219a8b"
+    },
+    "pub/kdp/enuma-elish-cover-hardcover-7x10-original.pdf": {
+      "bytes": 9738,
+      "sha256": "b30553855eb3deb67fc4d4b084caec63251601dca7adf5d8f5057c49fe18719e"
+    },
+    "pub/kdp/enuma-elish-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 24353,
+      "sha256": "844a5c0afdf4e5b4a1a6945dc79f9743d8ebc65c08344bb083e13746f5a07727"
+    },
+    "pub/kdp/enuma-elish-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 49355619,
+      "sha256": "89ff7389ed713bc8939f8c16a1dc756ead33184fecc365910a4db308ca5b5a02"
+    },
+    "pub/kdp/enuma-elish-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 24308,
+      "sha256": "b6f92d92fbf23e383cddf4a3e7555d120b7362983eb17077e6477b97820ec3b2"
+    },
+    "pub/kdp/enuma-elish-interior-paperback-7x10-original.pdf": {
+      "bytes": 398164,
+      "sha256": "5005e319ca6cf6ba3e15a57389f2249d4e785b644b594da0282e621fd2bd6d44"
+    },
+    "pub/kdp/enuma-elish-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 1578202,
+      "sha256": "f1cb9cefc76c28da53f39d999d6a542a8d208acfc3f8d187d19e508e9f7e7185"
+    },
+    "pub/kdp/enuma-elish-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 24347,
+      "sha256": "3b50f69b55fe4ab4406edf5db9feed9403f42bac09cddad2858301455c57d495"
+    }
+  }
+}

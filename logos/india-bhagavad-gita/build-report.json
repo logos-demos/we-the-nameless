@@ -1,0 +1,164 @@
+{
+  "corpus_sha256": "e1a65665f7ec35bcf2065a3f0f7371bcb865ba95dc60ff897e9c8b2e54a43ef7",
+  "edition_sha256": "22538273747312b64d5d4f7596ae42548a23612ee0419b4af7ac1e800691439d",
+  "stages": {
+    "pdf": {
+      "status": "passed"
+    },
+    "ebook": {
+      "status": "passed"
+    },
+    "kdp": {
+      "status": "passed"
+    },
+    "lulu": {
+      "status": "passed"
+    },
+    "kdp-hardcover": {
+      "status": "passed"
+    },
+    "lulu-hardcover": {
+      "status": "passed"
+    },
+    "pdf-bw": {
+      "status": "passed"
+    },
+    "ebook-bw": {
+      "status": "passed"
+    },
+    "kdp-bw": {
+      "status": "passed"
+    },
+    "lulu-bw": {
+      "status": "passed"
+    },
+    "kdp-hardcover-bw": {
+      "status": "passed"
+    },
+    "lulu-hardcover-bw": {
+      "status": "passed"
+    }
+  },
+  "artifacts": {
+    "cover-bw.pdf": {
+      "bytes": 7121,
+      "sha256": "06bde37e18296e1d121906800d2d4c2ebdad016f50167453002bc7bd74a2f401"
+    },
+    "master.pdf": {
+      "bytes": 440152,
+      "sha256": "dd75b6052ca7d54f32af8903cadcd039dc09284c4355ca47f285767ca10e2078"
+    },
+    "cover.pdf": {
+      "bytes": 6325,
+      "sha256": "01d36e0f38a6f792de6421d13f028b90d02d8b23f1ed0705764995779c4c2694"
+    },
+    "master-bw.pdf": {
+      "bytes": 2004687,
+      "sha256": "0940661b180e6cec0f52ac10baea7c69abb6b1c2ea09fb21a8577577d8b447ef"
+    },
+    "ebook/bhagavad-gita.epub": {
+      "bytes": 184092,
+      "sha256": "b5603fa86faa6051745f02afc8e5d78871248682e6d9241d2ce6b07422abe83c"
+    },
+    "ebook/bhagavad-gita-bw.epub": {
+      "bytes": 178790,
+      "sha256": "f5642babb6da4c88470b08a197e9325aca23846c016157cc7574a300caf37038"
+    },
+    "pub/lulu/bhagavad-gita-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 10773,
+      "sha256": "1a4f028933f4807e9c0ee451fd1d9e2eeaefb669293ae11231d21b65ddadff93"
+    },
+    "pub/lulu/bhagavad-gita-interior-hardcover-7x10-original.pdf": {
+      "bytes": 392652,
+      "sha256": "be2007867807f3c4cbe086b73b6fef682e28f1e7d1528b29bc2e3b00ce0d5f7e"
+    },
+    "pub/lulu/bhagavad-gita-cover-hardcover-7x10-original.pdf": {
+      "bytes": 10456,
+      "sha256": "3c2f2e291c2ac5fc26acf5a17d10303dba5b453cd6337d60fa5fc8ba0f63560c"
+    },
+    "pub/lulu/bhagavad-gita-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 10771,
+      "sha256": "a712d4f1cd8b5c3a695224d65c6d15ac2bf3b84e60498826cd4115609d134177"
+    },
+    "pub/lulu/bhagavad-gita-interior-paperback-7x10-original.pdf": {
+      "bytes": 392652,
+      "sha256": "be2007867807f3c4cbe086b73b6fef682e28f1e7d1528b29bc2e3b00ce0d5f7e"
+    },
+    "pub/lulu/bhagavad-gita-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 2009303,
+      "sha256": "7e0fc59a14bcff946c16de1cb00baa8dd6414cd0e924513f8424fc030b2af70c"
+    },
+    "pub/lulu/bhagavad-gita-cover-paperback-7x10-original.pdf": {
+      "bytes": 10452,
+      "sha256": "031552709cbdc883933640d48956609b725103dc59d2a513c5ebc708b055ff03"
+    },
+    "pub/lulu/bhagavad-gita-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 2009303,
+      "sha256": "7e0fc59a14bcff946c16de1cb00baa8dd6414cd0e924513f8424fc030b2af70c"
+    },
+    "pub/kdp/bhagavad-gita-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 10766,
+      "sha256": "82ad9a32ae9e19b673df8240830d4f043adc73b8d44c671045239c069c426171"
+    },
+    "pub/kdp/bhagavad-gita-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 39191282,
+      "sha256": "fe279d75c195207414edcc0ef5ceb06021417c779478c725f8c08796136a9990"
+    },
+    "pub/kdp/bhagavad-gita-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 39203008,
+      "sha256": "aec1b7cabcf401088ebf15724caa1d474a19298d0eeeadb11e95d1bd58e1e99c"
+    },
+    "pub/kdp/bhagavad-gita-interior-hardcover-7x10-original.pdf": {
+      "bytes": 392652,
+      "sha256": "be2007867807f3c4cbe086b73b6fef682e28f1e7d1528b29bc2e3b00ce0d5f7e"
+    },
+    "pub/kdp/bhagavad-gita-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 27016,
+      "sha256": "95218ccf80e34fa62732229a500e9d5e5db6b125fee7bac4fbe20bb65145a3a8"
+    },
+    "pub/kdp/bhagavad-gita-cover-hardcover-7x10-original.pdf": {
+      "bytes": 10454,
+      "sha256": "8178488111ef644fb1e511405fe521735923e4a6b85686e933eaf529d331303f"
+    },
+    "pub/kdp/bhagavad-gita-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 10780,
+      "sha256": "3df95c1bda13cd067b0671d869246a6634a60cd7de0c2c5b9bfd9fc009ab8745"
+    },
+    "pub/kdp/bhagavad-gita-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 39191282,
+      "sha256": "fe279d75c195207414edcc0ef5ceb06021417c779478c725f8c08796136a9990"
+    },
+    "pub/kdp/bhagavad-gita-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 39203008,
+      "sha256": "aec1b7cabcf401088ebf15724caa1d474a19298d0eeeadb11e95d1bd58e1e99c"
+    },
+    "pub/kdp/bhagavad-gita-interior-paperback-7x10-original.pdf": {
+      "bytes": 392652,
+      "sha256": "be2007867807f3c4cbe086b73b6fef682e28f1e7d1528b29bc2e3b00ce0d5f7e"
+    },
+    "pub/kdp/bhagavad-gita-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 26944,
+      "sha256": "a11e45af7862740844d30021564b806e8d331823c76986568ca9ec8ebe60674f"
+    },
+    "pub/kdp/bhagavad-gita-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 26976,
+      "sha256": "8091c9f68817cf93a55d2014e367679b7fb51e4ab44f3ed067e4f07595393997"
+    },
+    "pub/kdp/bhagavad-gita-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 2009303,
+      "sha256": "7e0fc59a14bcff946c16de1cb00baa8dd6414cd0e924513f8424fc030b2af70c"
+    },
+    "pub/kdp/bhagavad-gita-cover-paperback-7x10-original.pdf": {
+      "bytes": 10458,
+      "sha256": "d2e1c58222627d6f71d7b4c386d41d2e36217c836f065ade2d6cebadfdbaa597"
+    },
+    "pub/kdp/bhagavad-gita-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 2009303,
+      "sha256": "7e0fc59a14bcff946c16de1cb00baa8dd6414cd0e924513f8424fc030b2af70c"
+    },
+    "pub/kdp/bhagavad-gita-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 27027,
+      "sha256": "c10ffc75638672b4c0a08d90dd1999a55ddbadcfc0d8f905242bb697a09fb376"
+    }
+  }
+}

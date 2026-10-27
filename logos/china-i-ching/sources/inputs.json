@@ -1,0 +1,36 @@
+[
+  {
+    "path": "sources/i-ching-chinese.txt",
+    "sha256": "3b4a8f618e2e6c705ef53fc4519e8c379b4567458876c38e643297ba8eb032d5",
+    "bytes": 109767,
+    "url": "https://www.gutenberg.org/cache/epub/25501/pg25501.txt"
+  },
+  {
+    "path": "sources/legge-core.json",
+    "sha256": "77b57bbf10659e09cf464751c233addbbe85618b2e5d1c92e79680e9b626de73",
+    "bytes": 719115,
+    "url": "https://raw.githubusercontent.com/poplolioi11/yigua-legge-1882/bf871bc375937fa678878e47842d2513a05ebef8/legge-1882.json"
+  },
+  {
+    "path": "sources/legge-full.html",
+    "sha256": "02040990621cad212982ceeb876239433d4bee33e69f932721ef1b84f5ff7873",
+    "bytes": 1931166,
+    "url": "https://tianmu.org/good-work-library/confucian/general-texts/the-i-ching-james-legge"
+  },
+  {
+    "path": "sources/provenance.json",
+    "sha256": "8d2cdb9768873ea968980fa3f76a18ee0511859321cf5f20c13f0db284230b16",
+    "bytes": 926
+  },
+  {
+    "path": "sources/repositories.json",
+    "sha256": "5c602337cccb25d56b468494687d36f357a7e1e43194d5be572f9ea2d0cd00b5",
+    "bytes": 443
+  },
+  {
+    "path": "sources/zhouyi.projection.json",
+    "sha256": "741228513b059b89860aadfff92ad1c0ab0e18a1ab4c42cd04a3829d158e949d",
+    "bytes": 123864,
+    "url": "https://raw.githubusercontent.com/gujilab/chinese-classical-corpus/main/output/wujing/zhouyi.json"
+  }
+]

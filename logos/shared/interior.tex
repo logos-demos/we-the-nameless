@@ -4,20 +4,34 @@
 \ifdefined\LogosHeight\else\def\LogosHeight{10in}\fi
 \ifdefined\LogosIncludeCover\else\def\LogosIncludeCover{1}\fi
 \ifdefined\LogosPartial\else\def\LogosPartial{0}\fi
+\ifdefined\LogosContentFile\else\def\LogosContentFile{content.tex}\fi
+\ifdefined\VolumeTitle\else\def\VolumeTitle{}\fi
 \usepackage[paperwidth=\LogosWidth,paperheight=\LogosHeight,
   inner=0.95in,outer=0.65in,top=0.7in,bottom=0.75in,headheight=15pt]{geometry}
 \usepackage{fontspec}
 \setmainfont{FreeSerif}
 \ifnum\OriginalCJK=1
   \usepackage{luatexja-fontspec}
-  \setmainjfont{\OriginalFontName}
+  \setmainjfont[Path=../fonts/,BoldFont=NotoSerifCJKtc-Regular.otf]{NotoSerifCJKtc-Regular.otf}
 \fi
-\ifnum\OriginalDevanagari=1
+\newfontfamily\BrahmiFont[Renderer=HarfBuzz,Script=Brahmi,Path=../fonts/]{NotoSansBrahmi-Regular.ttf}
+\newfontfamily\CuneiformFont[Renderer=HarfBuzz,Path=../fonts/]{NotoSansCuneiform-Regular.ttf}
+\newfontfamily\DevanagariFallback[Renderer=HarfBuzz,Script=Devanagari]{Noto Serif Devanagari}
+\newfontfamily\LatinFallback{FreeSerif}
+\newfontfamily\EnglishSymbols{DejaVu Sans}
+\newcommand{\brahmi}[1]{{\BrahmiFont #1}}
+\newcommand{\cuneiform}[1]{{\CuneiformFont #1}}
+\ifdefined\OriginalBrahmi\else\def\OriginalBrahmi{0}\fi
+\ifnum\OriginalBrahmi=1
+  \let\OriginalFont\BrahmiFont
+\else\ifnum\OriginalDevanagari=1
   \newfontfamily\OriginalFont[Renderer=HarfBuzz,Script=Devanagari]{\OriginalFontName}
 \else
   \newfontfamily\OriginalFont[Renderer=HarfBuzz]{\OriginalFontName}
 \fi
+\fi
 \usepackage{microtype}
+\usepackage{needspace}
 \usepackage[cmyk]{xcolor}
 \usepackage{graphicx}
 \usepackage{tikz}
@@ -26,8 +40,9 @@
 \usepackage[unicode,hidelinks]{hyperref}
 \input{../../ld-logo.tex}
 \input{../shared/cover-art.tex}
-\definecolor{OriginalInk}{cmyk}{0.62,0.38,0.25,0.43}
-\definecolor{RuleInk}{cmyk}{0.10,0.06,0.00,0.22}
+\definecolor{OriginalInk}{cmyk}{0,1,1,0.25}
+\definecolor{CommentaryInk}{cmyk}{1,0.65,0,0.25}
+\definecolor{RuleInk}{cmyk}{0,0,0,1}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[LE,RO]{\small\thepage}
@@ -36,14 +51,16 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.45\baselineskip}
 \setlength{\emergencystretch}{2em}
-\newcommand{\Chapter}[1]{\chapter*{\ChapterLabel\ #1}\markboth{\BookTitle}{\ChapterLabel\ #1}}
+\sloppy
+\newcommand{\Chapter}[1]{\chapter*{\ChapterLabel\ #1}\pdfbookmark[0]{\ChapterLabel\ #1}{chapter-#1}\markboth{\BookTitle}{\ChapterLabel\ #1}}
 \newcommand{\oP}[1]{{\setlength{\parskip}{0pt}\OriginalFont\color{OriginalInk}#1\par}}
-\newcommand{\eP}[1]{#1\par}
+\newcommand{\eP}[1]{{\color{OriginalInk}#1\par}}
+\newcommand{\cP}[1]{{\small\color{CommentaryInk}#1\par}}
 % Keep each original and its English adjacent, while permitting page breaks
 % inside unusually long units. The reference is semantic, not an auto-counter.
 \newcommand{\Verse}[4]{%
-  \par\addvspace{0.7\baselineskip}\noindent
-  {\small\color{OriginalInk}#1}\par\nobreak
+  \par\Needspace{6\baselineskip}\addvspace{0.7\baselineskip}\noindent
+  {\small\color{black}#1}\par\nobreak
   #2\nopagebreak[2]#3#4\par
   {\color{RuleInk}\hrule height 0.25pt}\relax}
 \begin{document}
@@ -55,6 +72,7 @@
 \vspace*{0.18\textheight}
 \begin{center}
 {\Huge\BookTitle\par}\vspace{1em}
+{\Large\VolumeTitle\par}\vspace{1em}
 {\Large Logos Demos\par}\vspace{2em}
 Original text and English translation\par
 \ifnum\LogosPartial=1
@@ -63,9 +81,9 @@ Original text and English translation\par
 \end{center}
 \clearpage
 \thispagestyle{empty}
-\small\input{edition.tex}\clearpage
+{\small\input{edition.tex}\par}\clearpage
 \setcounter{page}{1}
-\input{content.tex}
+\input{\LogosContentFile}
 % The print interior must have an even page count; the cover is excluded there.
 \clearpage
 \ifodd\value{page}\else\thispagestyle{empty}\null\clearpage\fi

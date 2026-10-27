@@ -1,5 +1,6 @@
 {
   "url": "https://github.com/old-english-learner-texts/old-english-texts.git",
-  "status": "blocked",
-  "error": "Cloning into '/home/jason/obsidian/We The Nameless/logos/england-beowulf/.src-clone-zkjgfi9d/checkout'...\nfatal: unable to access 'https://github.com/old-english-learner-texts/old-english-texts.git/': Could not resolve host: github.com"
+  "status": "cloned",
+  "path": "src/old-english-texts",
+  "commit": "117a910ab47b74b9b1964a589c044ab5fd59a307"
 }

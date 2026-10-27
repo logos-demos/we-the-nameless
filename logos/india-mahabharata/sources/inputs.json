@@ -1,0 +1,18 @@
+[
+  {
+    "path": "sources/itihasa.json",
+    "sha256": "ac571f65467ca9764083e0496d459fe838ae5ef9fec2aa9a844d8135a07a03a6",
+    "bytes": 53056635,
+    "url": "https://raw.githubusercontent.com/rahular/itihasa/a9e3807cdd20d46a0757f6d94760b92eefd46464/res/mahabharata.json"
+  },
+  {
+    "path": "sources/provenance.json",
+    "sha256": "c46221be0fbabbd13bd56375e0e46b53d77b43642c0daef0e0c628d8643d497e",
+    "bytes": 318
+  },
+  {
+    "path": "sources/repositories.json",
+    "sha256": "c351abbdbbe59996129f8425e89dbc417507d9753a7a287c42231ce0ed2c48ae",
+    "bytes": 691
+  }
+]

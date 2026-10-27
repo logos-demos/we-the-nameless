@@ -18,7 +18,7 @@ import uuid
 import xml.etree.ElementTree as ET
 import zipfile
 
-from pipeline import HERE, ROOT, read_json, validate, write, digest, check_generated
+from pipeline import HERE, ROOT, read_json, validate, write, digest, check_generated, edition_identity
 
 sys.path.insert(0, str(ROOT / 'bin'))
 from kdp_cover_geometry import geometry as kdp_geometry, tex_dimensions
@@ -39,20 +39,63 @@ def run(args, cwd, env=None):
     subprocess.run([str(x) for x in args], cwd=cwd, check=True, env=env)
 
 
+def latex_base(book, legacy=False):
+    directory=HERE/book['id']
+    names=['book.tex','edition.tex','master.tex','cover.tex']
+    if legacy:names=['generated.json','corpus.json']+names
+    inputs=[directory/name for name in names]
+    if not legacy:
+        inputs += [directory/name for name in sorted(read_json(directory/'generated.json',{})) if name.endswith('.tex')]
+    inputs += sorted((HERE/'shared').glob('*.tex'))+sorted((HERE/'fonts').glob('*tf'))+[ROOT/'ld-logo.tex']
+    return ''.join(digest(path) for path in inputs if path.is_file())
+
+
 def latex(book, source, work, prefix=''):
     directory = HERE / book['id']
     work = Path(work).resolve()
     work.mkdir(parents=True, exist_ok=True)
-    cache = work / 'texmf-var'
-    cache.mkdir(exist_ok=True)
+    cache = HERE / '.cache/texmf-var'
+    cache.mkdir(parents=True, exist_ok=True)
     environment = {**os.environ, 'TEXMFVAR': str(cache)}
-    for _ in range(2):
-        run(['lualatex', '-interaction=nonstopmode', '-halt-on-error', '-file-line-error',
+    base=latex_base(book)
+    dimensions = re.search(r'\\def\\CoverDimensionsFile\{([^}]+)\}', prefix)
+    dimension_hash=digest(Path(dimensions[1])) if dimensions else ''
+    identity = hashlib.sha256((prefix+source+base+dimension_hash).encode()).hexdigest()
+    stamp = work / 'identity.txt'
+    checksum=work/'output.sha256'
+    if stamp.exists() and (work/'output.pdf').exists():
+        previous=stamp.read_text()
+        if previous==identity and checksum.exists() and checksum.read_text().strip()==digest(work/'output.pdf'):
+            return work/'output.pdf'
+        # Adopt an older validated render only when its exact invocation and
+        # the published TeX and bundled fonts still match. Archive-only corrections
+        # need new provenance checks, not a second rendering of identical text.
+        candidates=[latex_base(book,legacy=True)]
+        candidates += [r['legacy'] for r in read_json(directory/'build/latex-migrations.json',[]) if r['published']==base]
+        valid_old=any(previous==hashlib.sha256((prefix+source+old+dimension_hash).encode()).hexdigest() for old in candidates)
+        log_path=work/'output.log'
+        log=log_path.read_text(errors='replace') if log_path.exists() else ''
+        if valid_old and 'Output written on' in log and 'Missing character:' not in log and not re.search(r'Overfull \\[hv]box',log):
+            write(stamp,identity);write(checksum,digest(work/'output.pdf')+'\n')
+            return work/'output.pdf'
+    # Interiors have no cross-references or table of contents. Covers use TikZ
+    # remembered positions and need the second pass.
+    passes = 1 if r'\def\LogosIncludeCover{0}' in prefix else 2
+    stamp.unlink(missing_ok=True)
+    for _ in range(passes):
+        args = ['lualatex', '-interaction=nonstopmode', '-halt-on-error', '-file-line-error',
              '-recorder', '-output-directory=' + str(work), '-jobname=output',
-             prefix + r'\input{' + source + '}'], directory, environment)
+             prefix + r'\input{' + source + '}']
+        with (work / 'engine.txt').open('w') as output:
+            result = subprocess.run(args, cwd=directory, env=environment, stdout=output, stderr=subprocess.STDOUT)
+        if result.returncode:
+            tail = '\n'.join((work / 'engine.txt').read_text(errors='replace').splitlines()[-25:])
+            raise ValueError('TeX failed in ' + str(work) + '\n' + tail)
     log = (work / 'output.log').read_text(errors='replace')
     if 'Missing character:' in log or re.search(r'Overfull \\[hv]box', log):
         raise ValueError('Missing glyphs or overfull boxes in ' + str(work / 'output.log'))
+    write(stamp, identity)
+    write(checksum,digest(work/'output.pdf')+'\n')
     return work / 'output.pdf'
 
 
@@ -68,18 +111,107 @@ def copy_atomic(source, target):
         temp.unlink(missing_ok=True)
 
 
-def pdf(book, allow_partial=False):
+def volume_plan(book):
+    return read_json(HERE / book['id'] / 'volumes.json', []) or [dict(number=1, content='content.tex', title='')]
+
+
+def monochrome_pdf(source, target, cover=False):
+    """Keep searchable text and vector art; text inks become actual black."""
+    if cover:
+        run(['gs', '-q', '-dSAFER', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite',
+             '-sColorConversionStrategy=Gray', '-dProcessColorModel=/DeviceGray',
+             '-dAutoRotatePages=/None', '-sOutputFile=' + str(target), source], ROOT)
+        return
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import ContentStream, FloatObject
+    reader = PdfReader(source)
+    writer = PdfWriter(clone_from=reader)
+    for page in writer.pages:
+        stream = ContentStream(page.get_contents(), writer)
+        for index, (operands, operator) in enumerate(stream.operations):
+            if operator in (b'rg', b'RG', b'k', b'K', b'g', b'G'):
+                # The interior uses no colored illustrations. Preserve white
+                # knockouts, and map every textual ink to solid black.
+                white = (operator.lower() == b'rg' and all(float(x) == 1 for x in operands)) or (operator.lower() == b'k' and all(float(x) == 0 for x in operands)) or (operator.lower() == b'g' and float(operands[0]) == 1)
+                stream.operations[index] = ([FloatObject(1 if white else 0)], b'G' if operator.isupper() else b'g')
+        page.replace_contents(stream)
+    writer.add_metadata({k:str(v) for k,v in (reader.metadata or {}).items() if isinstance(v,str)})
+    with Path(target).open('wb') as output:
+        writer.write(output)
+    if pdf_info(source) != pdf_info(target):
+        raise ValueError('Monochrome conversion changed pagination or geometry')
+
+
+def interior(book, volume, trim='7x10', monochrome=False, minimum=0):
+    directory = HERE / book['id']
+    width, height = TRIMS[trim]
+    work = directory / 'build/interiors' / trim / f"volume-{volume['number']:02}"
+    prefix = (rf'\def\LogosWidth{{{width}in}}\def\LogosHeight{{{height}in}}\def\LogosIncludeCover{{0}}'
+              + r'\def\LogosContentFile{' + volume['content'] + '}'
+              + r'\def\VolumeTitle{' + volume['title'] + '}')
+    if book.get('partial_reading'):
+        prefix += r'\def\LogosPartial{1}'
+    result = latex(book, 'master.tex', work, prefix)
+    pages, _, _ = pdf_info(result)
+    if minimum and pages < minimum:
+        padded = work / f'minimum-{minimum}.pdf'
+        # Notes pages make short works valid hardcovers without stretching type.
+        from pypdf import PdfReader, PdfWriter
+        writer = PdfWriter()
+        writer.append(PdfReader(result))
+        notes=latex(book,'../shared/notes.tex',directory/'build/notes'/trim,
+                    rf'\def\LogosWidth{{{width}in}}\def\LogosHeight{{{height}in}}\def\LogosIncludeCover{{0}}')
+        note_page=PdfReader(notes).pages[0]
+        for _ in range(minimum-pages):
+            writer.add_page(note_page)
+        with padded.open('wb') as stream:
+            writer.write(stream)
+        result = padded
+    if monochrome:
+        target = result.with_name(result.stem + '-bw.pdf')
+        stamp = target.with_suffix('.sha256')
+        source_hash = digest(result)
+        if not target.exists() or not stamp.exists() or stamp.read_text().strip() != source_hash:
+            monochrome_pdf(result, target)
+            write(stamp, source_hash + '\n')
+        result = target
+    return result
+
+
+def pdf(book, allow_partial=False, monochrome=False):
     corpus = ready(book, allow_partial)
     directory = HERE / book['id']
-    prefix = r'\def\LogosPartial{' + str(int(not corpus['complete'])) + '}'
-    output = latex(book, 'master.tex', directory / 'build/reading', prefix)
-    copy_atomic(output, directory / 'master.pdf')
+    front = cover(book, monochrome)
+    volumes = volume_plan(book)
+    reading_book={**book,'partial_reading':not corpus['complete']}
+    interiors = [interior(reading_book, v, monochrome=monochrome) for v in volumes]
+    work = directory / 'build/reading'
+    work.mkdir(parents=True, exist_ok=True)
+    output = work / ('master-bw.pdf' if monochrome else 'master.pdf')
+    from pypdf import PdfWriter
+    writer=PdfWriter()
+    writer.append(str(front),outline_item='Cover')
+    for volume,path in zip(volumes,interiors):
+        writer.append(str(path),outline_item=volume['title'] or book['title'],import_outline=True)
+    writer.add_metadata({'/Title':book['title'],'/Author':'Logos Demos'})
+    with output.open('wb') as stream:
+        writer.write(stream)
+    run(['qpdf','--check',output],ROOT)
+    copy_atomic(output, directory / output.name)
+    for volume, source in zip(volumes, interiors):
+        if len(volumes) > 1:
+            suffix = '-bw' if monochrome else ''
+            copy_atomic(source, directory / 'pdf' / f"{book['slug']}-volume-{volume['number']:02}{suffix}.pdf")
 
 
-def cover(book):
+def cover(book, monochrome=False):
     directory = HERE / book['id']
     output = latex(book, 'cover.tex', directory / 'build/front')
-    copy_atomic(output, directory / 'cover.pdf')
+    if monochrome:
+        target = directory / 'build/front/cover-bw.pdf'
+        monochrome_pdf(output, target, cover=True)
+        output = target
+    copy_atomic(output, directory / ('cover-bw.pdf' if monochrome else 'cover.pdf'))
     return output
 
 
@@ -93,19 +225,24 @@ def pdf_info(path):
 
 
 def print_profile(action):
+    monochrome = action.endswith('-bw')
+    if monochrome:
+        action = action[:-3]
     match = re.fullmatch(r'(kdp|lulu)(?:-(paperback|hardcover))?(?:-(simplecover))?(?:-(original|vectorized))?(?:-(7x10|8\.25x11))?(?:-(build|vectorize|check))?', action)
     if not match:
         raise ValueError('Print target: kdp|lulu[-paperback|-hardcover][-original|-vectorized][-7x10|-8.25x11][-build|-check]')
     provider, binding, _, processing, trim, stage = match.groups()
     return dict(provider=provider, binding=binding or 'paperback', processing=processing or ('vectorized' if provider == 'kdp' else 'original'),
-                trim=trim or ('8.25x11' if provider == 'kdp' and binding == 'hardcover' else '7x10'), stage=stage or 'all')
+                trim=trim or '7x10', stage=stage or 'all', monochrome=monochrome)
 
 
 def target_suffixes():
     for provider, binding, style, processing, trim, stage in product(('kdp', 'lulu'),
             ('', 'paperback', 'hardcover'), ('', 'simplecover'), ('', 'original', 'vectorized'),
             ('', '7x10', '8.25x11'), ('', 'build', 'vectorize', 'check')):
-        yield '-'.join(x for x in (provider, binding, style, processing, trim, stage) if x)
+        suffix = '-'.join(x for x in (provider, binding, style, processing, trim, stage) if x)
+        yield suffix
+        yield suffix + '-bw'
 
 
 def plan(book, action):
@@ -114,8 +251,12 @@ def plan(book, action):
         profile['processing'] = 'original'
     elif profile['stage'] == 'vectorize':
         profile['processing'] = 'vectorized'
-    base = f"{book['slug']}-{{kind}}-{profile['binding']}-{profile['trim']}-{{processing}}.pdf"
-    profile['outputs'] = [str(Path(book['id']) / 'pub' / profile['provider'] / base.format(kind=kind, processing=processing))
+    volumes = volume_plan(book)
+    base = f"{{slug}}-{{kind}}-{profile['binding']}-{profile['trim']}{'-bw' if profile['monochrome'] else ''}-{{processing}}.pdf"
+    profile['volumes'] = len(volumes)
+    profile['outputs'] = [str(Path(book['id']) / 'pub' / profile['provider'] / base.format(
+        slug=book['slug'] + (f"-volume-{volume['number']:02}" if len(volumes) > 1 else ''), kind=kind, processing=processing))
+        for volume in volumes
         for processing in (('original', 'vectorized') if profile['processing'] == 'vectorized' else ('original',))
         for kind in ('cover', 'interior')]
     corpus = read_json(HERE / book['id'] / 'corpus.json', {})
@@ -128,6 +269,11 @@ def plan(book, action):
 def vectorize(source, target):
     # Same glyph-outline conversion used in the main print pipeline. Work with
     # a temporary output so a failed conversion preserves a previous artifact.
+    target.parent.mkdir(parents=True, exist_ok=True)
+    cache = HERE / '.cache/outlined' / (digest(source) + '.pdf')
+    if cache.exists():
+        copy_atomic(cache, target)
+        return
     with tempfile.TemporaryDirectory(dir=target.parent) as staging:
         output = Path(staging) / 'outlined.pdf'
         run(['gs', '-q', '-dSAFER', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite',
@@ -137,24 +283,43 @@ def vectorize(source, target):
         fonts = subprocess.check_output(['pdffonts', str(output)], text=True).splitlines()
         if len([line for line in fonts[2:] if line.strip()]):
             raise ValueError('Vectorization left font objects in ' + str(output))
-        if pdf_info(output) != pdf_info(source):
+        a,b = pdf_info(output),pdf_info(source)
+        if a[0] != b[0] or any(abs(x-y) > .001 for x,y in zip(a[1:],b[1:])):
             raise ValueError('Vectorization changed PDF geometry')
         copy_atomic(output, target)
+        copy_atomic(output, cache)
+
+
+def page_limits(profile):
+    if profile['provider'] == 'kdp':
+        return (76,550) if profile['binding'] == 'hardcover' else (24,828)
+    return (24,800) if profile['binding'] == 'hardcover' else (32,800)
+
+
+def cover_geometry(profile, pages, width, height):
+    paper = 'white' if profile.get('monochrome') else 'premium-color'
+    if profile['provider'] == 'lulu':
+        return lulu_geometry(pages,width,height,'premium-color',profile['binding'])
+    g = kdp_geometry(pages,width,height,paper,profile['binding'])
+    if profile['binding'] == 'hardcover' and profile.get('monochrome'):
+        delta = pages * (.002252-.002347)
+        g['spine'] += delta
+        g['width'] += delta
+    return g
 
 
 def check_print(book, profile, output_dir=None):
     directory = HERE / book['id']
     output = Path(output_dir) if output_dir else directory / 'pub' / profile['provider']
-    stem = f"{book['slug']}-{{kind}}-{profile['binding']}-{profile['trim']}-{profile['processing']}.pdf"
+    stem = f"{profile.get('slug',book['slug'])}-{{kind}}-{profile['binding']}-{profile['trim']}{'-bw' if profile.get('monochrome') else ''}-{profile['processing']}.pdf"
     interior, cover_path = (output / stem.format(kind=k) for k in ('interior', 'cover'))
     pages, width, height = pdf_info(interior)
     if pages % 2 or any(abs(a - b) > 0.01 for a, b in zip((width, height), TRIMS[profile['trim']])):
         raise ValueError('Interior has an odd page count or wrong trim')
-    minimum, maximum = ((76, 550) if profile['binding'] == 'hardcover' else (24, 828)) if profile['provider'] == 'kdp' else ((24, 800) if profile['binding'] == 'hardcover' else (32, 800))
+    minimum, maximum = page_limits(profile)
     if not minimum <= pages <= maximum:
         raise ValueError(f"{profile['provider']} {profile['binding']} page count {pages} is outside configured {minimum}..{maximum}; split this work into volumes")
-    geometry = kdp_geometry if profile['provider'] == 'kdp' else lulu_geometry
-    g = geometry(pages, width, height, 'premium-color', profile['binding'])
+    g = cover_geometry(profile,pages,width,height)
     cover_pages, cw, ch = pdf_info(cover_path)
     if cover_pages != 1 or abs(cw - g['width']) > .01 or abs(ch - g['height']) > .01:
         raise ValueError('Cover wrap does not match the finished interior')
@@ -174,87 +339,85 @@ def print_book(book, action, plan_only=False, allow_partial=False):
     if plan_only:
         print(json.dumps(profile, indent=2))
         return
-    # A partial witness may be read, but is never silently packaged for release.
-    corpus = ready(book, allow_partial, release=True)
+    ready(book, allow_partial, release=True)
     directory = HERE / book['id']
     output = directory / 'pub' / profile['provider']
     output.mkdir(parents=True, exist_ok=True)
-    stem = f"{book['slug']}-{{kind}}-{profile['binding']}-{profile['trim']}-{{processing}}.pdf"
-    report_path = output / f"{book['slug']}-{profile['binding']}-{profile['trim']}-{profile['processing']}-report.json"
-    if profile['stage'] == 'check':
-        report = read_json(report_path, {})
-        if report.get('corpus_sha256') != digest(directory / 'corpus.json'):
-            raise ValueError('Publication report does not match current corpus; rebuild this edition')
-        for name, checksum in report.get('files', {}).items():
-            if not (output / name).exists() or digest(output / name) != checksum:
-                raise ValueError('Publication file changed since validation: ' + name)
-        print(json.dumps(check_print(book, profile), indent=2))
-        return
-    if profile['stage'] == 'vectorize':
-        original_report = read_json(output / f"{book['slug']}-{profile['binding']}-{profile['trim']}-original-report.json", {})
-        if original_report.get('corpus_sha256') != digest(directory / 'corpus.json'):
-            raise ValueError('Original publication report is absent or stale; run the -build stage first')
-        for name, checksum in original_report.get('files', {}).items():
-            if not (output / name).exists() or digest(output / name) != checksum:
-                raise ValueError('Original publication file changed: ' + name)
-        for kind in ('interior', 'cover'):
-            source = output / stem.format(kind=kind, processing='original')
-            if not source.exists():
-                raise ValueError('Build originals first: ' + str(source))
-        with tempfile.TemporaryDirectory(dir=output) as staging:
-            staging = Path(staging)
-            for kind in ('interior', 'cover'):
-                vectorize(output / stem.format(kind=kind, processing='original'),
-                          staging / stem.format(kind=kind, processing='vectorized'))
-            checked = {**profile, 'processing':'vectorized'}
-            report = check_print(book, checked, staging)
-            for path in staging.glob('*.pdf'):
-                copy_atomic(path, output / path.name)
-        profile['processing'] = 'vectorized'
-        report.update(corpus_sha256=digest(directory / 'corpus.json'), profile=profile,
-                      files={p.name:digest(p) for p in output.glob(stem.format(kind='*', processing='vectorized'))})
-        write(output / f"{book['slug']}-{profile['binding']}-{profile['trim']}-vectorized-report.json", report)
-        return
-    width, height = TRIMS[profile['trim']]
-    work = directory / 'build/print' / f"{profile['provider']}-{profile['binding']}-{profile['trim']}"
-    prefix = rf'\def\LogosWidth{{{width}in}}\def\LogosHeight{{{height}in}}\def\CoverTrimWidth{{{width}}}\def\CoverTrimHeight{{{height}}}\def\LogosIncludeCover{{0}}'
-    interior = latex(book, 'master.tex', work / 'interior', prefix)
-    pages, actual_width, actual_height = pdf_info(interior)
-    minimum, maximum = ((76, 550) if profile['binding'] == 'hardcover' else (24, 828)) if profile['provider'] == 'kdp' else ((24, 800) if profile['binding'] == 'hardcover' else (32, 800))
-    if not minimum <= pages <= maximum:
-        raise ValueError(f'Interior has {pages} pages; configured print range is {minimum}..{maximum}. Split this edition into volumes.')
-    geometry = kdp_geometry if profile['provider'] == 'kdp' else lulu_geometry
-    g = geometry(pages, actual_width, actual_height, 'premium-color', profile['binding'])
-    show = int(pages >= (81 if profile['provider'] == 'lulu' else 79))
-    safe_spine = max(g['spine'] - .125, .01)
-    dimensions = tex_dimensions(g, actual_width, actual_height)
-    dimensions += f'\\def\\CoverPanelWidthNumber{{{g["panel_width"]}}}\n'
-    dimensions += f'\\def\\CoverBaselineNumber{{{g["wrap"] + (g["panel_height"] - actual_height) / 2}}}\n'
-    dimensions += f'\\def\\CoverShowSpine{{{show}}}\n\\def\\CoverSpineTextWidth{{{safe_spine}in}}\n'
-    dimensions += f'\\def\\CoverSpineLogoHeight{{{min(safe_spine / .78125, .6)}in}}\n'
-    dimensions += f'\\def\\CoverSpineLogoWidth{{{min(safe_spine, .46875)}in}}\n'
-    write(work / 'dimensions.tex', dimensions)
-    wrap = latex(book, '../shared/wrap.tex', work / 'cover', prefix + r'\def\CoverDimensionsFile{' + str(work / 'dimensions.tex') + '}')
-    if profile['stage'] == 'build':
-        profile['processing'] = 'original'
-    # Check a staged pair before publishing either file.
-    with tempfile.TemporaryDirectory(dir=work) as staging:
-        staging = Path(staging)
-        for kind, source in (('interior', interior), ('cover', wrap)):
-            target = staging / stem.format(kind=kind, processing='original')
-            copy_atomic(source, target)
-            if profile['processing'] == 'vectorized':
-                vectorize(source, staging / stem.format(kind=kind, processing='vectorized'))
-        report = check_print(book, profile, staging)
-        published = [path.name for path in staging.glob('*.pdf')]
-        # Validate both files before replacing either previously checked file.
-        for path in staging.glob('*.pdf'):
-            copy_atomic(path, output / path.name)
-    report.update(corpus_sha256=digest(directory / 'corpus.json'), title=book['title'],
-                  translation=book['english'], profile=profile,
-                  files={name: digest(output / name) for name in published})
-    write(output / f"{book['slug']}-{profile['binding']}-{profile['trim']}-{profile['processing']}-report.json", report)
-
+    volumes = volume_plan(book)
+    manifest = []
+    for volume in volumes:
+        slug = book['slug'] + (f"-volume-{volume['number']:02}" if len(volumes) > 1 else '')
+        variant = '-bw' if profile.get('monochrome') else ''
+        current = {**profile, 'slug':slug}
+        stem = f"{slug}-{{kind}}-{profile['binding']}-{profile['trim']}{variant}-{{processing}}.pdf"
+        report_stem = f"{slug}-{profile['binding']}-{profile['trim']}{variant}"
+        report_path = output / f"{report_stem}-{profile['processing']}-report.json"
+        def checked_report(processing):
+            path = output / f"{report_stem}-{processing}-report.json"
+            report = read_json(path, {})
+            if not report or report.get('edition_sha256') != edition_identity(book):
+                raise ValueError('Publication report absent or stale: ' + str(path))
+            for name, checksum in report.get('files', {}).items():
+                if not (output/name).exists() or digest(output/name) != checksum:
+                    raise ValueError('Publication file changed: ' + name)
+            return report
+        if profile['stage'] == 'check':
+            report = checked_report(profile['processing'])
+            check_print(book, current)
+            manifest.append(report)
+            continue
+        if profile['stage'] == 'vectorize':
+            checked_report('original')
+            for kind in ('interior','cover'):
+                vectorize(output/stem.format(kind=kind,processing='original'),output/stem.format(kind=kind,processing='vectorized'))
+            report = check_print(book,{**current,'processing':'vectorized'})
+            report.update(corpus_sha256=digest(directory/'corpus.json'),edition_sha256=edition_identity(book),volume=volume['number'],title=volume['title'],
+                files={p.name:digest(p) for p in output.glob(stem.format(kind='*',processing='vectorized'))})
+            write(output/f'{report_stem}-vectorized-report.json',report)
+            manifest.append(report)
+            continue
+        minimum, maximum = page_limits(profile)
+        interior_pdf = interior(book, volume, profile['trim'], profile.get('monochrome', False), minimum)
+        pages, width, height = pdf_info(interior_pdf)
+        if pages > maximum:
+            raise ValueError(f"Volume {volume['number']} has {pages} pages (maximum {maximum}); reduce volume_characters in catalog.json and normalize")
+        g = cover_geometry(profile, pages, width, height)
+        show = int(pages >= (81 if profile['provider'] == 'lulu' else 79))
+        safe_spine = max(g['spine']-.125,.01)
+        dimensions = tex_dimensions(g,width,height)
+        dimensions += f'\\def\\CoverPanelWidthNumber{{{g["panel_width"]}}}\n'
+        dimensions += f'\\def\\CoverBaselineNumber{{{g["wrap"]+(g["panel_height"]-height)/2}}}\n'
+        dimensions += f'\\def\\CoverShowSpine{{{show}}}\n\\def\\CoverSpineTextWidth{{{safe_spine}in}}\n'
+        dimensions += f'\\def\\CoverSpineLogoHeight{{{min(safe_spine/.78125,.6)}in}}\n'
+        dimensions += f'\\def\\CoverSpineLogoWidth{{{min(safe_spine,.46875)}in}}\n'
+        work = directory/'build/print'/f"{profile['provider']}-{profile['binding']}-{profile['trim']}{variant}"/f"volume-{volume['number']:02}"
+        write(work/'dimensions.tex',dimensions)
+        prefix = (rf'\def\CoverTrimWidth{{{width}}}\def\CoverTrimHeight{{{height}}}'
+                  +r'\def\VolumeTitle{'+volume['title']+'}'
+                  +r'\def\CoverDimensionsFile{'+str(work/'dimensions.tex')+'}')
+        wrap = latex(book,'../shared/wrap.tex',work/'cover',prefix)
+        if profile.get('monochrome'):
+            bw = work/'wrap-bw.pdf';monochrome_pdf(wrap,bw,cover=True);wrap=bw
+        with tempfile.TemporaryDirectory(dir=work) as staging:
+            staging=Path(staging)
+            for kind,source in [('interior',interior_pdf),('cover',wrap)]:
+                copy_atomic(source,staging/stem.format(kind=kind,processing='original'))
+                if profile['processing']=='vectorized':
+                    vectorize(source,staging/stem.format(kind=kind,processing='vectorized'))
+            reports=[]
+            for processing in (['original','vectorized'] if profile['processing']=='vectorized' else ['original']):
+                report=check_print(book,{**current,'processing':processing},staging)
+                report.update(corpus_sha256=digest(directory/'corpus.json'),edition_sha256=edition_identity(book),title=book['title'],volume=volume['number'],
+                    volume_title=volume['title'],chapters=[c['path'] for c in volume.get('chapters',[])],translation=book['english'],
+                    profile={**current,'processing':processing},
+                    files={p.name:digest(p) for p in staging.glob(stem.format(kind='*',processing=processing))})
+                reports.append((processing,report))
+            for path in staging.glob('*.pdf'):copy_atomic(path,output/path.name)
+        for processing,report in reports:write(output/f'{report_stem}-{processing}-report.json',report)
+        manifest.append(reports[-1][1])
+        print(f"{book['slug']}: {profile['provider']} {profile['binding']}{variant}, volume {volume['number']}/{len(volumes)}, {pages} pages",flush=True)
+    write(output/f"{book['slug']}-{profile['binding']}-{profile['trim']}{'-bw' if profile.get('monochrome') else ''}-manifest.json",
+          dict(book=book['id'],profile=profile,volumes=manifest))
 
 def xhtml(title, body, language='en'):
     return ('<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n'
@@ -269,7 +432,7 @@ def epub_files(book, corpus, cover_image=None):
     title = book['title'] + ('' if corpus['complete'] else ' — Incomplete source edition')
     identifier = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, 'https://logos-demos.invalid/' + book['id'] + ('' if corpus['complete'] else '/partial')))
     files = {'META-INF/container.xml': '<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="EPUB/package.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'}
-    files['EPUB/style.css'] = 'body{font-family:serif;line-height:1.4;margin:5%;}h1,h2{text-align:center;}section.verse{margin:1.2em 0;border-bottom:1px solid #bbb;}p.original{font-family:Original,serif;color:#344651;}p{orphans:2;widows:2;}small{color:#666;}img{max-width:100%;max-height:95vh;}nav ol{list-style:none;}\n'
+    files['EPUB/style.css'] = 'body{font-family:serif;line-height:1.4;margin:5%;}h1,h2{text-align:center;}section.verse{margin:1.2em 0;border-bottom:1px solid #000;}p.original{font-family:Original,FallbackDeva,FallbackLatin,serif;}p.original,p.translation,p.cuneiform{color:#a00000;}p.cuneiform{font-family:Cuneiform,FallbackLatin,serif;}p.commentary{color:#003a99;}p{orphans:2;widows:2;}small{color:#000;}img{max-width:100%;max-height:95vh;}nav ol{list-style:none;}\n'
     manifest = ['<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>', '<item id="css" href="style.css" media-type="text/css"/>']
     spine, links, groups = [], [], {}
     for row in records:
@@ -280,11 +443,14 @@ def epub_files(book, corpus, cover_image=None):
         manifest += ['<item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>', '<item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>']
         spine.append('<itemref idref="cover"/>')
     for index, ((division, chapter), rows) in enumerate(sorted(groups.items()), 1):
-        name, heading = f'chapter-{index:04}.xhtml', f"{book['title']} · {chapter}"
+        name, heading = f'chapter-{index:04}.xhtml', f"{book['title']} · {division[3:].replace('-', ' ').title()} {chapter}"
         body = '<section epub:type="chapter"><h1>' + html.escape(heading) + '</h1>'
         for row in sorted(rows, key=lambda r: int(r['unit'].split('-')[0])):
             original = '<br/>'.join(html.escape(line) for line in row.get('ot_lines', [row['ot']]))
-            body += f'<section class="verse" id="v-{row["unit"]}"><small>{row["unit"]}</small><p class="original" lang="{book["language"]}" xml:lang="{book["language"]}">{original}</p><p lang="en" xml:lang="en">{html.escape(row["nt"])}</p></section>'
+            signs = '<p class="cuneiform" lang="akk-Xsux" xml:lang="akk-Xsux">' + html.escape(row['cuneiform']) + '</p>' if row.get('cuneiform') else ''
+            english = '<br/>'.join(html.escape(line) for line in row.get('nt_lines',[row['nt']]))
+            commentary = '<p class="commentary">' + html.escape(row['commentary']) + '</p>' if row.get('commentary') else ''
+            body += f'<section class="verse" id="v-{row["unit"]}"><small>{html.escape(row.get("label",row["unit"]))}</small>{signs}<p class="original" lang="{book["language"]}" xml:lang="{book["language"]}">{original}</p><p class="translation" lang="en" xml:lang="en">{english}</p>{commentary}</section>'
         files['EPUB/' + name] = xhtml(heading, body + '</section>')
         manifest.append(f'<item id="c{index}" href="{name}" media-type="application/xhtml+xml"/>')
         spine.append(f'<itemref idref="c{index}"/>')
@@ -310,8 +476,11 @@ def original_font(book, text):
     from fontTools.ttLib import TTFont
     from fontTools import subset
     from fontTools.varLib.instancer import instantiateVariableFont
-    result = subprocess.check_output(['fc-match', '-f', '%{file}\n%{index}', book['font']], text=True).splitlines()
-    path, face = result[0], int(result[1] or '0') & 0xffff
+    if book.get('font_path'):
+        path, face = str((HERE/book['id']/book['font_path']).resolve()), 0
+    else:
+        result = subprocess.check_output(['fc-match', '-f', '%{file}\n%{index}', book['font']], text=True).splitlines()
+        path, face = result[0], int(result[1] or '0') & 0xffff
     font = TTFont(path, fontNumber=face, recalcTimestamp=False)
     try:
         cmap = font.getBestCmap()
@@ -351,19 +520,82 @@ def check_epub(path):
     run(['epubcheck', path], ROOT)
 
 
-def ebook(book, release=False, allow_partial=False):
+def ebook(book, release=False, allow_partial=False, monochrome=False):
     corpus = ready(book, allow_partial, release)
     directory = HERE / book['id']
-    cover_pdf = cover(book)
+    cover_pdf = cover(book,monochrome)
     work = directory / 'build/ebook'
     work.mkdir(parents=True, exist_ok=True)
     run(['pdftocairo', '-jpeg', '-singlefile', '-scale-to', '2560', cover_pdf, work / 'cover'], ROOT)
     files = epub_files(book, corpus, (work / 'cover.jpg').read_bytes())
-    fontname, media, font_bytes = original_font(book, ''.join(r['ot'] for r in corpus['records']))
-    files['EPUB/' + fontname] = font_bytes
-    files['EPUB/package.opf'] = files['EPUB/package.opf'].replace('</manifest>', f'<item id="original-font" href="{fontname}" media-type="{media}"/></manifest>')
-    files['EPUB/style.css'] += f'@font-face{{font-family:Original;src:url("{fontname}");}}'
-    temp = work / (book['slug'] + '.epub')
+    from fontTools.ttLib import TTFont
+    def cmap(spec):
+        if spec.get('font_path'):
+            path=(HERE/spec['id']/spec['font_path']).resolve();index=0
+        else:
+            result=subprocess.check_output(['fc-match','-f','%{file}\n%{index}',spec['font']],text=True).splitlines()
+            path,index=result[0],int(result[1] or '0') & 0xffff
+        with TTFont(path,fontNumber=index) as font:return set(font.getBestCmap())
+    def add_font(family,spec,text):
+        name,media,data=original_font(spec,text)
+        name=family.lower()+Path(name).suffix
+        files['EPUB/'+name]=data
+        files['EPUB/package.opf']=files['EPUB/package.opf'].replace('</manifest>',f'<item id="font-{family}" href="{name}" media-type="{media}"/></manifest>')
+        files['EPUB/style.css']+=f'@font-face{{font-family:{family};src:url("{name}");}}'
+    text=''.join(r['ot'] for r in corpus['records']);chars=set(text);primary=cmap(book)
+    add_font('Original',book,''.join(chars & {chr(c) for c in primary}))
+    missing={c for c in chars if not c.isspace() and ord(c) not in primary}
+    for family,name in [('FallbackDeva','Noto Serif Devanagari'),('FallbackLatin','FreeSerif')]:
+        spec={'font':name};coverage=cmap(spec);used={c for c in missing if ord(c) in coverage}
+        if used:add_font(family,spec,''.join(used));missing-=used
+    if missing:raise ValueError('EPUB font coverage missing: '+repr(sorted(missing)))
+    signs=''.join(r.get('cuneiform','') for r in corpus['records'])
+    if signs:
+        spec={'id':book['id'],'font_path':'../fonts/NotoSansCuneiform-Regular.ttf'}
+        coverage=cmap(spec);used={c for c in signs if ord(c) in coverage}
+        add_font('Cuneiform',spec,''.join(used))
+        leftovers={c for c in signs if not c.isspace() and ord(c) not in coverage}
+        if leftovers:add_font('FallbackLatin',{'font':'FreeSerif'},''.join(leftovers))
+    if monochrome:files['EPUB/style.css']+='p.original,p.translation,p.cuneiform,p.commentary{color:#000;}'
+    temp = work / (book['slug'] + ('-bw' if monochrome else '') + '.epub')
     write_epub(files, temp)
     check_epub(temp)
-    copy_atomic(temp, directory / 'ebook' / (book['slug'] + '.epub'))
+    copy_atomic(temp, directory / 'ebook' / temp.name)
+
+
+def suite(book):
+    """The complete local draft package; no upload or store operation."""
+    from pipeline import readme
+    directory=HERE/book['id']
+    ready(book,release=True)
+    report=read_json(directory/'build-report.json',{})
+    identity=edition_identity(book)
+    if report.get('edition_sha256')!=identity:
+        report={'corpus_sha256':digest(directory/'corpus.json'),'edition_sha256':identity,'stages':{}}
+    volumes=volume_plan(book)
+    for pattern in ('pdf/*.pdf','pub/*/*'):
+        for path in directory.glob(pattern):
+            match=re.search(r'-volume-(\d+)',path.name)
+            if match and (len(volumes)==1 or int(match[1])>len(volumes)) and path.is_file():
+                destination=directory/'build/superseded'/digest(path)[:12]/path.relative_to(directory)
+                destination.parent.mkdir(parents=True,exist_ok=True)
+                path.replace(destination)
+    failures=[]
+    for monochrome in (False,True):
+        suffix='-bw' if monochrome else ''
+        jobs=[('pdf'+suffix,lambda:pdf(book,monochrome=monochrome)),
+              ('ebook'+suffix,lambda:ebook(book,monochrome=monochrome))]
+        for profile in ('kdp','lulu','kdp-hardcover','lulu-hardcover'):
+            action=profile+suffix
+            jobs.append((action,lambda action=action:print_book(book,action)))
+        for name,job in jobs:
+            print(book['id']+': '+name,flush=True)
+            try:
+                job();report['stages'][name]={'status':'passed'}
+            except (ValueError,OSError,subprocess.SubprocessError) as error:
+                report['stages'][name]={'status':'failed','error':str(error)};failures.append(name+': '+str(error))
+            write(directory/'build-report.json',report);readme(book)
+    report['artifacts']={str(p.relative_to(directory)):{'bytes':p.stat().st_size,'sha256':digest(p)}
+                         for pattern in ('*.pdf','pdf/*.pdf','ebook/*.epub','pub/*/*.pdf') for p in directory.glob(pattern)}
+    write(directory/'build-report.json',report);readme(book)
+    if failures:raise ValueError('\n'.join(failures))

@@ -1,0 +1,276 @@
+{
+  "corpus_sha256": "4efec8baef5e29d6efd7a0caf1b46592e414f28a9eed4eef3868a3d08be8a2b1",
+  "edition_sha256": "c440b72eca6b3989df742c2b5ddc0cffd8339cbe40e932281ec328760badf52a",
+  "stages": {
+    "pdf": {
+      "status": "passed"
+    },
+    "ebook": {
+      "status": "passed"
+    },
+    "kdp": {
+      "status": "passed"
+    },
+    "lulu": {
+      "status": "passed"
+    },
+    "kdp-hardcover": {
+      "status": "passed"
+    },
+    "lulu-hardcover": {
+      "status": "passed"
+    },
+    "pdf-bw": {
+      "status": "passed"
+    },
+    "ebook-bw": {
+      "status": "passed"
+    },
+    "kdp-bw": {
+      "status": "passed"
+    },
+    "lulu-bw": {
+      "status": "passed"
+    },
+    "kdp-hardcover-bw": {
+      "status": "passed"
+    },
+    "lulu-hardcover-bw": {
+      "status": "passed"
+    }
+  },
+  "artifacts": {
+    "cover-bw.pdf": {
+      "bytes": 6750,
+      "sha256": "245e348f6d446c4a5b44d81be060f7b05b073dff084d099988f9fa7cc0378a80"
+    },
+    "master.pdf": {
+      "bytes": 2241295,
+      "sha256": "5a64a48e56b8dd987bccfe676783a4d2b1f52950bb9a936eb7d49238676c0423"
+    },
+    "cover.pdf": {
+      "bytes": 5955,
+      "sha256": "67ef7b33dd93b3ecfc39c37f1524055277a3c89ca36409a1552c5f7793ff99be"
+    },
+    "master-bw.pdf": {
+      "bytes": 10697456,
+      "sha256": "7c0699e16e1fd384b65b696ff1d951c6d01acad68796812ba3c35f5aede034fa"
+    },
+    "pdf/odyssey-volume-01.pdf": {
+      "bytes": 1047151,
+      "sha256": "2cb7315c09c259c55454c866e490ae56f7dd8486ce552c2e88fcae418575432b"
+    },
+    "pdf/odyssey-volume-02.pdf": {
+      "bytes": 1000688,
+      "sha256": "8064e2770c4260b9900466bebe752c65c6cca398e9215075fdcd6cc2f7bbc43b"
+    },
+    "pdf/odyssey-volume-01-bw.pdf": {
+      "bytes": 5506649,
+      "sha256": "7338c84876580bdeff97d2087d858dba3e6af3149b126679acd18f65ff5e2074"
+    },
+    "pdf/odyssey-volume-02-bw.pdf": {
+      "bytes": 5247033,
+      "sha256": "7ae11eb91dc8e498c2ccdbfc25500daeae6aa0cf180f85070d29f2b0e9a50502"
+    },
+    "ebook/odyssey-bw.epub": {
+      "bytes": 771559,
+      "sha256": "36693ec0664c767b59b22add228752527ced8d3f82c10b962fee8e1bd436dd2d"
+    },
+    "ebook/odyssey.epub": {
+      "bytes": 776760,
+      "sha256": "c5b4b6c4232e6ddaed484e266e6225505ffcff98d1549c846b4ea792ab74b122"
+    },
+    "pub/lulu/odyssey-volume-01-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1047151,
+      "sha256": "2cb7315c09c259c55454c866e490ae56f7dd8486ce552c2e88fcae418575432b"
+    },
+    "pub/lulu/odyssey-volume-01-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12203,
+      "sha256": "062a439ecc17dc17f055c6e2e6fbbdccd3acde0cd57851528e3c4ce81ce284d4"
+    },
+    "pub/lulu/odyssey-volume-02-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 5247033,
+      "sha256": "7ae11eb91dc8e498c2ccdbfc25500daeae6aa0cf180f85070d29f2b0e9a50502"
+    },
+    "pub/lulu/odyssey-volume-02-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12334,
+      "sha256": "f390d91d766d5bbdd4f7800d2a3fff9f3a508947ef58f8af412a8302be718b02"
+    },
+    "pub/lulu/odyssey-volume-02-cover-paperback-7x10-original.pdf": {
+      "bytes": 12307,
+      "sha256": "dbbaa323fa67e28eed1dd42b2560209da6a46010e7286bc97530cf23b0049e03"
+    },
+    "pub/lulu/odyssey-volume-01-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 5506649,
+      "sha256": "7338c84876580bdeff97d2087d858dba3e6af3149b126679acd18f65ff5e2074"
+    },
+    "pub/lulu/odyssey-volume-01-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 5506649,
+      "sha256": "7338c84876580bdeff97d2087d858dba3e6af3149b126679acd18f65ff5e2074"
+    },
+    "pub/lulu/odyssey-volume-01-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12244,
+      "sha256": "a670ffd142e6fc046a5f539e13b0aad5ed63ab5c14515e6c398df93ec3c4649d"
+    },
+    "pub/lulu/odyssey-volume-02-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12314,
+      "sha256": "583a393f4826ca3ebc4760f203db63ebfdfae89dd58e667b0c36685a5f2ef853"
+    },
+    "pub/lulu/odyssey-volume-02-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1000688,
+      "sha256": "8064e2770c4260b9900466bebe752c65c6cca398e9215075fdcd6cc2f7bbc43b"
+    },
+    "pub/lulu/odyssey-volume-01-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12239,
+      "sha256": "209cce8365577890c05f7c13f3b0de96dff393d5bdf305bdafa02f6250d7fcfb"
+    },
+    "pub/lulu/odyssey-volume-01-cover-paperback-7x10-original.pdf": {
+      "bytes": 12200,
+      "sha256": "9b80a09b93606e03de9507d04fb554824c4bd41771ee14a7da9de538f70eff63"
+    },
+    "pub/lulu/odyssey-volume-02-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 5247033,
+      "sha256": "7ae11eb91dc8e498c2ccdbfc25500daeae6aa0cf180f85070d29f2b0e9a50502"
+    },
+    "pub/lulu/odyssey-volume-02-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12336,
+      "sha256": "1b2a52ffba7a2890b13d0a4d360d6e95700ca7b6abf4f120c1c5820b480fe1ce"
+    },
+    "pub/lulu/odyssey-volume-02-interior-paperback-7x10-original.pdf": {
+      "bytes": 1000688,
+      "sha256": "8064e2770c4260b9900466bebe752c65c6cca398e9215075fdcd6cc2f7bbc43b"
+    },
+    "pub/lulu/odyssey-volume-01-interior-paperback-7x10-original.pdf": {
+      "bytes": 1047151,
+      "sha256": "2cb7315c09c259c55454c866e490ae56f7dd8486ce552c2e88fcae418575432b"
+    },
+    "pub/kdp/odyssey-volume-01-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 214422154,
+      "sha256": "bde95e898b97f9cff2e8b5ee9485a6294df177887e562a38f85c5052bf056f4b"
+    },
+    "pub/kdp/odyssey-volume-01-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1047151,
+      "sha256": "2cb7315c09c259c55454c866e490ae56f7dd8486ce552c2e88fcae418575432b"
+    },
+    "pub/kdp/odyssey-volume-01-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12206,
+      "sha256": "22c05da9feb8ba3131e39d463fae2d6750e8c7e9ee1e477b22028f990d2e3faa"
+    },
+    "pub/kdp/odyssey-volume-02-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 5247033,
+      "sha256": "7ae11eb91dc8e498c2ccdbfc25500daeae6aa0cf180f85070d29f2b0e9a50502"
+    },
+    "pub/kdp/odyssey-volume-02-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12334,
+      "sha256": "8d85cbdc80d8c33110bb99a5b199275ba3527b5af1cb048b94d81faa0d997d4f"
+    },
+    "pub/kdp/odyssey-volume-02-cover-paperback-7x10-original.pdf": {
+      "bytes": 12312,
+      "sha256": "b89c71980340c312f1ba1a96ed44ebdb20a5357b84306f4d415c17169105a865"
+    },
+    "pub/kdp/odyssey-volume-01-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 27501,
+      "sha256": "c5c6bd070d4327751f6c8bc76f035078da8d82d7ece203f17c7a5eef6415021b"
+    },
+    "pub/kdp/odyssey-volume-01-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 214444442,
+      "sha256": "85f3ff7169c1ee239406b9d3670c0e857d8eaa0ea819e18fa575e2fcb5669152"
+    },
+    "pub/kdp/odyssey-volume-01-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 5506649,
+      "sha256": "7338c84876580bdeff97d2087d858dba3e6af3149b126679acd18f65ff5e2074"
+    },
+    "pub/kdp/odyssey-volume-02-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 27723,
+      "sha256": "76c697e617edb2074d9d94ee4e69823145b1e9f2261f0583c7b89be78843b86b"
+    },
+    "pub/kdp/odyssey-volume-01-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 27474,
+      "sha256": "7caac35fa901686519b2366e9bd836613351d11a0887fb0bb0ff44f3ca055577"
+    },
+    "pub/kdp/odyssey-volume-02-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 27629,
+      "sha256": "b1e25fdc001274f92df4e45f6c0aac04ab3ac7df955c6d0559b2da96e87cd1b8"
+    },
+    "pub/kdp/odyssey-volume-01-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 5506649,
+      "sha256": "7338c84876580bdeff97d2087d858dba3e6af3149b126679acd18f65ff5e2074"
+    },
+    "pub/kdp/odyssey-volume-01-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12246,
+      "sha256": "fe3831b048885db3d852b90452e122a977ced9e1bf712f99e504286a239b082f"
+    },
+    "pub/kdp/odyssey-volume-01-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 27385,
+      "sha256": "76f0490dd7254da03f79c21b7eac28ca2fe6b2b400a1726986735e3bc34a81e1"
+    },
+    "pub/kdp/odyssey-volume-01-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 214422154,
+      "sha256": "bde95e898b97f9cff2e8b5ee9485a6294df177887e562a38f85c5052bf056f4b"
+    },
+    "pub/kdp/odyssey-volume-02-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 27614,
+      "sha256": "c4e66a91f3e23ca85f2041a9c39efec64888302f3149170b68ca43cd9445ed19"
+    },
+    "pub/kdp/odyssey-volume-02-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 204554863,
+      "sha256": "6cea7f08f4756817e6cde60d9a28647e5267660b4ebb2d2675125e21758cc866"
+    },
+    "pub/kdp/odyssey-volume-01-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 27331,
+      "sha256": "f251754b3da0b31081b6b71839638521c58909018d40930c24d0c836a61538df"
+    },
+    "pub/kdp/odyssey-volume-02-cover-hardcover-7x10-original.pdf": {
+      "bytes": 12309,
+      "sha256": "fa9a408a99958ca732b55d0f4df6ae72b61e9ae51e4f8c09fdc517e7ff1fd424"
+    },
+    "pub/kdp/odyssey-volume-02-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1000688,
+      "sha256": "8064e2770c4260b9900466bebe752c65c6cca398e9215075fdcd6cc2f7bbc43b"
+    },
+    "pub/kdp/odyssey-volume-02-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 204575826,
+      "sha256": "bba34cea84d83f22c6589adf383a8c4d709006bbb1e84b1e6343e6923f7d588f"
+    },
+    "pub/kdp/odyssey-volume-01-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 12232,
+      "sha256": "eb88b88e22862d75207f349a28f4366350aec470dcaeb926c0ba946e9c211039"
+    },
+    "pub/kdp/odyssey-volume-01-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 214444442,
+      "sha256": "85f3ff7169c1ee239406b9d3670c0e857d8eaa0ea819e18fa575e2fcb5669152"
+    },
+    "pub/kdp/odyssey-volume-02-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 204554863,
+      "sha256": "6cea7f08f4756817e6cde60d9a28647e5267660b4ebb2d2675125e21758cc866"
+    },
+    "pub/kdp/odyssey-volume-01-cover-paperback-7x10-original.pdf": {
+      "bytes": 12203,
+      "sha256": "8db475e167e8b72e56c4272d5011d55979f9a719b01c355334b99acaada06fc2"
+    },
+    "pub/kdp/odyssey-volume-02-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 5247033,
+      "sha256": "7ae11eb91dc8e498c2ccdbfc25500daeae6aa0cf180f85070d29f2b0e9a50502"
+    },
+    "pub/kdp/odyssey-volume-02-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 12341,
+      "sha256": "65e4072ccc593bda94753eca1cffa9018d81c867b6e38b8b66f14e2d5a87786a"
+    },
+    "pub/kdp/odyssey-volume-02-interior-paperback-7x10-original.pdf": {
+      "bytes": 1000688,
+      "sha256": "8064e2770c4260b9900466bebe752c65c6cca398e9215075fdcd6cc2f7bbc43b"
+    },
+    "pub/kdp/odyssey-volume-01-interior-paperback-7x10-original.pdf": {
+      "bytes": 1047151,
+      "sha256": "2cb7315c09c259c55454c866e490ae56f7dd8486ce552c2e88fcae418575432b"
+    },
+    "pub/kdp/odyssey-volume-02-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 204575826,
+      "sha256": "bba34cea84d83f22c6589adf383a8c4d709006bbb1e84b1e6343e6923f7d588f"
+    },
+    "pub/kdp/odyssey-volume-02-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 27572,
+      "sha256": "f8314703c03ae73439c0399324984ea9ef372724563d9654a7719b7352e05a85"
+    }
+  }
+}

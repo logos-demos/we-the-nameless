@@ -1,5 +1,6 @@
 {
   "url": "https://github.com/Tanmaisutrave/BhagavadGita-Dataset.git",
-  "status": "blocked",
-  "error": "Cloning into '/home/jason/obsidian/We The Nameless/logos/india-bhagavad-gita/.src-clone-vxyxop_o/checkout'...\nfatal: unable to access 'https://github.com/Tanmaisutrave/BhagavadGita-Dataset.git/': Could not resolve host: github.com"
+  "status": "cloned",
+  "path": "src/BhagavadGita-Dataset",
+  "commit": "388a7642b6d67e1f710edeab6c1193103f68ce08"
 }

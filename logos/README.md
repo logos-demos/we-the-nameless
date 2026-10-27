@@ -1,107 +1,98 @@
 # Logos Demos
 
-Twelve miniature editions, with one shared text and publishing pipeline. Start with each book's README for its 🟢 completed, 🔴 blocked, and ⚪ pending steps. No actual book, cover, print PDF, or EPUB has been built. The standing instruction against book builds was preserved.
+Twelve bilingual draft editions with captured sources, paired text, TeX, reflowable EPUBs, front covers, and KDP/Lulu publication packages. Default interiors use black references/rules, red original and English text, and blue commentary. Every format also has a monochrome target.
 
-| Edition / Make alias | Original text | English | Paired TeX |
-| --- | --- | --- | --- |
-| [Gilgamesh](babylon-gilgamesh/README.md) / `gilgamesh` | Not acquired | Thompson: 12 tablets + notes | Deferred |
-| [Enuma Elish](babylon-enuma-elish/README.md) / `enuma-elish` | Tablet 1, sign-name transliteration | 161 explicit source pairs | 161 blocks; fragment |
-| [I Ching](china-i-ching/README.md) / `i-ching` | 64 hexagrams + 5 appendix sections | Legge lead; download blocked | Deferred |
-| [The Art of War](china-art-of-war/README.md) / `art-of-war` | 13 chapters | Giles: 13 chapters, including commentary | Chapter concordance only |
-| [Dream of the Red Chamber](china-dream-of-the-red-chamber/README.md) / `dream-of-the-red-chamber` | 120 chapters | Joly: chapters 1–56 | Sentence alignment deferred |
-| [Bhagavad Gita](india-bhagavad-gita/README.md) / `bhagavad-gita` | 18 chapters, Devanagari | Complete source numbering, repaired 2.17 | 640 blocks covering 701 source positions |
-| [Ramayana](india-ramayana/README.md) / `ramayana` | Acquisition blocked | Griffith lead | Deferred |
-| [Mahabharata](india-mahabharata/README.md) / `mahabharata` | Acquisition blocked | Ganguli lead | Deferred |
-| [The Iliad](greece-iliad/README.md) / `iliad` | All 24 books | Murray, TEI line anchors | 3,138 ranges |
-| [The Odyssey](greece-odyssey/README.md) / `odyssey` | All 24 books | Murray, TEI line anchors | 2,432 ranges |
-| [The Aeneid](rome-aeneid/README.md) / `aeneid` | All 12 books | Dryden: all 12 books | Book concordance only |
-| [Beowulf](england-beowulf/README.md) / `beowulf` | Incomplete fallback through 2601; labels conflict | Tolkien not acquired | Deferred |
+These are complete **captured-source draft editions**. OCR, inferred passage boundaries, and final visual/platform-template proofing remain editorial work. Each edition README records its exceptions with 🟢 / 🔴 / ⚪. See [ARTIFACTS.md](ARTIFACTS.md) for the verified output inventory.
 
-All twelve Git clone attempts failed because the shell cannot resolve `github.com`. The `src/` directories are empty placeholders, never counterfeit checkouts. Ten editions have browser-recovered source material in `sources/`; the two large Sanskrit epics still need acquisition and adapters. `sources/provenance.json` records URLs, capture methods, and SHA-256 hashes. Browser captures identify the saved text, not an upstream Git commit. They sometimes normalize presentation/newlines or deliberately project selected JSON fields. GitHub's rendered Gilgamesh text is explicitly labeled as a rendered projection.
+| Edition | Make alias | Paired blocks | Print volumes | English |
+| --- | --- | ---: | ---: | --- |
+| [Gilgamesh](babylon-gilgamesh/README.md) | `gilgamesh` | 2,683 | 1 | Andrew R. George and eBL collaborators; see source chapter credits |
+| [Enuma Elish](babylon-enuma-elish/README.md) | `enuma-elish` | 1,098 | 1 | Benjamin R. Foster (eBL edition) |
+| [I Ching](china-i-ching/README.md) | `i-ching` | 1,034 | 1 | James Legge (1882) |
+| [The Art of War](china-art-of-war/README.md) | `art-of-war` | 60 | 1 | Lionel Giles |
+| [Dream of the Red Chamber](china-dream-of-the-red-chamber/README.md) | `dream-of-the-red-chamber` | 3,964 | 9 | H. Bencraft Joly (1–56); Bramwell Seaton Bonsall (57–120; OCR) |
+| [Bhagavad Gita](india-bhagavad-gita/README.md) | `bhagavad-gita` | 640 | 1 | Swami Sivananda (sampled wording matches; full attribution review pending) |
+| [Ramayana](india-ramayana/README.md) | `ramayana` | 19,371 | 8 | Manmatha Nath Dutt; ordered Itihāsa parallel corpus (OCR and alignment unreviewed) |
+| [Mahabharata](india-mahabharata/README.md) | `mahabharata` | 73,659 | 30 | Manmatha Nath Dutt; ordered Itihāsa parallel corpus (OCR and alignment unreviewed) |
+| [The Iliad](greece-iliad/README.md) | `iliad` | 3,138 | 3 | A. T. Murray (Perseus eng3; TEI header verified) |
+| [The Odyssey](greece-odyssey/README.md) | `odyssey` | 2,432 | 2 | A. T. Murray (Perseus eng3; TEI header verified) |
+| [The Aeneid](rome-aeneid/README.md) | `aeneid` | 396 | 2 | John Dryden |
+| [Beowulf](england-beowulf/README.md) | `beowulf` | 168 | 1 | J. Lesslie Hall (1892) |
 
-The Gita source repeats combined verse ranges and omits 2.17. Identical repeated ranges were deduplicated; a separately recorded Sanskrit/English ID join repairs 2.17. The source includes the additional Arjuna question at 13.1, so its complete numbering has 701 positions. No combined Sanskrit or English verse was split by guesswork. Brahmi rendering is still pending; Devanagari remains the recorded source script.
+`make` alone shows help. Artifact targets are explicit; the parent We The Nameless book is never built by this system.
 
-Perseus English milestones define Greek line ranges. Repeated, reversed, or out-of-bounds boundary labels are removed by coalescing text inside intact surrounding anchors, without inventing replacement numbers. `corpus.json` records these cases in `alignment_notes`; each pair retains its actual Greek labels in `source_lines`, including editorial omissions. English prose ranges are not labeled as English poetic verses.
+```sh
+make -C logos status
+make -C logos doctor
+make -C logos validate
+make -C logos test
+make -C logos audit                  # verify current output evidence; no builds
 
-The original I Ching repository's merged/duplicate sections remain in `sources/zhouyi.projection.json`. Its normalized OT instead uses a complete, explicitly headed Gutenberg witness. Dream's duplicated chapter 45 heading stays inside chapter 45, and both Chinese numbering conventions are recognized. Beowulf's malformed range labels remain in an unindexed fragment. None of these unresolved editions acquires guessed bilingual TeX.
+make -C logos suite                  # all twelve editions, all twelve targets each
+make -C logos gilgamesh-suite         # one complete package
+make -C logos gilgamesh               # reading master.pdf
+make -C logos gilgamesh-bw            # reading master-bw.pdf
+make -C logos gilgamesh-ebook
+make -C logos gilgamesh-ebook-bw
+make -C logos gilgamesh-kdp
+make -C logos gilgamesh-lulu
+make -C logos gilgamesh-kdp-hardcover
+make -C logos gilgamesh-lulu-hardcover
+make -C logos gilgamesh-kdp-bw
+make -C logos gilgamesh-kdp-hardcover-bw
+make -C logos gilgamesh-kdp-check      # inspect existing files and provenance
+make -C logos gilgamesh-plan          # resolve print paths/settings without building
+```
+
+Every full directory name is also an alias. Civilization aliases are `babylon`, `china`, `india`, `greece`, `rome`, and `england`; they accept the same suffixes. Inside an edition directory, use `make pdf`, `make ebook`, `make kdp`, `make lulu`, and their `-bw` variants; `make suite` builds both styles. `PRINT_PLAN=1` resolves a print target without writing artifacts.
 
 Each edition contains:
 
 ```text
-README.md                       observed status and exceptions
-src/                            requested Git clone, once network access works
-sources/                        captured upstream inputs + provenance
-corpus.json                     normalized, reviewable source of truth (when imported)
-ot/01-work/01.md                 original text, stable reference<TAB>text
-nt/01-work/01.md                 English, same layout where supported
-tex/01-work/01.tex               only explicitly paired units
-content.tex                     generated chapter includes
-master.tex, book.tex, edition.tex
-cover.tex, Makefile
-pub/kdp/, pub/lulu/, ebook/      reserved output directories
+src/<repository-name>/              real Git checkouts; ignored by Git
+sources/                           frozen inputs, URLs, SHA-256 inventories, repository registry
+corpus.json                        authoritative normalized text and alignment evidence
+ot/<division>/<chapter>.md         original, reference<TAB>text
+nt/<division>/<chapter>.md         corresponding English
+tex/<division>/<chapter>.tex       paired Verse blocks
+ot-devanagari/                     preserved Sanskrit source beside modern Brahmi output
+alignment-review.csv               draft-boundary diagnostics and excerpts
+volumes.json, volumes/*.tex        balanced print plan; cuts only between source chapters
+master.tex, book.tex, edition.tex   miniature edition settings and imprint
+cover.tex, Makefile                local entry points
+master.pdf, master-bw.pdf           whole-work reading PDFs, with navigation
+cover.pdf, cover-bw.pdf             standalone front covers
+pdf/                               individual volume interiors for long works
+pub/kdp/, pub/lulu/                 covers, interiors, reports, volume manifests
+ebook/<slug>[-bw].epub              whole-work EPUBs
+build/                             reproducible intermediates, notes pages, superseded outputs
 ```
 
-Single works use one numbered work directory and chapter-equivalent files: Greek books, Roman books, and Babylonian tablets are chapter equivalents. Dream uses `001.md` through `120.md`. I Ching has `01-hexagrams/` and `02-appendices/`. A chapter-only row omits a verse suffix; the matching OT/NT filename establishes a chapter relationship, not sentence equivalence. Independently indexed English is separate from paired records in `corpus.json`. Empty hierarchies contain only `.gitkeep`.
+Source checkouts now use `src/<repo>/`, including supplemental repositories. `src/itihasa-original/` identifies the ordered `gh-pages` branch; Itihāsa’s default branch contains randomized training splits and must not be used as narrative order. Source registries record commits and sparse patterns. `make fetch` restores requested and additional checkouts, preserves existing working trees, and never pulls or executes upstream scrapers. Building an existing edition uses the versioned source captures and does not require GitHub or the alignment model.
 
-Commands that do **not** build books:
+Edition metadata lives in `catalog.json`; `python3 logos/logos.py scaffold` refreshes the derived settings and imprints without building. For text corrections, edit `corpus.json`, then run `make normalize` in the book directory. Generated files are protected by hashes; human edits there stop regeneration instead of disappearing. `make import` re-runs the edition adapter against frozen inputs, using a concordance cache only when its inputs and adapter recipe match. New semantic concordances require [requirements-alignment.txt](requirements-alignment.txt); the public model revision is pinned in `alignment.py`. Similarity scores are review diagnostics, not measured accuracy percentages. Chapter and passage identifiers stay separate from source verse labels.
 
-```sh
-make -C logos                     # help; default never builds
-make -C logos status              # coverage and clone status
-make -C logos doctor              # tools and font availability
-make -C logos validate            # validate existing data and generated files
-make -C logos test                # synthetic fixtures only, including EPUBCheck
-make -C logos bhagavad-gita-plan   # resolved KDP filenames/settings; no build
-make -C logos fetch               # retry all twelve clones; does not pull or execute upstream code
-make -C logos iliad-import        # import saved inputs; creates text and TeX, never runs TeX
-make -C logos iliad-normalize     # regenerate after editing corpus.json
-```
+The source choices are deliberate:
 
-`import` supports the ten acquired editions. It does not execute a random quote scraper or pretend the Sanskrit corpus's Latin transliteration is English. The two large Sanskrit adapters remain explicitly blocked. To introduce another reviewed edition, supply schema-1 records with `python3 logos/logos.py import BOOK --corpus /path/to/reviewed.json`. A record identifies `division`, `chapter`, `unit`, `ot`, `nt`, and its explicit `alignment` evidence. Set `nt` and `alignment` to null when untranslated. Independent English chapter records belong in `english`, with `text` and `granularity: "chapter"`. Preserve original edition labels and record source hashes. `complete` means whole-work coverage, not editorial or publication approval.
+- Gilgamesh and Enuma Elish use all twelve/seven standard Babylonian eBL tablet editions and their attached English. Cuneiform renders an identified manuscript beside the composite Akkadian; damage and missing English remain explicit, and unavailable signs use `x`.
+- The Gita preserves all 701 source positions, including the additional question at 13.1 and the separately evidenced repair at 2.17. Ramayana and Mahabharata preserve all seven/eighteen books in the ordered Itihāsa/Dutt parallel corpus. Their chapter/passage IDs are source-order positions, with original OCR labels retained. Brahmi is a modern mechanical transliteration; Devanagari is preserved.
+- Greek editions retain Murray’s explicit line milestones, coalescing defective boundaries. The I Ching has all 450 judgment/line passages plus the Ten Wings; interleaved Chinese line commentary is separated before matching English.
+- The Art of War, Dream, and Dryden Aeneid use draft monotonic semantic concordances inside known chapters/books. The Aeneid uses an explicitly Latin-anchored Williams translation as an English bridge to Dryden. Dryden’s arguments appear in blue.
+- Dream includes all 120 chapters: Joly 1–56 and Bonsall 57–120, the latter OCR from archived HKU scans. Beowulf uses J. Lesslie Hall and a complete 43-fitt Old English witness; its internal passage boundaries are approximate, and its source labels end at 3181 rather than the common 3182 convention.
 
-Generated text is protected by hashes. Put corrections in `corpus.json`, then normalize; edited generated files stop regeneration instead of being silently overwritten. Add human exceptions outside each README's generated status markers; those notes survive status refreshes. Imports validate before replacement, clear their readiness marker during replacement, and lock each book against concurrent builds. Print/ebook commands reject stale generated data, changed captured sources, unaligned chapters, and incomplete works. `ALLOW_PARTIAL=1` permits an explicitly labeled reading PDF/EPUB of an aligned fragment; it never enables a print release. `make clean` removes only a book's `build/` directory.
-
-When a book build is explicitly requested, the commands are:
-
-```sh
-make -C logos bhagavad-gita       # india-bhagavad-gita/master.pdf
-make -C logos greece-iliad        # greece-iliad/master.pdf
-make -C logos babylon            # reading PDFs for both Babylonian projects
-make -C logos bhagavad-gita-cover
-make -C logos bhagavad-gita-kdp
-make -C logos bhagavad-gita-lulu
-make -C logos bhagavad-gita-kdp-hardcover
-make -C logos bhagavad-gita-lulu-hardcover
-make -C logos bhagavad-gita-ebook
-make -C logos bhagavad-gita-ebook-release
-make -C logos bhagavad-gita-ebook-check   # checks an existing EPUB; no build
-```
-
-Civilization aliases are `babylon`, `china`, `india`, `greece`, `rome`, and `england`. Every fully spelled directory name is also a target. Append the same suffixes to any book or civilization alias. Inside a book directory, use `make pdf`, `make cover`, `make kdp`, `make lulu`, or `make ebook`. A civilization target can fail for books that still lack aligned text; the status table explains those blockers.
-
-Only the simple cover style is implemented. The front matches the main project's CMYK colors and cover font, with centered Logos above Demos, a larger LD mark at the spine's 50:64 ratio, and the book title below. Print wraps reuse that artwork. Interiors use FreeSerif English, script-specific original fonts, HarfBuzz for Sanskrit, and LuaTeX-ja for Chinese line breaking. They keep original and English adjacent; line-range labels are preserved. TeX reports of missing glyphs or overfull boxes stop artifact publication. Actual pagination and visual quality remain untested until an authorized build.
-
-Paperback defaults to 7×10 inches. KDP hardcover defaults to 8.25×11; Lulu hardcover defaults to 7×10. Both use the existing parent project's color-stock geometry. KDP retains searchable originals and adds outlined/vectorized PDFs; Lulu defaults to searchable originals. Qualifiers are:
+Print defaults are 7×10 inches for both bindings. Longer works are balanced into volumes and checked against each provider’s actual page limits. KDP produces embedded-font originals and outlined PDFs; Lulu defaults to originals. Short KDP hardcovers receive ruled notes pages to meet the binding minimum. Every wrap includes front, spine and back, calculated from that particular finished interior. Monochrome interiors retain searchable text and convert the text/rules to solid black; covers become grayscale.
 
 ```text
-BOOK-{kdp,lulu}[-paperback,-hardcover][-simplecover]
-    [-original,-vectorized][-7x10,-8.25x11][-build,-vectorize,-check]
+BOOK/pub/kdp/SLUG[-volume-NN]-{cover,interior}-{paperback,hardcover}-7x10[-bw]-{original,vectorized}.pdf
+BOOK/pub/lulu/SLUG[-volume-NN]-{cover,interior}-{paperback,hardcover}-7x10[-bw]-original.pdf
 ```
 
-For example, `make -C logos iliad-kdp-hardcover-simplecover-original-8.25x11 PRINT_PLAN=1` only prints the plan. `-build` produces/checks originals; `-vectorize` requires matching checked originals; `-check` checks existing files and their provenance without compiling. Ordinary print targets run the selected stages. Output paths follow:
+Print qualifiers are `BOOK-{kdp,lulu}[-paperback|-hardcover][-simplecover][-original|-vectorized][-7x10|-8.25x11][-build|-vectorize|-check][-bw]`. Explicit 8.25×11 profiles remain available. Publication reports record page counts, geometry, file hashes, edition identity, fonts and structural checks. The manifest is the authoritative list of current volumes. Obsolete volume outputs move to `build/superseded/` instead of lingering among current publication files.
 
-```text
-BOOK/pub/kdp/SLUG-{cover,interior}-paperback-7x10-{original,vectorized}.pdf
-BOOK/pub/kdp/SLUG-{cover,interior}-hardcover-8.25x11-{original,vectorized}.pdf
-BOOK/pub/lulu/SLUG-{cover,interior}-paperback-7x10-original.pdf
-BOOK/pub/lulu/SLUG-{cover,interior}-hardcover-7x10-original.pdf
-BOOK/ebook/SLUG.epub
-```
+Paperback stock factors follow [KDP’s submission guidelines](https://kdp.amazon.com/en_US/help/topic/G201857950); supported trims/page limits are described in [Print Options](https://kdp.amazon.com/en_US/help/topic/G201834180). Lulu spines use its [perfect-bound formula and casewrap table](https://help.api.lulu.com/en/support/solutions/articles/64000254616-how-is-spine-width-calculated-). Hardcover wraps retain the parent project’s template-derived geometry model. Comparison with a fresh platform template and a physical proof remains a release check; no upload is performed.
 
-Print covers derive their spine from the finished interior. Short spines omit lettering. Both staged PDFs are checked before replacing publication files, and the final report records their hashes and corpus identity. Configured page limits stop oversize books with an instruction to split into volumes; volume divisions are not invented. Platform template comparison, barcode placement review, visual proofing, and device checks are still pending. Nothing uploads to a publisher or store.
+EPUB3 output has a front-cover image, chapter navigation, language tags, paired blocks, static font subsets, and preserved shaping. Each build must pass EPUBCheck before replacing its final file. Reading PDFs retain chapter/volume bookmarks. Print/ebook commands reject stale generated data and changed source captures. `ALLOW_PARTIAL=1` remains available only for explicitly labeled reading fragments, never print releases; the current editions do not need it.
 
-EPUB3 uses reflowable original/English blocks, a front-cover image, navigation, stable publication UUIDs, and embedded static font subsets. Font collections are reduced to the selected face; variable fonts use regular weight and normal width, with other axes at their defaults. Shaping tables and original poetic line breaks are retained. Every EPUB build runs EPUBCheck before replacing its final file. Corpus text, not TeX scraping or sentence segmentation, supplies the ebook. Partial editions receive a different identity and a visible incomplete-edition label.
+Build dependencies: Python 3 with [requirements.txt](requirements.txt), LuaLaTeX, Fontconfig, FreeSerif, Noto Serif Devanagari, Noto Serif CJK TC, DejaVu Sans, Latin Modern, Poppler, Ghostscript, qpdf and EPUBCheck. Brahmi, cuneiform and a static CJK font are bundled under [fonts/](fonts/README.md). Source recovery additionally uses Tesseract and the explicit scripts in [tools/](tools/README.md). The LD logo and publisher geometry modules are shared with the parent repository, so run this collection inside that repository.
 
-Python 3, FontTools, LuaLaTeX, the named fonts, Fontconfig, Poppler (`pdfinfo`, `pdffonts`, `pdftocairo`), Ghostscript, qpdf, and EPUBCheck are the build dependencies. No network is needed for already captured inputs. This directory intentionally reuses the parent repository's `ld-logo.tex` and KDP/Lulu geometry modules; run it within this repository. `catalog.json` owns edition metadata; `python3 logos/logos.py scaffold` refreshes derived `book.tex`, `edition.tex`, and status READMEs without building anything.
-
-Validation performed: source/normalized-file integrity, paired reference coverage, all Make aliases and print-profile grammar, installed tool/font availability, original-font glyph coverage, and synthetic unit/EPUB fixtures. No actual publication artifact or visual proof is claimed.
+`make clean` removes only an edition’s `build/` intermediates. PDFs, EPUBs, sources and normalized text remain. Generated binaries and caches are ignored by Git.

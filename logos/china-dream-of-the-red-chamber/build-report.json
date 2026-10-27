@@ -1,0 +1,1004 @@
+{
+  "corpus_sha256": "2668e33b804a96aaa903895041061be22f8d021e090e581bffac9063ea7e233a",
+  "edition_sha256": "1ce4efabb09d351d2ffae7b635cd8188923f0bc1420c559d4c16b4d279de8f28",
+  "stages": {
+    "pdf": {
+      "status": "passed"
+    },
+    "ebook": {
+      "status": "passed"
+    },
+    "kdp": {
+      "status": "passed"
+    },
+    "lulu": {
+      "status": "passed"
+    },
+    "kdp-hardcover": {
+      "status": "passed"
+    },
+    "lulu-hardcover": {
+      "status": "passed"
+    },
+    "pdf-bw": {
+      "status": "passed"
+    },
+    "ebook-bw": {
+      "status": "passed"
+    },
+    "kdp-bw": {
+      "status": "passed"
+    },
+    "lulu-bw": {
+      "status": "passed"
+    },
+    "kdp-hardcover-bw": {
+      "status": "passed"
+    },
+    "lulu-hardcover-bw": {
+      "status": "passed"
+    }
+  },
+  "artifacts": {
+    "cover-bw.pdf": {
+      "bytes": 7396,
+      "sha256": "8bf31f8d12acc8e3cda22fbf7780462bde0339e7b454f9790c84ccb6d655f959"
+    },
+    "master.pdf": {
+      "bytes": 19294368,
+      "sha256": "308b80b88c4fb94c2b88e6f92e7ae5754eeb54287323a303cf080fb746a6edea"
+    },
+    "cover.pdf": {
+      "bytes": 6588,
+      "sha256": "347e32ed191e8991db71376df6971d546c61b61fa9815aa154402fc81d39d4b5"
+    },
+    "master-bw.pdf": {
+      "bytes": 63144104,
+      "sha256": "a8b2448a76e1b2aa57a782184210917ac3797e2e3b05b3ed6b3ab2d146622382"
+    },
+    "pdf/dream-of-the-red-chamber-volume-08-bw.pdf": {
+      "bytes": 6588447,
+      "sha256": "1b1fc38a47bc43e886be77abe007351b8e79eb5a26486b6fcae0203398daedd4"
+    },
+    "pdf/dream-of-the-red-chamber-volume-01-bw.pdf": {
+      "bytes": 7055110,
+      "sha256": "4120429852f9bf3880cfb254ad5410c2e8edd9a04479ec5d370faf26f65a693e"
+    },
+    "pdf/dream-of-the-red-chamber-volume-02.pdf": {
+      "bytes": 2113632,
+      "sha256": "45d8b5a70618d83b648bf33a5aa35813f85245668fdea28931e858aa07167af6"
+    },
+    "pdf/dream-of-the-red-chamber-volume-08.pdf": {
+      "bytes": 1892231,
+      "sha256": "38cd8735e7b1f474b5f869ae35fb8a610f69a14e4453a1a94babebaabcabaaa5"
+    },
+    "pdf/dream-of-the-red-chamber-volume-02-bw.pdf": {
+      "bytes": 7192647,
+      "sha256": "5403a2b990801fe6b7494b540dc9ad0c01e6f59cadfde4a609d00c57030484a9"
+    },
+    "pdf/dream-of-the-red-chamber-volume-05-bw.pdf": {
+      "bytes": 6743997,
+      "sha256": "6b6b1c4b7119a6cef31f49a56c5162f0dfc1ab455207f01acc16d83467f0d714"
+    },
+    "pdf/dream-of-the-red-chamber-volume-09-bw.pdf": {
+      "bytes": 7091527,
+      "sha256": "0497ddb06008e8917ef7c462699bc9ca4793006d50cef8891f803245b7326d07"
+    },
+    "pdf/dream-of-the-red-chamber-volume-03.pdf": {
+      "bytes": 2026635,
+      "sha256": "3c21f541355b375d1de41d1adfda5355e6af135af523e6cee8d2921955f1e55c"
+    },
+    "pdf/dream-of-the-red-chamber-volume-05.pdf": {
+      "bytes": 1972140,
+      "sha256": "c5512d94f77c6810973bb4fa9d93fe8333dc991ee74de530533ab5d402b818cd"
+    },
+    "pdf/dream-of-the-red-chamber-volume-06-bw.pdf": {
+      "bytes": 7073299,
+      "sha256": "7c59d76a64b8179fc5d0315f23cc30ade4f3678b9d5a5576e48b6d2174fcf730"
+    },
+    "pdf/dream-of-the-red-chamber-volume-03-bw.pdf": {
+      "bytes": 7054960,
+      "sha256": "fe4b8af467a60064e2a2b6bd411870a491ecb6b9bb337aeebf4e54933cbae6ad"
+    },
+    "pdf/dream-of-the-red-chamber-volume-07-bw.pdf": {
+      "bytes": 7371837,
+      "sha256": "43578e5e237a71aa4fbf97cf0eb7c8078cefcf26fad16781b3c6c319304fe9bc"
+    },
+    "pdf/dream-of-the-red-chamber-volume-06.pdf": {
+      "bytes": 2051971,
+      "sha256": "6f079f1f0e66055d5242e61d840b08c2e9d7d721475474282e76e9fc9746f581"
+    },
+    "pdf/dream-of-the-red-chamber-volume-09.pdf": {
+      "bytes": 1959791,
+      "sha256": "0074b1d86e24c9707edd2f972d01948d663d0006d8ff0edd9f00281670145cff"
+    },
+    "pdf/dream-of-the-red-chamber-volume-07.pdf": {
+      "bytes": 2178856,
+      "sha256": "d42f21642f5bff6800b618076ee016da05694ccc897116c46cd69f30b89671c8"
+    },
+    "pdf/dream-of-the-red-chamber-volume-01.pdf": {
+      "bytes": 2099098,
+      "sha256": "68bea27d073d83cf2c68ccf4de7137d9c12d2b76546d72375c61db43fa44f62a"
+    },
+    "pdf/dream-of-the-red-chamber-volume-04.pdf": {
+      "bytes": 2090667,
+      "sha256": "1addb668ed1de5109cd334f1f3a060987e706554102403ee0e256b583c49c6b8"
+    },
+    "pdf/dream-of-the-red-chamber-volume-04-bw.pdf": {
+      "bytes": 7207033,
+      "sha256": "af343e12dfb61cdc044c3394a7ffaf7bbc760eab493803e96357aa430e24e374"
+    },
+    "ebook/dream-of-the-red-chamber-bw.epub": {
+      "bytes": 7047872,
+      "sha256": "ea47e754b44d553afc2b4e707a818c1f1e24487045d7ade0139d590bf2c29d3b"
+    },
+    "ebook/dream-of-the-red-chamber.epub": {
+      "bytes": 7053354,
+      "sha256": "91fbe789b7a104eea83b597d98a2a44b7c18aa9a5ee625badd348df624008c26"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-06-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13341,
+      "sha256": "f157b2ad88a3512e509291d989263008670ea334bab00a0029812e69e4cf0ac0"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-03-interior-hardcover-7x10-original.pdf": {
+      "bytes": 2026635,
+      "sha256": "3c21f541355b375d1de41d1adfda5355e6af135af523e6cee8d2921955f1e55c"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-07-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13167,
+      "sha256": "c6132481537ea0eba590586608c4c896e94e008090f80d4e38a3a4b6b7bf4ba4"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-06-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13273,
+      "sha256": "2f885f4bbf7179e31042fefb618a85a32dfcc0302c713795a9277302bc636f93"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-05-interior-paperback-7x10-original.pdf": {
+      "bytes": 1972140,
+      "sha256": "c5512d94f77c6810973bb4fa9d93fe8333dc991ee74de530533ab5d402b818cd"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-09-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13265,
+      "sha256": "43724cb8d149c01b977d2e09f647b5308862bf33a45f587ce2e4258b4e1abab6"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-07-cover-paperback-7x10-original.pdf": {
+      "bytes": 13167,
+      "sha256": "9b1806dea6754a02bd763e070e37530f1a4815a2e4eb9495f632793d378d998b"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-07-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13225,
+      "sha256": "f943b2fea01e7330615693017b86cfb5b0ee9f8271451b8763c3cc94efccbc70"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-09-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7091527,
+      "sha256": "0497ddb06008e8917ef7c462699bc9ca4793006d50cef8891f803245b7326d07"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-03-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13355,
+      "sha256": "10b27b2bc56c270ac78863e1d4bec3c4a6c1810d44b63eccf7899cf025891caf"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-05-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 6743997,
+      "sha256": "6b6b1c4b7119a6cef31f49a56c5162f0dfc1ab455207f01acc16d83467f0d714"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-07-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13228,
+      "sha256": "e1dab24cfaeccc6ea4c7f748713ecbfcf41fb1bfc393891294bf250c83e903ee"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-01-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7055110,
+      "sha256": "4120429852f9bf3880cfb254ad5410c2e8edd9a04479ec5d370faf26f65a693e"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-09-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13330,
+      "sha256": "26cadeb27d182f16a98203ac67c8bb056fac773f45b40e77ad2fb0187aafa073"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-08-interior-paperback-7x10-original.pdf": {
+      "bytes": 1892231,
+      "sha256": "38cd8735e7b1f474b5f869ae35fb8a610f69a14e4453a1a94babebaabcabaaa5"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-03-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13362,
+      "sha256": "68b9516f7254faa84c6ac615ac6518c32bcbe1d9477e1d06ef743c0082b0e7d6"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-02-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13215,
+      "sha256": "ce84cc0e9ef1cd711128ed718f4ecebd31c0b55921cd588b443f34f282949abb"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-04-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7207033,
+      "sha256": "af343e12dfb61cdc044c3394a7ffaf7bbc760eab493803e96357aa430e24e374"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-05-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 6743997,
+      "sha256": "6b6b1c4b7119a6cef31f49a56c5162f0dfc1ab455207f01acc16d83467f0d714"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-02-interior-hardcover-7x10-original.pdf": {
+      "bytes": 2113632,
+      "sha256": "45d8b5a70618d83b648bf33a5aa35813f85245668fdea28931e858aa07167af6"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-09-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13333,
+      "sha256": "d136885fc88f6d08af1e42b75d988d36cb10d032444dbabf87288a8c787f9755"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-06-interior-paperback-7x10-original.pdf": {
+      "bytes": 2051971,
+      "sha256": "6f079f1f0e66055d5242e61d840b08c2e9d7d721475474282e76e9fc9746f581"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-02-interior-paperback-7x10-original.pdf": {
+      "bytes": 2113632,
+      "sha256": "45d8b5a70618d83b648bf33a5aa35813f85245668fdea28931e858aa07167af6"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-01-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7055110,
+      "sha256": "4120429852f9bf3880cfb254ad5410c2e8edd9a04479ec5d370faf26f65a693e"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-08-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13261,
+      "sha256": "2b976c418c02074175b340e2a8aab38d6206895871fd86503e081c60bb531f70"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-03-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7054960,
+      "sha256": "fe4b8af467a60064e2a2b6bd411870a491ecb6b9bb337aeebf4e54933cbae6ad"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-04-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13188,
+      "sha256": "2afd2e283e62467cf42b968c19caf5f78e183143d7587563b8b054656a862b25"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-04-cover-paperback-7x10-original.pdf": {
+      "bytes": 13137,
+      "sha256": "f4b5daef56d4b5483bab508f087eeb952bcb98746feaff42b9c5e91115433b96"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-07-interior-paperback-7x10-original.pdf": {
+      "bytes": 2178856,
+      "sha256": "d42f21642f5bff6800b618076ee016da05694ccc897116c46cd69f30b89671c8"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-01-interior-hardcover-7x10-original.pdf": {
+      "bytes": 2099098,
+      "sha256": "68bea27d073d83cf2c68ccf4de7137d9c12d2b76546d72375c61db43fa44f62a"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-08-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1892231,
+      "sha256": "38cd8735e7b1f474b5f869ae35fb8a610f69a14e4453a1a94babebaabcabaaa5"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-05-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1972140,
+      "sha256": "c5512d94f77c6810973bb4fa9d93fe8333dc991ee74de530533ab5d402b818cd"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-02-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7192647,
+      "sha256": "5403a2b990801fe6b7494b540dc9ad0c01e6f59cadfde4a609d00c57030484a9"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-06-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7073299,
+      "sha256": "7c59d76a64b8179fc5d0315f23cc30ade4f3678b9d5a5576e48b6d2174fcf730"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-05-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13416,
+      "sha256": "cb3927ca58e590ae25721b7be23eb6f55a94d7e67346c153b805c51b8d3547ad"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-08-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 6588447,
+      "sha256": "1b1fc38a47bc43e886be77abe007351b8e79eb5a26486b6fcae0203398daedd4"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-01-cover-paperback-7x10-original.pdf": {
+      "bytes": 13110,
+      "sha256": "4302dc5cd5afa951c6ce71347df452aed01673b1146a41979f0efa8e229b7c4d"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-08-cover-paperback-7x10-original.pdf": {
+      "bytes": 13268,
+      "sha256": "96e63024ab2262acee96fb38e1dc3f6cddaf087971440f12ee56acc1f70cc343"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-07-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7371837,
+      "sha256": "43578e5e237a71aa4fbf97cf0eb7c8078cefcf26fad16781b3c6c319304fe9bc"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-01-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13182,
+      "sha256": "57c6e6053ea1ae6b25fe4af2e0eaf7defeedc6605e6ad525fcd46557a2f505db"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-08-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13331,
+      "sha256": "82e214a73985420be8f3c8874cecb324ccf2fb43c51189858534fca9f097bd53"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-06-cover-paperback-7x10-original.pdf": {
+      "bytes": 13278,
+      "sha256": "ea62653e229e2d8a4ada8bc337538a4bf61a1cabb1cb4465fd9b025cb676886e"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-09-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7091527,
+      "sha256": "0497ddb06008e8917ef7c462699bc9ca4793006d50cef8891f803245b7326d07"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-04-interior-hardcover-7x10-original.pdf": {
+      "bytes": 2090667,
+      "sha256": "1addb668ed1de5109cd334f1f3a060987e706554102403ee0e256b583c49c6b8"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-04-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13133,
+      "sha256": "df4159fc6b0cd3c7aed7fb062effad127c514758c378669a7ddaf04d15cb403c"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-03-interior-paperback-7x10-original.pdf": {
+      "bytes": 2026635,
+      "sha256": "3c21f541355b375d1de41d1adfda5355e6af135af523e6cee8d2921955f1e55c"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-03-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13302,
+      "sha256": "a9d4c85c50f0b139778359e0e2b8946126f6c3c86e38de2a565519954ea6df76"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-01-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13115,
+      "sha256": "4e7103668e0fc5c01cfa171c52c5008b81697b952f175560b65e2498180fc8d7"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-07-interior-hardcover-7x10-original.pdf": {
+      "bytes": 2178856,
+      "sha256": "d42f21642f5bff6800b618076ee016da05694ccc897116c46cd69f30b89671c8"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-01-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13183,
+      "sha256": "e31c7413a6c6a15f241ba5aa23b29e484cf7f489cf1148ec63395f5cdbf41379"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-02-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7192647,
+      "sha256": "5403a2b990801fe6b7494b540dc9ad0c01e6f59cadfde4a609d00c57030484a9"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-04-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13189,
+      "sha256": "d0ea7f2d278c21b80ef7364934eab980e6ef705bdb2670d61856090689a1839a"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-05-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13411,
+      "sha256": "5fdc13217f20587c131a6dc1d73a9f252b5e30c98e7488b0802f51537621026b"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-02-cover-paperback-7x10-original.pdf": {
+      "bytes": 13216,
+      "sha256": "eaf6bcc0a89ded9dc4133bd1de27a97b016b8b86f801c620b2cfe53fdf4f8ec6"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-03-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7054960,
+      "sha256": "fe4b8af467a60064e2a2b6bd411870a491ecb6b9bb337aeebf4e54933cbae6ad"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-04-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7207033,
+      "sha256": "af343e12dfb61cdc044c3394a7ffaf7bbc760eab493803e96357aa430e24e374"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-08-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 6588447,
+      "sha256": "1b1fc38a47bc43e886be77abe007351b8e79eb5a26486b6fcae0203398daedd4"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-05-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13367,
+      "sha256": "69c7b63e2e6e0533558abafc2fe08222a43b001469537053e993365d78789b7f"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-09-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1959791,
+      "sha256": "0074b1d86e24c9707edd2f972d01948d663d0006d8ff0edd9f00281670145cff"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-06-interior-hardcover-7x10-original.pdf": {
+      "bytes": 2051971,
+      "sha256": "6f079f1f0e66055d5242e61d840b08c2e9d7d721475474282e76e9fc9746f581"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-07-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7371837,
+      "sha256": "43578e5e237a71aa4fbf97cf0eb7c8078cefcf26fad16781b3c6c319304fe9bc"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-09-interior-paperback-7x10-original.pdf": {
+      "bytes": 1959791,
+      "sha256": "0074b1d86e24c9707edd2f972d01948d663d0006d8ff0edd9f00281670145cff"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-02-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13279,
+      "sha256": "bced59b0a56de5e5c3977df4a44d48555350b9b748830588b92930b1c9bf1059"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-04-interior-paperback-7x10-original.pdf": {
+      "bytes": 2090667,
+      "sha256": "1addb668ed1de5109cd334f1f3a060987e706554102403ee0e256b583c49c6b8"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-09-cover-paperback-7x10-original.pdf": {
+      "bytes": 13267,
+      "sha256": "7beaa757470d0ec4adcd578e5e00b01d7478db6560f7eae1501b62d7a7de3a0b"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-02-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13279,
+      "sha256": "04b49b1a314ac974dd24d15494401e0dca5f5752724f48d4a4dafdc2c2cd539e"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-03-cover-paperback-7x10-original.pdf": {
+      "bytes": 13301,
+      "sha256": "835f63ea8efe8946b6ac81ccca3e762102fba4345b1ca2880cee333c9d117e68"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-06-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13345,
+      "sha256": "235318bdf3345bd49b63c8bb6277e575644b32af7244f6419fc1baeb47e8cbf6"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-08-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13335,
+      "sha256": "1e0a0d8863c768367b87baf78cf191ba1706697f0ced4e0a169971f8e2680cce"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-06-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7073299,
+      "sha256": "7c59d76a64b8179fc5d0315f23cc30ade4f3678b9d5a5576e48b6d2174fcf730"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-01-interior-paperback-7x10-original.pdf": {
+      "bytes": 2099098,
+      "sha256": "68bea27d073d83cf2c68ccf4de7137d9c12d2b76546d72375c61db43fa44f62a"
+    },
+    "pub/lulu/dream-of-the-red-chamber-volume-05-cover-paperback-7x10-original.pdf": {
+      "bytes": 13364,
+      "sha256": "356bdfd0435fa5a48d644279eee217f039bcd5c675780fe42947e5a25b5f0282"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-06-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13343,
+      "sha256": "361779285497e4bd8af871817ce8a22a0c8d4b67a755e41a79eb9865377528f9"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-03-interior-hardcover-7x10-original.pdf": {
+      "bytes": 2026635,
+      "sha256": "3c21f541355b375d1de41d1adfda5355e6af135af523e6cee8d2921955f1e55c"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-07-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13167,
+      "sha256": "032553beca6cdfa7b1c6a3f5072d98d99fa3b912250df13df99f9fb777684098"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-06-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 34843,
+      "sha256": "addbc321c5d9195921702b1c783b48dff7e80da6570c38becc400a29101cb7e0"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-08-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 199015570,
+      "sha256": "863ca27979cfe88f59d14955a6e5c011f8685381de5af7fa32550392fcf59305"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-05-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 199937807,
+      "sha256": "cf8b96d9dc2346096d97e1dff890b8b8a7822c6d3b7ddb3947a75bf964ec19a7"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-03-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 209326235,
+      "sha256": "f153e98d1217a743c5ce0c7668d30c8c978b8293e62debfe022111c016bd6e86"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-06-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13276,
+      "sha256": "701ad23cf0dcfb4f2e102698f88d21ac5c98de75ba133e147a9bad2516c6e019"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-03-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 35022,
+      "sha256": "70e576dbad17d705acfd55674e2790b2b76967b1a72926883bd9c73f2fb2bcb2"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-04-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 213133682,
+      "sha256": "e41c8028922e063a42e406b82271bfad29482e6fdfc100cce4a0398c8c639851"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-05-interior-paperback-7x10-original.pdf": {
+      "bytes": 1972140,
+      "sha256": "c5512d94f77c6810973bb4fa9d93fe8333dc991ee74de530533ab5d402b818cd"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-09-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13262,
+      "sha256": "d91460d896bb43b0cfa6e33812dc2795bbe8c8399e0175c8cdee4d61e0c48cf6"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-07-cover-paperback-7x10-original.pdf": {
+      "bytes": 13167,
+      "sha256": "d471c398d8f779eb6322e68049a8f8caa4b666b804d71cff5545ab3209e50f5c"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-07-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13230,
+      "sha256": "5fc46079e4d17f7e729052374bb819ff097caba59eba38493911c93a25ed639d"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-09-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7091527,
+      "sha256": "0497ddb06008e8917ef7c462699bc9ca4793006d50cef8891f803245b7326d07"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-03-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13361,
+      "sha256": "1e334bed5d4bffa1dda2ef09609bbb244c7d8158b594fbd2cde12c8c249d9adb"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-08-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 199009263,
+      "sha256": "57bfb6e9132e0e34b0271b3c4fd46de29d91dd3742058ab037415ff8ddbc5322"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-05-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 6743997,
+      "sha256": "6b6b1c4b7119a6cef31f49a56c5162f0dfc1ab455207f01acc16d83467f0d714"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-07-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13230,
+      "sha256": "3f8fd7df403294463d19c877c5e3cac119d7453392d0ada6410a5f32260ecd0b"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-06-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 212437331,
+      "sha256": "de865a5108eaef0a203fe04b332be2b2529547b4418658638291b4cdbf3b0796"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-06-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 34868,
+      "sha256": "49573f799d76a25893c0ee71a7d727503267995e349051218257957690201004"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-07-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 34636,
+      "sha256": "bacf93f64bbe6721a77caef78602cafcb2a01faf92073e6da288f87f907b579c"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-06-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 212437331,
+      "sha256": "de865a5108eaef0a203fe04b332be2b2529547b4418658638291b4cdbf3b0796"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-01-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7055110,
+      "sha256": "4120429852f9bf3880cfb254ad5410c2e8edd9a04479ec5d370faf26f65a693e"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-05-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 199945978,
+      "sha256": "b77a60a9645e664044d1e0e05b37e2d5e8cbf598c0ed37374a550a02ca0d24fd"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-09-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 34889,
+      "sha256": "f03ade4e84a5211fce998c1c27384e3705a1f6bbb077515737305882796007d3"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-02-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 34798,
+      "sha256": "b84ab32dfb512e93c0037684642d56d2031a8540d33b5b1db8b8bb11cb0820b7"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-09-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 216119307,
+      "sha256": "527c5e71e14c65a2b4aee1f78655d71a087736eb94f38998f4b33889a3a7cf46"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-02-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 34759,
+      "sha256": "707ae0c600af7a2bfc40ea9c17ef564dd09f12ecfd1ab10f227260c5707faf14"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-09-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13334,
+      "sha256": "f48fff1daa64757a27871be8dcb7d0f1ab33f9c48c4fa0bfd485cb5e727b181c"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-03-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 34964,
+      "sha256": "3fa87505c019a45ba66f5d45e2951c946868674a23d8cad6e3400c1ffa81f844"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-08-interior-paperback-7x10-original.pdf": {
+      "bytes": 1892231,
+      "sha256": "38cd8735e7b1f474b5f869ae35fb8a610f69a14e4453a1a94babebaabcabaaa5"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-01-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 34526,
+      "sha256": "6ee34ecb75555cbc22a316638192e0b9d00865d8d3621c50eb3a26da169a63fd"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-03-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13365,
+      "sha256": "fed5078508e95c5a4aa632ef40fc00981cf77cc686ac51e3463427ec9a20efa8"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-06-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 34799,
+      "sha256": "207dfbde632628654e62cf2bb4e8d9ed5102951428759303ce3fe6363af004fa"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-02-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13222,
+      "sha256": "8ec6f8348ad6d6ab76d32235136a141b37040e403d13e5039c387ec7514c1460"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-04-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7207033,
+      "sha256": "af343e12dfb61cdc044c3394a7ffaf7bbc760eab493803e96357aa430e24e374"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-05-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 6743997,
+      "sha256": "6b6b1c4b7119a6cef31f49a56c5162f0dfc1ab455207f01acc16d83467f0d714"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-02-interior-hardcover-7x10-original.pdf": {
+      "bytes": 2113632,
+      "sha256": "45d8b5a70618d83b648bf33a5aa35813f85245668fdea28931e858aa07167af6"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-09-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13328,
+      "sha256": "4abcf2ab6f8675bd1d11661cb3ce988dc4d236d9b11c9e1b7bc9ab40a1cae513"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-06-interior-paperback-7x10-original.pdf": {
+      "bytes": 2051971,
+      "sha256": "6f079f1f0e66055d5242e61d840b08c2e9d7d721475474282e76e9fc9746f581"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-04-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 213146783,
+      "sha256": "67044e06b914fa08fdbc368800a89c45873abe49163cab92686b1ffee11a5ea0"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-08-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 199015570,
+      "sha256": "863ca27979cfe88f59d14955a6e5c011f8685381de5af7fa32550392fcf59305"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-05-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 199945978,
+      "sha256": "b77a60a9645e664044d1e0e05b37e2d5e8cbf598c0ed37374a550a02ca0d24fd"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-09-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 216112485,
+      "sha256": "885fb30bb3d3273bebbab97cda7e1d7e384cc1ad73ff12a61e50a1ecd39775c5"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-02-interior-paperback-7x10-original.pdf": {
+      "bytes": 2113632,
+      "sha256": "45d8b5a70618d83b648bf33a5aa35813f85245668fdea28931e858aa07167af6"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-01-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7055110,
+      "sha256": "4120429852f9bf3880cfb254ad5410c2e8edd9a04479ec5d370faf26f65a693e"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-07-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 34649,
+      "sha256": "87979357b0ac699b25fcfdcaa52b0d3026bfb3136c02a7e9cf432528a981e37f"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-01-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 34576,
+      "sha256": "eb2e659bab13ec484c3d4c4ad65ba8fa192e80a9f1575dd71cb5fec448633940"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-08-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13257,
+      "sha256": "871439e3cd0623fb487a491c029673e9353b965829f8c747501d58d4ccc32373"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-05-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 35049,
+      "sha256": "aad1d0f7179240a38883841c591a58f62aadf87a6398f38b07eab3950ae9624b"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-03-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7054960,
+      "sha256": "fe4b8af467a60064e2a2b6bd411870a491ecb6b9bb337aeebf4e54933cbae6ad"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-04-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 213133682,
+      "sha256": "e41c8028922e063a42e406b82271bfad29482e6fdfc100cce4a0398c8c639851"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-06-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 212444352,
+      "sha256": "78ed92b396738024cdd27d6a50ed3338eb93788c09cf747fd3ebeef1b0ea28d8"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-04-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13185,
+      "sha256": "a3bd2dd6d4f470d0b0e04200dd191f7848f089e1300adc4d3755299504e8570d"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-07-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 218649862,
+      "sha256": "a16f0dbb3aaf29cfa93b5daf637c088164f345c5a95aab5f919b5024f3fdcdc0"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-04-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 213146783,
+      "sha256": "67044e06b914fa08fdbc368800a89c45873abe49163cab92686b1ffee11a5ea0"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-04-cover-paperback-7x10-original.pdf": {
+      "bytes": 13136,
+      "sha256": "a9a4112eff8b4bd6eebb10802b91a330a8ef1a4de54b494ae84c1f8ce2467552"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-04-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 34593,
+      "sha256": "8bef4ca221a46e47cae989ae6bef33ee9c8612d35158bff961b8fab20ffe2503"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-02-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 211265727,
+      "sha256": "2aa5e331acdceaae9c196ea4b8bdd93393c063f0c10a73108ac2ae1971c1f459"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-05-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 35162,
+      "sha256": "77105e9cf13c8dfe5f8cd58a3042fe59b1266eb05be3bb577276dc8d3ed32dd9"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-05-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 199937807,
+      "sha256": "cf8b96d9dc2346096d97e1dff890b8b8a7822c6d3b7ddb3947a75bf964ec19a7"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-07-interior-paperback-7x10-original.pdf": {
+      "bytes": 2178856,
+      "sha256": "d42f21642f5bff6800b618076ee016da05694ccc897116c46cd69f30b89671c8"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-02-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 211253691,
+      "sha256": "7d441d8f2702e12ff71346cbfd4fc47aad038fcbcfbd51936c17bee7d8833e53"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-01-interior-hardcover-7x10-original.pdf": {
+      "bytes": 2099098,
+      "sha256": "68bea27d073d83cf2c68ccf4de7137d9c12d2b76546d72375c61db43fa44f62a"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-08-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 34951,
+      "sha256": "1fb43fba79d777cdf06d5cc1e70fc0f540239a5ebb6faaa212a1a0e8fbe5e55a"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-04-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 34599,
+      "sha256": "c32523ecd79e8ecf655711fc2ab268a8da8dc86cc57c5114675079ca8afe61cf"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-08-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1892231,
+      "sha256": "38cd8735e7b1f474b5f869ae35fb8a610f69a14e4453a1a94babebaabcabaaa5"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-05-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1972140,
+      "sha256": "c5512d94f77c6810973bb4fa9d93fe8333dc991ee74de530533ab5d402b818cd"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-02-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7192647,
+      "sha256": "5403a2b990801fe6b7494b540dc9ad0c01e6f59cadfde4a609d00c57030484a9"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-06-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7073299,
+      "sha256": "7c59d76a64b8179fc5d0315f23cc30ade4f3678b9d5a5576e48b6d2174fcf730"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-08-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 199009263,
+      "sha256": "57bfb6e9132e0e34b0271b3c4fd46de29d91dd3742058ab037415ff8ddbc5322"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-05-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13418,
+      "sha256": "557d2e2a1975593f7b36b5faadbb18f6cee3b1bfe36995137048d419efc0cca5"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-08-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 6588447,
+      "sha256": "1b1fc38a47bc43e886be77abe007351b8e79eb5a26486b6fcae0203398daedd4"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-06-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 34916,
+      "sha256": "08a9c0827c6274f0ca61d64d74a0f25baca45f20bca365b897618a180e51d17e"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-01-cover-paperback-7x10-original.pdf": {
+      "bytes": 13109,
+      "sha256": "318a48d0b19ceff0cc2ddd709010b7c1a18edc4a4d3301839ad33cd70ea061a3"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-08-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 34833,
+      "sha256": "373d8992b8b48f6a81bf2de2ea6145c62a97fdce1cf83cd72d2961b64c325121"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-08-cover-paperback-7x10-original.pdf": {
+      "bytes": 13264,
+      "sha256": "e5ef43a2ee9fd225a39946ee42eeac56f81e3673648f7cd4ae898398974f62dc"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-07-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7371837,
+      "sha256": "43578e5e237a71aa4fbf97cf0eb7c8078cefcf26fad16781b3c6c319304fe9bc"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-01-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13183,
+      "sha256": "f1dde11d002a6c791611563597fb92b6f418b9b0592e9139862275dc16d958f9"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-01-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 34492,
+      "sha256": "0aec5d27f3c9aef102bbd7fe85d967cb0071145cf4328406777fb58e45a4a58f"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-08-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13336,
+      "sha256": "e993adde8da959ae319b0f60f59ef1bb1184d0362657bf5abcf885c966ec45cd"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-06-cover-paperback-7x10-original.pdf": {
+      "bytes": 13275,
+      "sha256": "897d7c46ae57b5f07a73c1a81749d3a9242166acca08a5c72d9d79970a39b11f"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-07-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 218649862,
+      "sha256": "a16f0dbb3aaf29cfa93b5daf637c088164f345c5a95aab5f919b5024f3fdcdc0"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-09-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7091527,
+      "sha256": "0497ddb06008e8917ef7c462699bc9ca4793006d50cef8891f803245b7326d07"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-04-interior-hardcover-7x10-original.pdf": {
+      "bytes": 2090667,
+      "sha256": "1addb668ed1de5109cd334f1f3a060987e706554102403ee0e256b583c49c6b8"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-04-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13133,
+      "sha256": "0e2503ce8ac209e4d4eb864ded4cc7eb116dc5f0994d49e7d2e6ef0b6ae69c64"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-03-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 209340343,
+      "sha256": "c283984039b3f7e84582a2c7de0375966cc909c7b4d0595521f9fe29ac574945"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-03-interior-paperback-7x10-original.pdf": {
+      "bytes": 2026635,
+      "sha256": "3c21f541355b375d1de41d1adfda5355e6af135af523e6cee8d2921955f1e55c"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-08-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 34899,
+      "sha256": "e0d311aa2f003a3c14de5a6074e7b22b8fa8023cd9ad2fcd0093a97b05f3f86c"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-02-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 34744,
+      "sha256": "4c54e2b665b4bebd0d74ee0a00c45cbc5f6dbc04a7d7a8916e61b07932fbe559"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-09-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 34892,
+      "sha256": "e577d0222b496f7e7e2187b48eda9871036ce0ac9a9b57ef882d34b75ff9d137"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-03-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13296,
+      "sha256": "c1d972efe8633328971f4e7fae9e4e26cd6e659bd5fb70652c85f380e514ea72"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-01-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13110,
+      "sha256": "8710965bc66c7e9ff331d49789f7ab442562741573064f03125c81591a7c9ad3"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-07-interior-hardcover-7x10-original.pdf": {
+      "bytes": 2178856,
+      "sha256": "d42f21642f5bff6800b618076ee016da05694ccc897116c46cd69f30b89671c8"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-01-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13187,
+      "sha256": "79ec2a299256f2e2b79d11bebc830c46e97e5b5a35fef0a0110740f4169874fe"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-09-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 216112485,
+      "sha256": "885fb30bb3d3273bebbab97cda7e1d7e384cc1ad73ff12a61e50a1ecd39775c5"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-02-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7192647,
+      "sha256": "5403a2b990801fe6b7494b540dc9ad0c01e6f59cadfde4a609d00c57030484a9"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-04-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13197,
+      "sha256": "9229e4a8987f381c1821b80255034068399475e80d28d9d2b3e2fbbfe30464d4"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-03-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 209326235,
+      "sha256": "f153e98d1217a743c5ce0c7668d30c8c978b8293e62debfe022111c016bd6e86"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-01-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 205443592,
+      "sha256": "129fe6a1d2717dc44231df1dc293952e1cf1c9bdc809ab58a23829a260381cff"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-01-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 205454992,
+      "sha256": "ce4ec48a7c1d360ec403d5789748dd6e60a1a14e88034f5f3aba864da15eb860"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-05-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13414,
+      "sha256": "0a16b5b4d08f0f9ebcbc8ce2a22b543097e2f4ee8577e069e6c9de337a29ad30"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-02-cover-paperback-7x10-original.pdf": {
+      "bytes": 13214,
+      "sha256": "b16983ee8c10dd4b53b8bc371ddbd795b57f0fc3bfe14a30dca841277b0edc2d"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-03-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 7054960,
+      "sha256": "fe4b8af467a60064e2a2b6bd411870a491ecb6b9bb337aeebf4e54933cbae6ad"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-01-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 205454992,
+      "sha256": "ce4ec48a7c1d360ec403d5789748dd6e60a1a14e88034f5f3aba864da15eb860"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-04-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7207033,
+      "sha256": "af343e12dfb61cdc044c3394a7ffaf7bbc760eab493803e96357aa430e24e374"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-08-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 6588447,
+      "sha256": "1b1fc38a47bc43e886be77abe007351b8e79eb5a26486b6fcae0203398daedd4"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-01-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 205443592,
+      "sha256": "129fe6a1d2717dc44231df1dc293952e1cf1c9bdc809ab58a23829a260381cff"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-05-cover-hardcover-7x10-original.pdf": {
+      "bytes": 13367,
+      "sha256": "50d52a50487361817c11d349e5a7b3162e5b470522adc90852188529eb679a84"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-05-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 35036,
+      "sha256": "363ac6aa0f5d22f7714c07ab34d4e19ba82c5aaa15a1c807a67035e0a27ab393"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-01-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 34487,
+      "sha256": "0c747d7fbddbc776b974eb40812abd9f428e6ee150b58e6a9a502a4b477d8bc0"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-04-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 34588,
+      "sha256": "1b635e9faa2bccec84a1ff48247ec76712c0fd67c2a93fbf66b8b53cef677794"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-09-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1959791,
+      "sha256": "0074b1d86e24c9707edd2f972d01948d663d0006d8ff0edd9f00281670145cff"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-05-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 34967,
+      "sha256": "2f8221dc39c2da136e7cf216e057f2e32adbeaf451f4f331c309ceb74ed5a50c"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-02-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 34769,
+      "sha256": "42b52b29b5a9f670123bd0bff42a9d4f0333321d3871ba6ab937b12e8a3280ce"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-06-interior-hardcover-7x10-original.pdf": {
+      "bytes": 2051971,
+      "sha256": "6f079f1f0e66055d5242e61d840b08c2e9d7d721475474282e76e9fc9746f581"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-07-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7371837,
+      "sha256": "43578e5e237a71aa4fbf97cf0eb7c8078cefcf26fad16781b3c6c319304fe9bc"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-03-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 34973,
+      "sha256": "791a21e3b66020fb92d124b17ef3403433662d9a01b0a88663da6df26b50edaf"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-09-interior-paperback-7x10-original.pdf": {
+      "bytes": 1959791,
+      "sha256": "0074b1d86e24c9707edd2f972d01948d663d0006d8ff0edd9f00281670145cff"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-02-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13281,
+      "sha256": "239915bd4676e99f123c709f2336a099f4197423f9a1a227d90ffacdbf7e6ddb"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-02-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 211265727,
+      "sha256": "2aa5e331acdceaae9c196ea4b8bdd93393c063f0c10a73108ac2ae1971c1f459"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-08-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 34985,
+      "sha256": "f4d2ec1fdd1c01b00a41f0c0d7b5b91279dd0c9f48fb5c6e61a7c6865b53e232"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-09-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 216119307,
+      "sha256": "527c5e71e14c65a2b4aee1f78655d71a087736eb94f38998f4b33889a3a7cf46"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-03-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 34956,
+      "sha256": "ff91ea630cf4202bf9e791edbaf6962e618e6ff5bfc18e7037d47fe6ad92d1bd"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-04-interior-paperback-7x10-original.pdf": {
+      "bytes": 2090667,
+      "sha256": "1addb668ed1de5109cd334f1f3a060987e706554102403ee0e256b583c49c6b8"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-09-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 34843,
+      "sha256": "0533f5c371674ffe486b9dc9e9f31be142ff368be3e74f5c1e0a8fe639473c4b"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-07-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 34621,
+      "sha256": "917bae48001e72c3f7f0d5f26a69c1526816af854cb321663b62393bd1b72fc3"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-09-cover-paperback-7x10-original.pdf": {
+      "bytes": 13265,
+      "sha256": "1cdd7288e6cb9e4f0789ba6960aa637afb0b4180e296cea37dd07bc4dac709e9"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-07-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 218642326,
+      "sha256": "ccb2e46db6924046864fd239944c95bd116fbda2b4744dd1fb75b2bdd0085253"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-02-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13283,
+      "sha256": "848663ca22bb26f48bfd60b25f8dbde16b87d38ee6e94265bf4c529712872065"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-03-cover-paperback-7x10-original.pdf": {
+      "bytes": 13303,
+      "sha256": "ab705b80a7c937858f1cfba7f0e79c794f1d689e4c63eacb9b9cb85275f00ca0"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-07-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 218642326,
+      "sha256": "ccb2e46db6924046864fd239944c95bd116fbda2b4744dd1fb75b2bdd0085253"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-06-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 13339,
+      "sha256": "be3fc4d84c7c8cbbb12c98e1e0d21faf596ea09d30551f730d9072c8c6ba7aa5"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-08-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 13341,
+      "sha256": "e7e5607bf14776136d18302c01043dd766ffecb5379ec6a17dd3fcd81495483e"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-06-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 7073299,
+      "sha256": "7c59d76a64b8179fc5d0315f23cc30ade4f3678b9d5a5576e48b6d2174fcf730"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-06-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 212444352,
+      "sha256": "78ed92b396738024cdd27d6a50ed3338eb93788c09cf747fd3ebeef1b0ea28d8"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-02-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 211253691,
+      "sha256": "7d441d8f2702e12ff71346cbfd4fc47aad038fcbcfbd51936c17bee7d8833e53"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-04-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 34615,
+      "sha256": "28dbe753c103bae63f13dbeed1a83c765f72500814a85328f41fec2526f15f1b"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-09-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 34944,
+      "sha256": "c540a616e0d27d5db4f3b5016bd735143ca65e016ce20aa8d90569e3285c28fd"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-03-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 209340343,
+      "sha256": "c283984039b3f7e84582a2c7de0375966cc909c7b4d0595521f9fe29ac574945"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-01-interior-paperback-7x10-original.pdf": {
+      "bytes": 2099098,
+      "sha256": "68bea27d073d83cf2c68ccf4de7137d9c12d2b76546d72375c61db43fa44f62a"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-05-cover-paperback-7x10-original.pdf": {
+      "bytes": 13367,
+      "sha256": "ada81f5e5807d57854561e0706883e1b19676ab02966f537ca0d7f61264e7926"
+    },
+    "pub/kdp/dream-of-the-red-chamber-volume-07-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 34555,
+      "sha256": "46ee53ec8beb8fc6558b8558e7c99918a84701c89947311c642a609aac5b148b"
+    }
+  }
+}

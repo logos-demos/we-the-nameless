@@ -1,22 +1,21 @@
 <!-- logos:status:start -->
 # Enuma Elish
 
-- 🟢 Book directory, `src/`, `ot/`, `nt/`, `tex/`, `pub/`, and `ebook/` created.
-- 🔴 Source clone: [Communio-Templorum/cuneiform-text-corpus](https://github.com/Communio-Templorum/cuneiform-text-corpus). Shell network cannot resolve github.com. Retry `make fetch`; browser snapshots in `sources/` are not Git clones.
-- 🟢 Indexing model recorded: 7 tablets, numbered lines; requested repository contains only Tablet 1.
-- 🟢 OT normalized: 161 source units in 1 chapter/section files. Tablets present: 01.
-- 🟢 NT: 161 explicitly paired source units; 0 independently indexed chapter files. Attribution requires review of upstream sources.
-- 🟢 TeX: paired chapters generated with `\Verse` blocks.
-- 🟢 Simplified `master.tex`, `Makefile`, and simple LD `cover.tex` configured.
-- 🟢 KDP/Lulu paperback, hardcover, and EPUB targets configured; complete-work builds require validated text.
-- ⚪ PDF/cover/EPUB builds and visual/publisher review: not run (standing instruction: do not build books).
-- ⚪ Publication readiness: proofing, source/translation attribution, and platform review remain. No release files are claimed.
+- 🟢 Edition directories, shared PDF/EPUB/print tools, front cover and publication wraps configured.
+- 🟢 Requested repository: [Communio-Templorum/cuneiform-text-corpus](https://github.com/Communio-Templorum/cuneiform-text-corpus) in `src/cuneiform-text-corpus`. Commit `9a4bfa6ba0776d0c9b22e367244256e281d2ddc7`.
+- 🟢 Structure: 7 tablets; original eBL line labels, including insertions and damaged text.
+- 🟢 Text: 1,098 source units, 1,098 paired units, 7 chapters/sections.
+- 🟢 Import: All 7 tablets, using eBL reconstructions and attached English. Original eBL labels (including primes, insertions and lacunae) are displayed; numeric file ordinals do not replace them. Cuneiform, where available, is a normalized rendering of the most legible attached manuscript, identified per passage; it is not the composite reconstruction.
+- 🟢 TeX: `\Verse` blocks; 1 deterministic print volume(s), split only between chapters; see `volumes.json`.
+- 🟢 Reading PDFs: 2/2 validated build targets.
+- 🟢 EPUBs (EPUBCheck): 2/2 validated build targets.
+- 🟢 KDP paperback and hardcover, color and monochrome: 4/4 validated build targets.
+- 🟢 Lulu paperback and hardcover, color and monochrome: 4/4 validated build targets.
+- 🟢 Cuneiform: 1,085 manuscript-backed sign renderings; normalized Akkadian and source damage marks remain alongside them.
+- ⚪ 2 source lines have no English in eBL; they carry an explicit gap notice. No translation was invented.
+- ⚪ Final visual proof, translation/boundary corrections, and comparison with the publisher’s current cover template remain editorial release work. Local build validation does not upload anything.
 
-- 🔴 Tablets 2–7 and verified cuneiform signs are absent from the supplied source file. Acquire the remaining tablet texts; the current paired edition is a transliteration fragment.
-- src/enuma-elish.html pairs English and sign-name transliteration in each li. Preserve that explicit pairing.
-- Sign-name transliteration is retained. Reconstructing Unicode cuneiform is a separate, unverified step; it is not a manuscript facsimile.
+English: [Benjamin R. Foster (eBL edition)](https://www.ebl.lmu.de/corpus/L/1/2).
 
-English lead: [Attribution requires review of upstream sources](https://github.com/Communio-Templorum/cuneiform-text-corpus/blob/master/src/enuma-elish.html).
-
-From this directory: `make fetch`, `make import`, `make validate`, `make plan`. See [the shared guide](../README.md). `make pdf`, `make kdp`, `make lulu`, and `make ebook` build only when explicitly requested.
+From this directory: `make suite` builds the whole draft package; `make pdf`, `make ebook`, `make kdp`, `make lulu`, `make kdp-hardcover`, and `make lulu-hardcover` build individual formats. Append `-bw` for monochrome. `make` alone shows help. See [the shared guide](../README.md).
 <!-- logos:status:end -->

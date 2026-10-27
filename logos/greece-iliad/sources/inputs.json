@@ -1,0 +1,24 @@
+[
+  {
+    "path": "sources/provenance.json",
+    "sha256": "2c5da48f687426a0147a6c52be7daa3ecb697ff837c744fc0a17b373d6c5132c",
+    "bytes": 1022
+  },
+  {
+    "path": "sources/repositories.json",
+    "sha256": "2692118f5ef988ec57a31cab551ef75bab1067a754b4bc7e32eb7eea20433cb4",
+    "bytes": 293
+  },
+  {
+    "path": "sources/tlg0012.tlg001.perseus-eng3.xml",
+    "sha256": "c7273580f845cf59d340f1be0ecf98cfe11affa7285012360627480521802ec9",
+    "bytes": 1134830,
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-eng3.xml"
+  },
+  {
+    "path": "sources/tlg0012.tlg001.perseus-grc2.xml",
+    "sha256": "190a05087e3ce489f8e6f1bfe97908e6d520cc326df2354e919227b7949ec256",
+    "bytes": 2043020,
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml"
+  }
+]

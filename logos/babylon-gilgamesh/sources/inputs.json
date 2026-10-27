@@ -1,0 +1,31 @@
+[
+  {
+    "path": "sources/cuneiform.json",
+    "sha256": "c1ec57d72208efb91a6df6122b9e1469c1464c85d84c2bf1c56f44acb5fa77bd",
+    "bytes": 786923,
+    "capture": "Per-line converter URLs, ATF, and returned signs are inside this file."
+  },
+  {
+    "path": "sources/ebl-edition.json",
+    "sha256": "65bf795dff8319624208a1ee2b8402e9596236f0e5c3068ebd646dc064781459",
+    "bytes": 1488322,
+    "url": "https://www.ebl.lmu.de/corpus/L/1/4",
+    "capture": "Projection; source API URLs and raw response hashes are inside this file."
+  },
+  {
+    "path": "sources/gilgamesh-rendered.md",
+    "sha256": "a0de25d3ad8c62a369c8763872c1998c82977f0aab3c7ea874c8dc0e5af62d2d",
+    "bytes": 121400,
+    "url": "https://github.com/lurnake/world-myth-archive/blob/main/Corpus%20Forge/works/epic_of_gilgamish_full.md"
+  },
+  {
+    "path": "sources/provenance.json",
+    "sha256": "bfefe1eebbce3e49117e681facb6e08887c942aca326ff559d338bceafdea649",
+    "bytes": 695
+  },
+  {
+    "path": "sources/repositories.json",
+    "sha256": "cb55df9156e1a63fdd85d5d742cff9b3fd74fafab1432bfb8231693734e758c7",
+    "bytes": 217
+  }
+]

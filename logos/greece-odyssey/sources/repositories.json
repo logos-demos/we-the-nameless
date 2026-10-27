@@ -1,0 +1,10 @@
+[
+  {
+    "path": "src/canonical-greekLit",
+    "url": "https://github.com/PerseusDL/canonical-greekLit.git",
+    "commit": "0189b9c8d8d1f148133f2f0af309b4ee90ea4332",
+    "branch": "master",
+    "sparse_patterns": "/*\n!/*/\n/data/\n!/data/*/\n/data/tlg0012/\n",
+    "status": "cloned"
+  }
+]

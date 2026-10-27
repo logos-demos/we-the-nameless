@@ -22,7 +22,7 @@ doctor:
 	$(PYTHON) $(LOGOS) doctor $(BOOK)
 plan:
 	$(PYTHON) $(LOGOS) kdp $(BOOK) --plan
-pdf cover ebook ebook-release ebook-check:
+pdf cover ebook ebook-release ebook-check suite:
 	$(PYTHON) $(LOGOS) $@ $(BOOK) $(FLAGS)
 kdp lulu:
 	$(PYTHON) $(LOGOS) $@ $(BOOK) $(PRINT_FLAGS)
@@ -32,3 +32,7 @@ test:
 	$(PYTHON) -m unittest discover -s ../tests -v
 clean:
 	$(PYTHON) $(LOGOS) clean $(BOOK)
+
+pdf-bw cover-bw ebook-bw ebook-release-bw ebook-check-bw:
+	$(PYTHON) $(LOGOS) $(@:-bw=) $(BOOK) --monochrome $(FLAGS)
+bw: pdf-bw

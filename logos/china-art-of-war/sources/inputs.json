@@ -1,0 +1,24 @@
+[
+  {
+    "path": "sources/art-of-war-chinese.txt",
+    "sha256": "cec9ccc9bd7be3c0488b02c92f6474647be94df54b47d50300ac826d85fa5488",
+    "bytes": 41655,
+    "url": "https://www.gutenberg.org/cache/epub/23864/pg23864.txt"
+  },
+  {
+    "path": "sources/art-of-war-giles.txt",
+    "sha256": "d6a64f4ec4316e7d347bd1a7de93bd9d8b5b299b1a9a0bfe4919d2a6618fa9c2",
+    "bytes": 334703,
+    "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt"
+  },
+  {
+    "path": "sources/provenance.json",
+    "sha256": "455d5d4ced4cf34505dd16f61b72aad620ce48f716fdda1cdbc6ab6193a85c72",
+    "bytes": 868
+  },
+  {
+    "path": "sources/repositories.json",
+    "sha256": "eff949a62dc6d0286cbf0ef531800cb3d375a30bb997175a51e8069784bfdbc3",
+    "bytes": 191
+  }
+]

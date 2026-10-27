@@ -1,5 +1,6 @@
 {
   "url": "https://github.com/gujilab/chinese-classical-corpus.git",
-  "status": "blocked",
-  "error": "Cloning into '/home/jason/obsidian/We The Nameless/logos/china-i-ching/.src-clone-u_joshc1/checkout'...\nfatal: unable to access 'https://github.com/gujilab/chinese-classical-corpus.git/': Could not resolve host: github.com"
+  "status": "cloned",
+  "path": "src/chinese-classical-corpus",
+  "commit": "09a6873e46760f20027e20bf48814f5c5cc05d66"
 }

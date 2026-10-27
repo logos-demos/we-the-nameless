@@ -1,0 +1,31 @@
+[
+  {
+    "path": "sources/cuneiform.json",
+    "sha256": "7e2aab3cf5de87f100c9469f20f61bf858a3d8ef68346520bfd0cb0c2c7c9d87",
+    "bytes": 375346,
+    "capture": "Per-line converter URLs, ATF, and returned signs are inside this file."
+  },
+  {
+    "path": "sources/ebl-edition.json",
+    "sha256": "13af8811e4e0de3c44bc7b55c95462042daaf1e40a4fb0fc9dc946e433786ccf",
+    "bytes": 648006,
+    "url": "https://www.ebl.lmu.de/corpus/L/1/2",
+    "capture": "Projection; source API URLs and raw response hashes are inside this file."
+  },
+  {
+    "path": "sources/enuma-elish.html",
+    "sha256": "be69e2f92f846b5388fc722d081f46293e9849230f991e8f7bf6803c0793f1bf",
+    "bytes": 34906,
+    "url": "https://raw.githubusercontent.com/Communio-Templorum/cuneiform-text-corpus/master/src/enuma-elish.html"
+  },
+  {
+    "path": "sources/provenance.json",
+    "sha256": "d5b202f2d2e698c49538f60152374e51fe3da22751faca961ee9c8a98a663d2a",
+    "bytes": 655
+  },
+  {
+    "path": "sources/repositories.json",
+    "sha256": "c1fbda4dc8eb2885f48a0d730947d23287e2443892f3c4f6f90dcdd56e8a010a",
+    "bytes": 236
+  }
+]

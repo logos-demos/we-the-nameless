@@ -1,23 +1,21 @@
 <!-- logos:status:start -->
 # I Ching
 
-- 🟢 Book directory, `src/`, `ot/`, `nt/`, `tex/`, `pub/`, and `ebook/` created.
-- 🔴 Source clone: [gujilab/chinese-classical-corpus](https://github.com/gujilab/chinese-classical-corpus). Shell network cannot resolve github.com. Retry `make fetch`; browser snapshots in `sources/` are not Git clones.
-- 🟢 Indexing model recorded: 64 hexagrams plus appendices; judgment, line statements and commentary.
-- 🟢 OT normalized: 69 source units in 69 chapter/section files. 64 hexagrams and five separate appendix sections from Gutenberg 25501. Embedded Tuan, Xiang and Wenyan remain with their hexagrams; source repo projection retained separately.
-- ⚪ NT: 0 explicitly paired source units; 0 independently indexed chapter files. James Legge (candidate).
-- ⚪ TeX: deferred until English is aligned; no guessed pairs generated.
-- 🟢 Simplified `master.tex`, `Makefile`, and simple LD `cover.tex` configured.
-- 🟢 KDP/Lulu paperback, hardcover, and EPUB targets configured; complete-work builds require validated text.
-- ⚪ PDF/cover/EPUB builds and visual/publisher review: not run (standing instruction: do not build books).
-- ⚪ Publication readiness: proofing, source/translation attribution, and platform review remain. No release files are claimed.
+- 🟢 Edition directories, shared PDF/EPUB/print tools, front cover and publication wraps configured.
+- 🟢 Requested repository: [gujilab/chinese-classical-corpus](https://github.com/gujilab/chinese-classical-corpus) in `src/chinese-classical-corpus`. Commit `09a6873e46760f20027e20bf48814f5c5cc05d66`.
+- 🟢 Additional source: `src/yigua-legge-1882`, commit `bf871bc375937fa678878e47842d2513a05ebef8`.
+- 🟢 Structure: 64 hexagrams plus appendices; judgment, line statements and commentary.
+- 🟢 Text: 1,034 source units, 1,034 paired units, 69 chapters/sections.
+- 🟢 Import: All 64 hexagrams and Ten Wings. Judgment and six-line matches are explicit; Tuan, Xiang and Wenyan stay with their hexagrams. The five independent appendix sections use monotonic draft passage concordances. Base lines and commentaries are grouped by layer; the interleaved small Xiang is matched once per comment. Legge’s modern editorial apparatus remains in the source capture.
+- 🟢 TeX: `\Verse` blocks; 1 deterministic print volume(s), split only between chapters; see `volumes.json`.
+- 🟢 Reading PDFs: 2/2 validated build targets.
+- 🟢 EPUBs (EPUBCheck): 2/2 validated build targets.
+- 🟢 KDP paperback and hardcover, color and monochrome: 4/4 validated build targets.
+- 🟢 Lulu paperback and hardcover, color and monochrome: 4/4 validated build targets.
+- ⚪ Editorial review: 77 draft passage boundaries. Similarity scores are diagnostics, not measured accuracy. See `alignment-review.csv`.
+- ⚪ Final visual proof, translation/boundary corrections, and comparison with the publisher’s current cover template remain editorial release work. Local build validation does not upload anything.
 
-- 🔴 English Legge text was not recovered; ctext.org returned 403. Obtain a downloadable edition, then align hexagrams, line statements, and appendices.
-- output/wujing/zhouyi.json contains merged and duplicate sections: the Kun record also contains hexagram 3. Source section IDs are not hexagram numbers.
-- Preserve source sections until judgment, six lines, and the Wings can be separated and matched to Legge without guessing.
-- Complete fallback OT is Gutenberg 25501: 64 hexagrams plus five appendix files. The defective 69-record repository projection remains in sources/ for audit.
+English: [James Legge (1882)](https://tianmu.org/good-work-library/confucian/general-texts/the-i-ching-james-legge).
 
-English lead: [James Legge (candidate)](https://ctext.org/book-of-changes).
-
-From this directory: `make fetch`, `make import`, `make validate`, `make plan`. See [the shared guide](../README.md). `make pdf`, `make kdp`, `make lulu`, and `make ebook` build only when explicitly requested.
+From this directory: `make suite` builds the whole draft package; `make pdf`, `make ebook`, `make kdp`, `make lulu`, `make kdp-hardcover`, and `make lulu-hardcover` build individual formats. Append `-bw` for monochrome. `make` alone shows help. See [the shared guide](../README.md).
 <!-- logos:status:end -->

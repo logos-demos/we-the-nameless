@@ -1,0 +1,164 @@
+{
+  "corpus_sha256": "9131af1d0d2abb405ae844170405c433793eb6fbf51c5c377b613123c7512b44",
+  "edition_sha256": "7474f0c8ae0e919cbe2e3eb66f6c05841e4552cdeb291126c843272ccc3122e6",
+  "stages": {
+    "pdf": {
+      "status": "passed"
+    },
+    "ebook": {
+      "status": "passed"
+    },
+    "kdp": {
+      "status": "passed"
+    },
+    "lulu": {
+      "status": "passed"
+    },
+    "kdp-hardcover": {
+      "status": "passed"
+    },
+    "lulu-hardcover": {
+      "status": "passed"
+    },
+    "pdf-bw": {
+      "status": "passed"
+    },
+    "ebook-bw": {
+      "status": "passed"
+    },
+    "kdp-bw": {
+      "status": "passed"
+    },
+    "lulu-bw": {
+      "status": "passed"
+    },
+    "kdp-hardcover-bw": {
+      "status": "passed"
+    },
+    "lulu-hardcover-bw": {
+      "status": "passed"
+    }
+  },
+  "artifacts": {
+    "cover-bw.pdf": {
+      "bytes": 7095,
+      "sha256": "89931f4b666925e5515ab559c690a00c4cf047a58662c4fa149c54bdf2a61ebf"
+    },
+    "master.pdf": {
+      "bytes": 447766,
+      "sha256": "02ab7ee7b26e60c58589048fe6fa5ff8420d8a307c976308049d8369a8bf5765"
+    },
+    "cover.pdf": {
+      "bytes": 6303,
+      "sha256": "9558cf01299c4ede1156269631430759de6a780feabd9858ad1c321d9fb70599"
+    },
+    "master-bw.pdf": {
+      "bytes": 1093470,
+      "sha256": "3e5541f23f3bd2c3d2e7b0ba5f9890ff7bdb60aded07e82e0b9af253bd3c49d5"
+    },
+    "ebook/art-of-war.epub": {
+      "bytes": 648580,
+      "sha256": "08288a7b67b5066e04d0b03dead3fd3ef1fc8fe2a98f0cef5ccf7e1448f623f3"
+    },
+    "ebook/art-of-war-bw.epub": {
+      "bytes": 643353,
+      "sha256": "4c0d23c300110d467a97fc5c6350f003cbc6ff3117d5c176c6998cf9f5406543"
+    },
+    "pub/lulu/art-of-war-interior-paperback-7x10-original.pdf": {
+      "bytes": 416071,
+      "sha256": "e6c2f30c299660f1247d06a691e3bf364001103946e38b554a7aa574ffb8ab37"
+    },
+    "pub/lulu/art-of-war-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 1091862,
+      "sha256": "505acd68b4b9555e24090582a37f66f26efc1b9c8d5bf743d323f07bc67bdf06"
+    },
+    "pub/lulu/art-of-war-interior-hardcover-7x10-original.pdf": {
+      "bytes": 416071,
+      "sha256": "e6c2f30c299660f1247d06a691e3bf364001103946e38b554a7aa574ffb8ab37"
+    },
+    "pub/lulu/art-of-war-cover-hardcover-7x10-original.pdf": {
+      "bytes": 10210,
+      "sha256": "72b0d81caf8035119e18eb6ccb91b6c428ffb50856d9c71e81a1440511f9bb91"
+    },
+    "pub/lulu/art-of-war-cover-paperback-7x10-original.pdf": {
+      "bytes": 10221,
+      "sha256": "0216cbe2ade4c4db37e1a5f357cbab39a2d3aade51b3620c4bc3a4d16b0e7ebc"
+    },
+    "pub/lulu/art-of-war-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 10655,
+      "sha256": "84d49e255fa61627ec56ac1945d0ee2939e8f41b09ff97750f37fdf9eca17238"
+    },
+    "pub/lulu/art-of-war-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 10655,
+      "sha256": "7e5134376bc9fd40a52a2b7e11f66767cfe89993e78195dd4e18cef513fbc555"
+    },
+    "pub/lulu/art-of-war-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 1091862,
+      "sha256": "505acd68b4b9555e24090582a37f66f26efc1b9c8d5bf743d323f07bc67bdf06"
+    },
+    "pub/kdp/art-of-war-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 26190678,
+      "sha256": "80948f558605ebc7108a1f737869a710d070975affa4ab00f31eb0b783845541"
+    },
+    "pub/kdp/art-of-war-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 26189328,
+      "sha256": "ac96010d34f5b586120010e1f034131417a794ebec0d44aff299028d70a9ec07"
+    },
+    "pub/kdp/art-of-war-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 19537,
+      "sha256": "1ce8bd4e3835bc0f8bc8442694e1e65cb577e94c5eace0ad596cf96ea73e234b"
+    },
+    "pub/kdp/art-of-war-interior-paperback-7x10-original.pdf": {
+      "bytes": 416071,
+      "sha256": "e6c2f30c299660f1247d06a691e3bf364001103946e38b554a7aa574ffb8ab37"
+    },
+    "pub/kdp/art-of-war-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 1091862,
+      "sha256": "505acd68b4b9555e24090582a37f66f26efc1b9c8d5bf743d323f07bc67bdf06"
+    },
+    "pub/kdp/art-of-war-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 19531,
+      "sha256": "fa9b0aeb4551989b7bc166f19238091f3201ab52d9d029afe09bb22ad89b7bdd"
+    },
+    "pub/kdp/art-of-war-interior-hardcover-7x10-original.pdf": {
+      "bytes": 456359,
+      "sha256": "9139637f7d9b4212173d3ee52dc882720b869a1a60dd10f6e9f19138f772b4a2"
+    },
+    "pub/kdp/art-of-war-cover-hardcover-7x10-original.pdf": {
+      "bytes": 10214,
+      "sha256": "d2c345d28577d235705871aea9a835682d2fc32ba27afb459d509ad4ddd089c8"
+    },
+    "pub/kdp/art-of-war-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 26100595,
+      "sha256": "bebcc0f66cfeb07435f3a7bd11f2ac33cc7a7a652b907a892d52d4ff09257a0d"
+    },
+    "pub/kdp/art-of-war-cover-paperback-7x10-original.pdf": {
+      "bytes": 10218,
+      "sha256": "9b2568bc2593332a0b53460cd896b86786fbf47d77309cb3ee55b588e9331abc"
+    },
+    "pub/kdp/art-of-war-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 10658,
+      "sha256": "28326eafea669c510c6e88ffe86fe0a572670a86e007a719d4daea8b023da1a5"
+    },
+    "pub/kdp/art-of-war-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 19574,
+      "sha256": "158b8e6d01595788ded20dcd8958d979765f69a4f2fb8572d4cc3a4b87e29967"
+    },
+    "pub/kdp/art-of-war-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 19524,
+      "sha256": "6184abdb18e3f834411e71efefaae48f1f2934c7d237a79d5ef1b33f8056a97d"
+    },
+    "pub/kdp/art-of-war-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 10658,
+      "sha256": "c752f2045f978f34d06132fd08cd96df9954b84e16ce3bce4e096378e0ed2e28"
+    },
+    "pub/kdp/art-of-war-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 26099129,
+      "sha256": "8f376d913ff87a7698df1b9adcdc57cda225db9dc7046e9c733bf3d07909dc54"
+    },
+    "pub/kdp/art-of-war-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 1104900,
+      "sha256": "23aec2322b5e8cdb23d6d1602c2ad791bc652fc0a9a520cc35dbd7b86c447fb2"
+    }
+  }
+}

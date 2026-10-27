@@ -1,0 +1,492 @@
+[
+  {
+    "number": 1,
+    "content": "volumes/01.tex",
+    "chapters": [
+      {
+        "division": "01-hexagrams",
+        "chapter": "01",
+        "path": "tex/01-hexagrams/01.tex",
+        "characters": 14503,
+        "units": 18
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "02",
+        "path": "tex/01-hexagrams/02.tex",
+        "characters": 7926,
+        "units": 20
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "03",
+        "path": "tex/01-hexagrams/03.tex",
+        "characters": 3734,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "04",
+        "path": "tex/01-hexagrams/04.tex",
+        "characters": 3836,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "05",
+        "path": "tex/01-hexagrams/05.tex",
+        "characters": 3619,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "06",
+        "path": "tex/01-hexagrams/06.tex",
+        "characters": 3818,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "07",
+        "path": "tex/01-hexagrams/07.tex",
+        "characters": 3240,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "08",
+        "path": "tex/01-hexagrams/08.tex",
+        "characters": 3867,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "09",
+        "path": "tex/01-hexagrams/09.tex",
+        "characters": 3342,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "10",
+        "path": "tex/01-hexagrams/10.tex",
+        "characters": 3194,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "11",
+        "path": "tex/01-hexagrams/11.tex",
+        "characters": 4033,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "12",
+        "path": "tex/01-hexagrams/12.tex",
+        "characters": 3586,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "13",
+        "path": "tex/01-hexagrams/13.tex",
+        "characters": 3451,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "14",
+        "path": "tex/01-hexagrams/14.tex",
+        "characters": 2843,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "15",
+        "path": "tex/01-hexagrams/15.tex",
+        "characters": 3181,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "16",
+        "path": "tex/01-hexagrams/16.tex",
+        "characters": 3727,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "17",
+        "path": "tex/01-hexagrams/17.tex",
+        "characters": 2883,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "18",
+        "path": "tex/01-hexagrams/18.tex",
+        "characters": 3034,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "19",
+        "path": "tex/01-hexagrams/19.tex",
+        "characters": 2991,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "20",
+        "path": "tex/01-hexagrams/20.tex",
+        "characters": 2895,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "21",
+        "path": "tex/01-hexagrams/21.tex",
+        "characters": 2912,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "22",
+        "path": "tex/01-hexagrams/22.tex",
+        "characters": 3361,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "23",
+        "path": "tex/01-hexagrams/23.tex",
+        "characters": 3069,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "24",
+        "path": "tex/01-hexagrams/24.tex",
+        "characters": 3510,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "25",
+        "path": "tex/01-hexagrams/25.tex",
+        "characters": 3271,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "26",
+        "path": "tex/01-hexagrams/26.tex",
+        "characters": 3091,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "27",
+        "path": "tex/01-hexagrams/27.tex",
+        "characters": 3254,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "28",
+        "path": "tex/01-hexagrams/28.tex",
+        "characters": 2835,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "29",
+        "path": "tex/01-hexagrams/29.tex",
+        "characters": 3395,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "30",
+        "path": "tex/01-hexagrams/30.tex",
+        "characters": 2831,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "31",
+        "path": "tex/01-hexagrams/31.tex",
+        "characters": 3268,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "32",
+        "path": "tex/01-hexagrams/32.tex",
+        "characters": 3450,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "33",
+        "path": "tex/01-hexagrams/33.tex",
+        "characters": 2855,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "34",
+        "path": "tex/01-hexagrams/34.tex",
+        "characters": 2983,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "35",
+        "path": "tex/01-hexagrams/35.tex",
+        "characters": 3113,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "36",
+        "path": "tex/01-hexagrams/36.tex",
+        "characters": 3384,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "37",
+        "path": "tex/01-hexagrams/37.tex",
+        "characters": 3257,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "38",
+        "path": "tex/01-hexagrams/38.tex",
+        "characters": 4148,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "39",
+        "path": "tex/01-hexagrams/39.tex",
+        "characters": 3681,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "40",
+        "path": "tex/01-hexagrams/40.tex",
+        "characters": 3490,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "41",
+        "path": "tex/01-hexagrams/41.tex",
+        "characters": 3664,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "42",
+        "path": "tex/01-hexagrams/42.tex",
+        "characters": 4743,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "43",
+        "path": "tex/01-hexagrams/43.tex",
+        "characters": 4044,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "44",
+        "path": "tex/01-hexagrams/44.tex",
+        "characters": 3079,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "45",
+        "path": "tex/01-hexagrams/45.tex",
+        "characters": 3861,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "46",
+        "path": "tex/01-hexagrams/46.tex",
+        "characters": 2795,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "47",
+        "path": "tex/01-hexagrams/47.tex",
+        "characters": 3904,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "48",
+        "path": "tex/01-hexagrams/48.tex",
+        "characters": 3311,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "49",
+        "path": "tex/01-hexagrams/49.tex",
+        "characters": 3562,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "50",
+        "path": "tex/01-hexagrams/50.tex",
+        "characters": 3378,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "51",
+        "path": "tex/01-hexagrams/51.tex",
+        "characters": 4046,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "52",
+        "path": "tex/01-hexagrams/52.tex",
+        "characters": 2776,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "53",
+        "path": "tex/01-hexagrams/53.tex",
+        "characters": 3331,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "54",
+        "path": "tex/01-hexagrams/54.tex",
+        "characters": 3514,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "55",
+        "path": "tex/01-hexagrams/55.tex",
+        "characters": 4064,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "56",
+        "path": "tex/01-hexagrams/56.tex",
+        "characters": 3237,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "57",
+        "path": "tex/01-hexagrams/57.tex",
+        "characters": 3298,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "58",
+        "path": "tex/01-hexagrams/58.tex",
+        "characters": 2773,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "59",
+        "path": "tex/01-hexagrams/59.tex",
+        "characters": 2988,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "60",
+        "path": "tex/01-hexagrams/60.tex",
+        "characters": 3177,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "61",
+        "path": "tex/01-hexagrams/61.tex",
+        "characters": 3010,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "62",
+        "path": "tex/01-hexagrams/62.tex",
+        "characters": 3971,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "63",
+        "path": "tex/01-hexagrams/63.tex",
+        "characters": 2771,
+        "units": 15
+      },
+      {
+        "division": "01-hexagrams",
+        "chapter": "64",
+        "path": "tex/01-hexagrams/64.tex",
+        "characters": 3185,
+        "units": 15
+      },
+      {
+        "division": "02-appendices",
+        "chapter": "01",
+        "path": "tex/02-appendices/01.tex",
+        "characters": 31925,
+        "units": 23
+      },
+      {
+        "division": "02-appendices",
+        "chapter": "02",
+        "path": "tex/02-appendices/02.tex",
+        "characters": 29642,
+        "units": 23
+      },
+      {
+        "division": "02-appendices",
+        "chapter": "03",
+        "path": "tex/02-appendices/03.tex",
+        "characters": 11747,
+        "units": 11
+      },
+      {
+        "division": "02-appendices",
+        "chapter": "04",
+        "path": "tex/02-appendices/04.tex",
+        "characters": 5945,
+        "units": 6
+      },
+      {
+        "division": "02-appendices",
+        "chapter": "05",
+        "path": "tex/02-appendices/05.tex",
+        "characters": 2866,
+        "units": 3
+      }
+    ],
+    "title": ""
+  }
+]

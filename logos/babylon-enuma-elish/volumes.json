@@ -1,0 +1,58 @@
+[
+  {
+    "number": 1,
+    "content": "volumes/01.tex",
+    "chapters": [
+      {
+        "division": "01-enuma-elish",
+        "chapter": "01",
+        "path": "tex/01-enuma-elish/01.tex",
+        "characters": 15795,
+        "units": 162
+      },
+      {
+        "division": "01-enuma-elish",
+        "chapter": "02",
+        "path": "tex/01-enuma-elish/02.tex",
+        "characters": 16085,
+        "units": 162
+      },
+      {
+        "division": "01-enuma-elish",
+        "chapter": "03",
+        "path": "tex/01-enuma-elish/03.tex",
+        "characters": 14110,
+        "units": 138
+      },
+      {
+        "division": "01-enuma-elish",
+        "chapter": "04",
+        "path": "tex/01-enuma-elish/04.tex",
+        "characters": 15139,
+        "units": 146
+      },
+      {
+        "division": "01-enuma-elish",
+        "chapter": "05",
+        "path": "tex/01-enuma-elish/05.tex",
+        "characters": 14488,
+        "units": 158
+      },
+      {
+        "division": "01-enuma-elish",
+        "chapter": "06",
+        "path": "tex/01-enuma-elish/06.tex",
+        "characters": 17549,
+        "units": 166
+      },
+      {
+        "division": "01-enuma-elish",
+        "chapter": "07",
+        "path": "tex/01-enuma-elish/07.tex",
+        "characters": 19299,
+        "units": 166
+      }
+    ],
+    "title": ""
+  }
+]

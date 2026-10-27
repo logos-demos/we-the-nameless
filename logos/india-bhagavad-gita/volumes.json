@@ -1,0 +1,135 @@
+[
+  {
+    "number": 1,
+    "content": "volumes/01.tex",
+    "chapters": [
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "01",
+        "path": "tex/01-bhagavad-gita/01.tex",
+        "characters": 10847,
+        "units": 35
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "02",
+        "path": "tex/01-bhagavad-gita/02.tex",
+        "characters": 17498,
+        "units": 71
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "03",
+        "path": "tex/01-bhagavad-gita/03.tex",
+        "characters": 10137,
+        "units": 41
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "04",
+        "path": "tex/01-bhagavad-gita/04.tex",
+        "characters": 10216,
+        "units": 41
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "05",
+        "path": "tex/01-bhagavad-gita/05.tex",
+        "characters": 7329,
+        "units": 27
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "06",
+        "path": "tex/01-bhagavad-gita/06.tex",
+        "characters": 11272,
+        "units": 44
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "07",
+        "path": "tex/01-bhagavad-gita/07.tex",
+        "characters": 6857,
+        "units": 30
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "08",
+        "path": "tex/01-bhagavad-gita/08.tex",
+        "characters": 7284,
+        "units": 23
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "09",
+        "path": "tex/01-bhagavad-gita/09.tex",
+        "characters": 8145,
+        "units": 32
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "10",
+        "path": "tex/01-bhagavad-gita/10.tex",
+        "characters": 9895,
+        "units": 39
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "11",
+        "path": "tex/01-bhagavad-gita/11.tex",
+        "characters": 15379,
+        "units": 50
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "12",
+        "path": "tex/01-bhagavad-gita/12.tex",
+        "characters": 4604,
+        "units": 16
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "13",
+        "path": "tex/01-bhagavad-gita/13.tex",
+        "characters": 8087,
+        "units": 31
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "14",
+        "path": "tex/01-bhagavad-gita/14.tex",
+        "characters": 6135,
+        "units": 21
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "15",
+        "path": "tex/01-bhagavad-gita/15.tex",
+        "characters": 5028,
+        "units": 19
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "16",
+        "path": "tex/01-bhagavad-gita/16.tex",
+        "characters": 5613,
+        "units": 19
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "17",
+        "path": "tex/01-bhagavad-gita/17.tex",
+        "characters": 6698,
+        "units": 26
+      },
+      {
+        "division": "01-bhagavad-gita",
+        "chapter": "18",
+        "path": "tex/01-bhagavad-gita/18.tex",
+        "characters": 18496,
+        "units": 75
+      }
+    ],
+    "title": ""
+  }
+]

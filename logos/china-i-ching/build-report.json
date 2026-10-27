@@ -1,0 +1,164 @@
+{
+  "corpus_sha256": "e1754782fcef1489b448d1089d181611c52344ade9be3fb1d690c0a460991366",
+  "edition_sha256": "4cecc512eb0914739aad66d03696f7331e923d3df591baedb060082b6ba57ce4",
+  "stages": {
+    "pdf": {
+      "status": "passed"
+    },
+    "ebook": {
+      "status": "passed"
+    },
+    "kdp": {
+      "status": "passed"
+    },
+    "lulu": {
+      "status": "passed"
+    },
+    "kdp-hardcover": {
+      "status": "passed"
+    },
+    "lulu-hardcover": {
+      "status": "passed"
+    },
+    "pdf-bw": {
+      "status": "passed"
+    },
+    "ebook-bw": {
+      "status": "passed"
+    },
+    "kdp-bw": {
+      "status": "passed"
+    },
+    "lulu-bw": {
+      "status": "passed"
+    },
+    "kdp-hardcover-bw": {
+      "status": "passed"
+    },
+    "lulu-hardcover-bw": {
+      "status": "passed"
+    }
+  },
+  "artifacts": {
+    "cover-bw.pdf": {
+      "bytes": 6562,
+      "sha256": "9800482001dc581438552e6bb8faf5f28d4dd1da27e0509f8041de4c9c81ffed"
+    },
+    "master.pdf": {
+      "bytes": 1122292,
+      "sha256": "29f1c78961b9f1b0133716b8c0ff30e8af685c915522d5fa7a22845b94cfc068"
+    },
+    "cover.pdf": {
+      "bytes": 5776,
+      "sha256": "10bb0f2781c1714b03d47fe3aaaaa8e3856731e8c6b7d172ca52ab641040814c"
+    },
+    "master-bw.pdf": {
+      "bytes": 3580703,
+      "sha256": "93b750a0014c48e5cf8477b43be79d919337d619925ba269dabd7fa5373548a9"
+    },
+    "ebook/i-ching.epub": {
+      "bytes": 1238725,
+      "sha256": "ed844e15470b3d1f29c31719fc3a4783dbb556dcddc479714dc7247f326ffc25"
+    },
+    "ebook/i-ching-bw.epub": {
+      "bytes": 1233690,
+      "sha256": "4ef7adaa25f7c296c5e8d7a5a3066d59ff6907cde38db0da65dce8a49d62b856"
+    },
+    "pub/lulu/i-ching-interior-paperback-7x10-original.pdf": {
+      "bytes": 1021891,
+      "sha256": "05dcf933bbbceb4d27005d1b52fcefead693cfefa7c9d7788ac4edbe149b4518"
+    },
+    "pub/lulu/i-ching-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1021891,
+      "sha256": "05dcf933bbbceb4d27005d1b52fcefead693cfefa7c9d7788ac4edbe149b4518"
+    },
+    "pub/lulu/i-ching-cover-hardcover-7x10-original.pdf": {
+      "bytes": 9613,
+      "sha256": "493499bb6069751119ec807806584cf34abc602a012208cc193a7c78ffa8cd92"
+    },
+    "pub/lulu/i-ching-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 9908,
+      "sha256": "7a19a8245a094e86dc8796114b380e225e94567f29e5e6d48c5f03e01e1901e9"
+    },
+    "pub/lulu/i-ching-cover-paperback-7x10-original.pdf": {
+      "bytes": 9610,
+      "sha256": "1846a5d506020f39066d56b0b513b31eab4fa3defbcc50499ceafb4c68311c50"
+    },
+    "pub/lulu/i-ching-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 9904,
+      "sha256": "51bbe093f54932be9c2b13172fc3debd11d8948b06c8fb227a7b72b3ab04cb0d"
+    },
+    "pub/lulu/i-ching-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 3600607,
+      "sha256": "84840377b79a3245fba3968b8c224974a41d2aa4b3d1c160f67ebe36252e980e"
+    },
+    "pub/lulu/i-ching-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 3600607,
+      "sha256": "84840377b79a3245fba3968b8c224974a41d2aa4b3d1c160f67ebe36252e980e"
+    },
+    "pub/kdp/i-ching-cover-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 21742,
+      "sha256": "d134dee3015f790800079eb121c3635705f90636d0369e07627473e37050f1c4"
+    },
+    "pub/kdp/i-ching-interior-paperback-7x10-original.pdf": {
+      "bytes": 1021891,
+      "sha256": "05dcf933bbbceb4d27005d1b52fcefead693cfefa7c9d7788ac4edbe149b4518"
+    },
+    "pub/kdp/i-ching-interior-hardcover-7x10-original.pdf": {
+      "bytes": 1021891,
+      "sha256": "05dcf933bbbceb4d27005d1b52fcefead693cfefa7c9d7788ac4edbe149b4518"
+    },
+    "pub/kdp/i-ching-interior-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 95763864,
+      "sha256": "94d1ae87ea8351d70792cb830386f4d927c894e51cc87de5b6a715da7f6cf7a9"
+    },
+    "pub/kdp/i-ching-cover-paperback-7x10-vectorized.pdf": {
+      "bytes": 21751,
+      "sha256": "3bf2e80b0831201c9b327ce221100894e53f74ff8b9f53dbae862357e6acc10b"
+    },
+    "pub/kdp/i-ching-cover-hardcover-7x10-original.pdf": {
+      "bytes": 9612,
+      "sha256": "fc9e20cd20cb4f6b942bc11c0581d5e468c07c8758c12aa03b1cbf1163f44ff6"
+    },
+    "pub/kdp/i-ching-cover-paperback-7x10-bw-original.pdf": {
+      "bytes": 9901,
+      "sha256": "31399aa9ad7c366ad4db09bb37062a921682f3c9e9d1d06276598078e31344b7"
+    },
+    "pub/kdp/i-ching-cover-hardcover-7x10-bw-vectorized.pdf": {
+      "bytes": 21629,
+      "sha256": "ee8fd11084329d800841cf75e8c6d29f3e6ee0ef7f4fb8efc6fbab9ccf2013d5"
+    },
+    "pub/kdp/i-ching-cover-paperback-7x10-original.pdf": {
+      "bytes": 9606,
+      "sha256": "8b0cdf2960233e030404cda27ce624b24de785021558c2c07a34ca22a60cd976"
+    },
+    "pub/kdp/i-ching-interior-paperback-7x10-vectorized.pdf": {
+      "bytes": 95783319,
+      "sha256": "becb006cc7b87ba662d2c4b4613ee9799956117c5be6ff3be5d3b3eaecac81b0"
+    },
+    "pub/kdp/i-ching-interior-hardcover-7x10-vectorized.pdf": {
+      "bytes": 95783319,
+      "sha256": "becb006cc7b87ba662d2c4b4613ee9799956117c5be6ff3be5d3b3eaecac81b0"
+    },
+    "pub/kdp/i-ching-cover-hardcover-7x10-bw-original.pdf": {
+      "bytes": 9902,
+      "sha256": "5bcd78743ef799681962945ae848d4d2e037474c8c5feb99e665da8485f6b562"
+    },
+    "pub/kdp/i-ching-interior-paperback-7x10-bw-original.pdf": {
+      "bytes": 3600607,
+      "sha256": "84840377b79a3245fba3968b8c224974a41d2aa4b3d1c160f67ebe36252e980e"
+    },
+    "pub/kdp/i-ching-interior-paperback-7x10-bw-vectorized.pdf": {
+      "bytes": 95763864,
+      "sha256": "94d1ae87ea8351d70792cb830386f4d927c894e51cc87de5b6a715da7f6cf7a9"
+    },
+    "pub/kdp/i-ching-cover-hardcover-7x10-vectorized.pdf": {
+      "bytes": 21670,
+      "sha256": "b2456145a8e6027f96f838b057c1a66ac9f99d2b81a54a28a1ab06975fc345cf"
+    },
+    "pub/kdp/i-ching-interior-hardcover-7x10-bw-original.pdf": {
+      "bytes": 3600607,
+      "sha256": "84840377b79a3245fba3968b8c224974a41d2aa4b3d1c160f67ebe36252e980e"
+    }
+  }
+}

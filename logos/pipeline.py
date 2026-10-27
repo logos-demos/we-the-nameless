@@ -8,6 +8,7 @@ import hashlib
 import html
 from html.parser import HTMLParser
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -59,6 +60,15 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def edition_identity(book):
+    """Text, volume plan, metadata, typography and cover geometry as one edition."""
+    directory = HERE/book['id']
+    inputs = [directory/name for name in ('corpus.json','generated.json','book.tex','edition.tex','master.tex','cover.tex')]
+    inputs += sorted((HERE/'shared').glob('*.tex')) + sorted((HERE/'fonts').glob('*tf'))
+    inputs += [ROOT/'ld-logo.tex',ROOT/'bin/kdp_cover_geometry.py',ROOT/'bin/lulu_cover_geometry.py']
+    return hashlib.sha256((json.dumps(book,sort_keys=True,ensure_ascii=False)+''.join(digest(p) for p in inputs if p.is_file())).encode()).hexdigest()
+
+
 def check_generated(book):
     directory = HERE / book['id']
     corpus = read_json(directory / 'corpus.json', {})
@@ -84,39 +94,141 @@ def tex(value):
     replacements = {'\\': r'\textbackslash{}', '{': r'\{', '}': r'\}',
                     '&': r'\&', '%': r'\%', '$': r'\$', '#': r'\#', '_': r'\_',
                     '~': r'\textasciitilde{}', '^': r'\textasciicircum{}'}
-    return ''.join(replacements.get(c, c) for c in value)
+    return ''.join(r'\textcircled{R}' if c == 'Ⓡ' else replacements.get(c, c) for c in value)
+
+
+def brahmi_tex(value):
+    # A few source OCR/Devanagari marks have no Brahmi equivalent. Preserve
+    # them in their own font rather than dropping them or drawing tofu.
+    from fontTools.ttLib import TTFont
+    if not hasattr(brahmi_tex, 'cmap'):
+        with TTFont(HERE / 'fonts/NotoSansBrahmi-Regular.ttf') as font:
+            brahmi_tex.cmap = set(font.getBestCmap())
+    parts = []
+    # Extremely long OCR compounds sometimes lost spaces. Offer breaks only
+    # between complete Brahmi aksharas, never after virama or before a vowel
+    # mark. The normalized source itself is unchanged.
+    break_positions = set()
+    for word in re.finditer(r'\S{40,}', value):
+        last = word.start()
+        for i in range(word.start()+1,word.end()):
+            if i-last >= 14 and 0x11005 <= ord(value[i]) <= 0x11037 and value[i-1] != '\U00011046':
+                break_positions.add(i)
+                last = i
+    for i,c in enumerate(value):
+        if i in break_positions:
+            parts.append(r'\allowbreak{}')
+        if ord(c) in brahmi_tex.cmap or c.isspace():
+            parts.append(tex(c))
+        else:
+            family = 'DevanagariFallback' if 0x0900 <= ord(c) <= 0x097f else 'LatinFallback'
+            parts.append('{\\' + family + ' ' + tex(c) + '}')
+    return r'\brahmi{' + ''.join(parts) + '}'
 
 
 def clone(book):
     directory = HERE / book['id']
-    target = directory / 'src'
+    root = directory / 'src'
+    target = root / book['repo'].split('/')[-1]
     url = f"https://github.com/{book['repo']}.git"
     state = {'url': url}
     try:
+        root.mkdir(exist_ok=True)
+        # Migrate the old single-repository layout without touching its history.
+        if (root / '.git').exists():
+            old = directory / '.src-migrate'
+            root.rename(old)
+            root.mkdir()
+            old.rename(target)
         if (target / '.git').exists():
             actual = subprocess.check_output(['git', '-C', str(target), 'remote', 'get-url', 'origin'], text=True).strip()
             if actual.removesuffix('.git') != url.removesuffix('.git'):
                 raise ValueError(f'src origin mismatch: {actual}')
         else:
-            if any(p.name != '.gitkeep' for p in target.iterdir()):
+            if target.exists() and any(target.iterdir()):
                 raise ValueError('src is nonempty and is not the expected Git clone; left untouched')
             # Clone in a sibling staging directory. Never replace a real checkout.
             with tempfile.TemporaryDirectory(prefix='.src-clone-', dir=directory) as staging:
                 checkout = Path(staging) / 'checkout'
-                result = subprocess.run(['git', 'clone', '--depth', '1', url, str(checkout)],
+                args = ['git', 'clone', '--depth', '1', '--filter=blob:none']
+                if book['repo'] in ('PerseusDL/canonical-greekLit','ilaydabdogan/ancient-wisdom-atlas'):
+                    args.append('--sparse')
+                result = subprocess.run(args + [url, str(checkout)],
                                         capture_output=True, text=True, timeout=180,
                                         env={**os.environ, 'GIT_TERMINAL_PROMPT': '0'})
                 if result.returncode:
                     raise ValueError(result.stderr.strip())
-                (target / '.gitkeep').unlink(missing_ok=True)
-                target.rmdir()
+                if target.exists():
+                    target.rmdir()
                 checkout.rename(target)
+                if book['repo'] == 'PerseusDL/canonical-greekLit':
+                    subprocess.run(['git', '-C', str(target), 'sparse-checkout', 'set', 'data/tlg0012'], check=True)
+                elif book['repo'] == 'ilaydabdogan/ancient-wisdom-atlas':
+                    subprocess.run(['git','-C',str(target),'sparse-checkout','set','--no-cone',
+                        '/texts/public-domain/roman/project-gutenberg/aeneid-latin-vergil.md','/README.md'],check=True)
+        state['path'] = str(target.relative_to(directory))
         state.update(status='cloned', commit=subprocess.check_output(
             ['git', '-C', str(target), 'rev-parse', 'HEAD'], text=True).strip())
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         state.update(status='blocked', error=str(error))
     write(directory / 'source-state.json', state)
     return state
+
+
+def fetch_repositories(book):
+    """Restore additional source checkouts from the recorded registry.
+
+    Existing checkouts are inspected, never pulled, reset or switched. New
+    additional checkouts use their recorded commit and sparse patterns.
+    """
+    directory=HERE/book['id']
+    primary=clone(book)
+    records=read_json(directory/'sources/repositories.json',[])
+    if not records:
+        records=[dict(path=primary.get('path','src/'+book['repo'].split('/')[-1]),url=primary['url'])]
+    results=[];errors=[]
+    for record in records:
+        target=directory/record['path'];url=record['url'];result=dict(record)
+        try:
+            if not target.resolve().is_relative_to((directory/'src').resolve()):
+                raise ValueError('Source checkout must be inside src/: '+str(target))
+            if not (target/'.git').exists():
+                if target.exists() and any(target.iterdir()):
+                    raise ValueError('Nonempty source directory left untouched: '+str(target))
+                with tempfile.TemporaryDirectory(prefix='.src-clone-',dir=directory) as staging:
+                    checkout=Path(staging)/'checkout'
+                    args=['git','clone','--depth','1','--filter=blob:none','--no-checkout']
+                    if record.get('branch'):args+=['--branch',record['branch']]
+                    subprocess.run(args+[url,str(checkout)],check=True,capture_output=True,text=True,timeout=600,
+                                   env={**os.environ,'GIT_TERMINAL_PROMPT':'0'})
+                    commit=record.get('commit')
+                    current=subprocess.check_output(['git','-C',str(checkout),'rev-parse','HEAD'],text=True).strip()
+                    if commit and commit!=current:
+                        subprocess.run(['git','-C',str(checkout),'fetch','--depth','1','origin',commit],check=True,capture_output=True,timeout=180)
+                        subprocess.run(['git','-C',str(checkout),'update-ref','HEAD',commit],check=True,capture_output=True)
+                    if record.get('sparse_patterns'):
+                        subprocess.run(['git','-C',str(checkout),'config','core.sparseCheckout','true'],check=True)
+                        subprocess.run(['git','-C',str(checkout),'config','core.sparseCheckoutCone','false'],check=True)
+                        (checkout/'.git/info/sparse-checkout').write_text(record['sparse_patterns'])
+                    subprocess.run(['git','-C',str(checkout),'read-tree','-mu','HEAD'],check=True,capture_output=True,timeout=300)
+                    if target.exists():target.rmdir()
+                    checkout.rename(target)
+            actual=subprocess.check_output(['git','-C',str(target),'remote','get-url','origin'],text=True).strip()
+            if actual.removesuffix('.git')!=url.removesuffix('.git'):
+                raise ValueError('Source origin mismatch: '+str(target))
+            result.update(status='cloned',commit=subprocess.check_output(['git','-C',str(target),'rev-parse','HEAD'],text=True).strip(),
+                          branch=subprocess.check_output(['git','-C',str(target),'branch','--show-current'],text=True).strip())
+            sparse=target/'.git/info/sparse-checkout'
+            if sparse.exists():result['sparse_patterns']=sparse.read_text()
+            result.pop('error',None)
+        except (ValueError,OSError,subprocess.SubprocessError) as error:
+            result.update(status='blocked',error=str(error));errors.append(str(error))
+        results.append(result)
+    write(directory/'sources/repositories.json',results)
+    write(directory/'source-state.json',primary)
+    if primary['status']!='cloned':errors.append(primary['error'])
+    if errors:raise ValueError('\n'.join(errors))
+    return primary
 
 
 class EnumaParser(HTMLParser):
@@ -534,6 +646,9 @@ def validate(corpus, require_ready=False, allow_partial=False):
 
 def export(book, corpus):
     """Validate the whole import before replacing any generated hierarchy."""
+    if book.get('language') == 'sa-Brah':
+        from editions import brahmi
+        corpus = brahmi(corpus)
     records = validate(corpus)
     directory = HERE / book['id']
     groups = {}
@@ -543,8 +658,9 @@ def export(book, corpus):
         groups.setdefault((row['division'], row['chapter']), [])
     with tempfile.TemporaryDirectory(prefix='.export-', dir=directory) as staging:
         staging = Path(staging)
-        for layer in ('ot', 'nt', 'tex'):
+        for layer in ('ot', 'nt', 'tex', 'ot-devanagari', 'volumes'):
             (staging / layer).mkdir()
+        chapters = []
         for (division, chapter), rows in sorted(groups.items()):
             rows.sort(key=lambda r: span(r['unit']))
             label = book['title'] + ' ' + chapter
@@ -560,14 +676,57 @@ def export(book, corpus):
             # Only a whole explicitly aligned chapter becomes TeX.
             if rows and all(r.get('nt') and r.get('alignment') for r in rows):
                 text = '% Generated from corpus.json; edit data there, then make normalize.\n'
-                text += f'\\Chapter{{{tex(chapter)}}}\n\n'
+                chapter_ref = chapter if len({r['division'] for r in records}) == 1 else division[:2] + '.' + chapter
+                text += f'\\Chapter{{{tex(chapter_ref)}}}\n\n'
                 for row in rows:
-                    original = '\n'.join('\\oP{' + tex(line) + '}' for line in row.get('ot_lines', [row['ot']]))
-                    text += '\\Verse{' + tex(row['unit']) + '}\n{' + original + '}\n{\\eP{' + tex(row['nt']) + '}}\n{}\n\n'
+                    face = brahmi_tex if book.get('language') == 'sa-Brah' else tex
+                    original = '\n'.join('\\oP{' + face(line) + '}' for line in row.get('ot_lines', [row['ot']]))
+                    if row.get('cuneiform'):
+                        original = '\\oP{\\cuneiform{' + tex(row['cuneiform']) + '}}\n' + original
+                    english = '\n'.join('\\eP{' + tex(line) + '}' for line in row.get('nt_lines', [row['nt']]))
+                    note = '\\cP{' + tex(row['commentary']) + '}' if row.get('commentary') else ''
+                    text += '\\Verse{' + tex(row.get('label', row['unit'])) + '}\n{' + original + '}\n{' + english + '}\n{' + note + '}\n\n'
                 write(staging / 'tex' / division / (chapter + '.tex'), text)
+                chapters.append(dict(division=division, chapter=chapter, path=f'tex/{division}/{chapter}.tex',
+                    characters=sum(len(r['ot']) + len(r['nt']) + len(r.get('cuneiform', '')) for r in rows), units=len(rows)))
+            devanagari = ''.join(f"{label}:{r['unit']}\t{r['ot_devanagari']}\n" for r in rows if r.get('ot_devanagari'))
+            if devanagari:
+                write(staging / 'ot-devanagari' / division / (chapter + '.md'), devanagari)
         inputs = ''.join('\\input{' + str(p.relative_to(staging)) + '}\n'
                          for p in sorted((staging / 'tex').rglob('*.tex')))
         write(staging / 'content.tex', inputs or '% No chapters with verified bilingual alignment yet.\n')
+        # Volume boundaries always fall between source chapters. A fixed input
+        # budget keeps plans deterministic; actual page limits are checked again
+        # after typesetting. All providers use the identical volume content.
+        total = sum(c['characters'] for c in chapters)
+        count = min(len(chapters), max(1,math.ceil(total/book.get('volume_characters',700000))))
+        cumulative = [0]
+        for chapter in chapters:
+            cumulative.append(cumulative[-1]+chapter['characters'])
+        cuts = [0]
+        for number in range(1,count):
+            choices = range(cuts[-1]+1,len(chapters)-(count-number)+1)
+            cuts.append(min(choices,key=lambda i:abs(cumulative[i]-total*number/count)))
+        cuts.append(len(chapters))
+        volumes = [chapters[a:b] for a,b in zip(cuts,cuts[1:]) if a<b]
+        volume_plan = []
+        for number, contents in enumerate(volumes, 1):
+            path = f'volumes/{number:02}.tex'
+            write(staging / path, ''.join('\\input{' + c['path'] + '}\n' for c in contents))
+            volume_plan.append(dict(number=number, content=path, chapters=contents,
+                title=('Volume ' + str(number)) if len(volumes) > 1 else ''))
+        write(staging / 'volumes.json', volume_plan)
+        import io
+        review = io.StringIO()
+        fields = ('division','chapter','unit','label','alignment','alignment_score','source_segments','translation_segments','original_excerpt','english_excerpt','review_notes')
+        table = csv.DictWriter(review,fieldnames=fields)
+        table.writeheader()
+        for row in records:
+            if row.get('boundary_review') or 'English translation absent at this source line' in (row.get('nt') or ''):
+                entry = {key:row.get(key,'') for key in fields}
+                entry.update(original_excerpt=row['ot'][:180],english_excerpt=(row.get('nt') or '')[:220])
+                table.writerow(entry)
+        write(staging / 'alignment-review.csv', review.getvalue())
         # Check the expected layout before any changes. Do not overwrite hand edits.
         previous = read_json(directory / 'generated.json', {})
         for relative, checksum in previous.items():
@@ -602,6 +761,9 @@ def export(book, corpus):
 
 def acquire_local(book):
     directory = HERE / book['id']
+    from editions import available, acquire
+    if available(book):
+        return acquire(book)
     if book['slug'] == 'gilgamesh':
         return gilgamesh(book, directory / 'sources/gilgamesh-rendered.md')
     if book['slug'] == 'dream-of-the-red-chamber':
@@ -613,15 +775,15 @@ def acquire_local(book):
         prefix = book['cts']
         paths = [directory / 'sources' / (prefix + '.' + edition + '.xml') for edition in ('perseus-grc2', 'perseus-eng3')]
         if not all(p.exists() for p in paths):
-            base = directory / 'src/data/tlg0012' / prefix.split('.')[1]
+            base = directory / 'src/canonical-greekLit/data/tlg0012' / prefix.split('.')[1]
             paths = [base / (prefix + '.' + edition + '.xml') for edition in ('perseus-grc2', 'perseus-eng3')]
         return greek(book, *paths)
     choices = {
-        'enuma-elish': ('enuma', ['src/src/enuma-elish.html', 'sources/enuma-elish.html']),
+        'enuma-elish': ('enuma', ['src/cuneiform-text-corpus/src/enuma-elish.html', 'sources/enuma-elish.html']),
         'i-ching': ('iching_complete', ['sources/i-ching-chinese.txt']),
         'beowulf': ('beowulf', ['sources/beowulf-klaeber.md']),
-        'bhagavad-gita': ('gita', ['src/data/processed/bhagavad_gita_complete.json',
-            'src/data/processed/bhagavad_gita_clean.json', 'sources/bhagavad_gita.projection.json']),
+        'bhagavad-gita': ('gita', ['sources/bhagavad_gita_complete.json', 'src/BhagavadGita-Dataset/data/processed/bhagavad_gita_complete.json',
+            'src/BhagavadGita-Dataset/data/processed/bhagavad_gita_clean.json', 'sources/bhagavad_gita.projection.json']),
     }
     if book['slug'] not in choices:
         raise ValueError('This source needs edition-specific extraction/concordance; see README.md. Import reviewed records with --corpus FILE')
@@ -657,33 +819,41 @@ def readme(book):
     source = read_json(directory / 'source-state.json', {})
     corpus = read_json(directory / 'corpus.json', {})
     text = '# ' + book['title'] + '\n\n'
-    text += '- 🟢 Book directory, `src/`, `ot/`, `nt/`, `tex/`, `pub/`, and `ebook/` created.\n'
-    text += f"- {'🟢' if summary['clone'] == 'cloned' else '🔴' if summary['clone'] == 'blocked' else '⚪'} Source clone: [{book['repo']}](https://github.com/{book['repo']}). "
-    error = source.get('error', 'Not attempted.')
-    if 'Could not resolve host: github.com' in error:
-        error = 'Shell network cannot resolve github.com.'
-    text += ('Commit `' + source['commit'] + '`.\n') if source.get('commit') else (clean(error) + ' Retry `make fetch`; browser snapshots in `sources/` are not Git clones.\n')
-    text += '- 🟢 Indexing model recorded: ' + book['structure'] + '.\n'
-    if summary['units']:
-        text += f"- 🟢 OT normalized: {summary['units']} source units in {summary['chapters']} chapter/section files. {corpus.get('note', '')}\n"
-        text += f"- {'🟢' if summary['paired'] or summary['english_chapters'] else '⚪'} NT: {summary['paired']} explicitly paired source units; {summary['english_chapters']} independently indexed chapter files. " + book['english']['translator'] + '.\n'
-        text += f"- {'🟢' if summary['paired'] else '⚪'} TeX: " + ('paired chapters generated with `\u005cVerse` blocks.\n' if summary['paired'] else 'deferred until English is aligned; no guessed pairs generated.\n')
-    elif summary['english_chapters']:
-        text += '- ⚪ OT: original-language witness not acquired.\n'
-        text += f"- 🟢 NT: {summary['english_chapters']} independently indexed tablet/chapter files. {corpus.get('note', '')}\n"
-        text += '- ⚪ Aligned TeX: deferred until original text and a concordance are available.\n'
-    else:
-        text += '- ⚪ OT extraction, NT acquisition, and aligned TeX: pending source acquisition and edition review.\n'
-    text += '- 🟢 Simplified `master.tex`, `Makefile`, and simple LD `cover.tex` configured.\n'
-    text += '- 🟢 KDP/Lulu paperback, hardcover, and EPUB targets configured; complete-work builds require validated text.\n'
-    text += '- ⚪ PDF/cover/EPUB builds and visual/publisher review: not run (standing instruction: do not build books).\n'
-    text += '- ⚪ Publication readiness: proofing, source/translation attribution, and platform review remain. No release files are claimed.\n\n'
-    text += ''.join('- 🔴 ' + issue + '\n' for issue in book.get('blockers', []))
-    text += '\n'.join('- ' + n for n in book['notes']) + '\n\n'
-    text += 'English lead: [' + book['english']['translator'] + '](' + book['english']['url'] + ').\n\n'
-    text += 'From this directory: `make fetch`, `make import`, `make validate`, `make plan`. '
-    text += 'See [the shared guide](../README.md). '
-    text += '`make pdf`, `make kdp`, `make lulu`, and `make ebook` build only when explicitly requested.\n'
+    text += '- 🟢 Edition directories, shared PDF/EPUB/print tools, front cover and publication wraps configured.\n'
+    text += f"- {'🟢' if summary['clone']=='cloned' else '🔴'} Requested repository: [{book['repo']}](https://github.com/{book['repo']}) in `src/{book['repo'].split('/')[-1]}`. "
+    text += ('Commit `' + source['commit'] + '`.\n') if source.get('commit') else clean(source.get('error','Acquisition pending')) + '.\n'
+    repositories=read_json(directory/'sources/repositories.json',[])
+    for repo in repositories:
+        if repo['url'].removesuffix('.git') != 'https://github.com/'+book['repo']:
+            text += (f"- 🟢 Additional source: `{repo['path']}`, commit `{repo['commit']}`.\n" if repo.get('status','cloned')=='cloned'
+                     else f"- 🔴 Additional source: `{repo['path']}`: {clean(repo.get('error','not acquired'))}. Retry `make fetch`.\n")
+    text += '- 🟢 Structure: ' + book['structure'] + '.\n'
+    text += f"- {'🟢' if summary['units'] else '⚪'} Text: {summary['units']:,} source units, {summary['paired']:,} paired units, {summary['chapters']:,} chapters/sections.\n"
+    if corpus.get('note'):text += '- 🟢 Import: ' + corpus['note'] + '\n'
+    if corpus.get('script_note'):text += '- 🟢 Script: ' + corpus['script_note'] + ' Unmapped source marks retain a Devanagari fallback glyph.\n'
+    volumes=read_json(directory/'volumes.json',[])
+    if volumes:text += f"- 🟢 TeX: `\\Verse` blocks; {len(volumes)} deterministic print volume(s), split only between chapters; see `volumes.json`.\n"
+    report=read_json(directory/'build-report.json',{})
+    current=bool(report and (directory/'corpus.json').exists() and report.get('edition_sha256')==edition_identity(book))
+    stages=report.get('stages',{}) if current else {}
+    for names,description in [(['pdf','pdf-bw'],'Reading PDFs'),(['ebook','ebook-bw'],'EPUBs (EPUBCheck)'),(['kdp','kdp-hardcover','kdp-bw','kdp-hardcover-bw'],'KDP paperback and hardcover, color and monochrome'),(['lulu','lulu-hardcover','lulu-bw','lulu-hardcover-bw'],'Lulu paperback and hardcover, color and monochrome')]:
+        passed=[name for name in names if stages.get(name,{}).get('status')=='passed']
+        failed=[name for name in names if stages.get(name,{}).get('status')=='failed']
+        mark='🟢' if len(passed)==len(names) else '🔴' if failed else '⚪'
+        text += f"- {mark} {description}: {len(passed)}/{len(names)} validated build targets.\n"
+        for name in failed:text += '- 🔴 `' + name + '`: ' + clean(stages[name]['error']) + ' Retry after correcting the reported input or layout issue.\n'
+    if not current and report:text += '- ⚪ Earlier artifacts exist; source normalization changed, so rebuild before using them.\n'
+    draft=sum(bool(r.get('boundary_review')) for r in corpus.get('records',[]))
+    if draft:text += f"- ⚪ Editorial review: {draft:,} draft passage boundaries. Similarity scores are diagnostics, not measured accuracy. See `alignment-review.csv`.\n"
+    if book['slug'] in ('ramayana','mahabharata','dream-of-the-red-chamber'):text += '- ⚪ OCR and the upstream passage alignment need human proofreading; draft status does not omit the work.\n'
+    if book['civilization']=='babylon':
+        signs=sum(bool(r.get('cuneiform')) for r in corpus.get('records',[]))
+        missing=sum('English translation absent at this source line' in r.get('nt','') for r in corpus.get('records',[]))
+        text += f"- {'🟢' if signs else '⚪'} Cuneiform: {signs:,} manuscript-backed sign renderings; normalized Akkadian and source damage marks remain alongside them.\n"
+        if missing:text += f'- ⚪ {missing} source lines have no English in eBL; they carry an explicit gap notice. No translation was invented.\n'
+    text += '- ⚪ Final visual proof, translation/boundary corrections, and comparison with the publisher’s current cover template remain editorial release work. Local build validation does not upload anything.\n\n'
+    text += 'English: [' + book['english']['translator'] + '](' + book['english']['url'] + ').\n\n'
+    text += 'From this directory: `make suite` builds the whole draft package; `make pdf`, `make ebook`, `make kdp`, `make lulu`, `make kdp-hardcover`, and `make lulu-hardcover` build individual formats. Append `-bw` for monochrome. `make` alone shows help. See [the shared guide](../README.md).\n'
     begin, end = '<!-- logos:status:start -->', '<!-- logos:status:end -->'
     report = begin + '\n' + text.rstrip() + '\n' + end
     path = directory / 'README.md'
