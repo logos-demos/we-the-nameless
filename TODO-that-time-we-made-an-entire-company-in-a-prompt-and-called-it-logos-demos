@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+
+lord --verbose << "EOF"
+For each of the following girhub repos...
+
+    - Babylon: [The Epic of Gilgamesh](https://github.com/lurnake/world-myth-archive), [Enuma Elish](https://github.com/Communio-Templorum/cuneiform-text-corpus) (Babylonian Cuneiform OT)
+    - China: [I Ching](https://github.com/gujilab/chinese-classical-corpus), [Art of War](https://github.com/3D3Q3/chtext), [Dream of the Red Chamber](https://github.com/JasonWade001/chtxt). (文言文 OT)
+    - India: [Bhagavad Gita](https://github.com/Tanmaisutrave/BhagavadGita-Dataset), [Ramayana](https://github.com/cltk/sanskrit_text_sacred_texts), [Mahabharata](https://github.com/cltk/sanskrit_text_sacred_texts). (Brahmi Sanskrit OT)
+    - Greece: [The Iliad](https://github.com/PerseusDL/canonical-greekLit), [The Odyssey](https://github.com/PerseusDL/canonical-greekLit) (Greek OT)
+    - Rome: [The Aeneid](https://github.com/ilaydabdogan/ancient-wisdom-atlas/blob/main/texts/public-domain/roman/project-gutenberg/aeneid-latin-vergil.md). (Latin OT, John Dryden NT)
+    - England: [Beowulf](https://github.com/old-english-learner-texts/old-english-texts). (Anglo Saxon OT, Tolkien NT)
+
+... do the following, inside the new empty directory called ./logos in the repo root:
+
+1. make a subdirectory for the civilization and book in question (e.g., china-i-ching, babylon-gilgamesh, etc). We'll call these the 'book' directories.
+   in the root of each book directory, add a README.md. As exceptional situations arise in compiling the individual books and their translations,
+   we'll put those exceptions in each $book/README.md as a reminder to future humans and agents of the status of the $book in question.
+2. clone each github repo into a subdirectory of the corresponding book directory called src, e.g., babylon-gilgamesh/src should be the world-myth-archive one.
+3. make a similar set of dirs that are siblings of the $book/src dirs in the directory hierarchy, called  $book/ot. for each repo in each $book/src dir:
+    3a. find the location in that repo of the original text of each book, if it exists. if the repo is a scraper or needs to be run, run it.
+        if any problems arise that prevent you from getting the original text, document them in $book/README.md
+    3b. after identifying the location and format of the original text of each book, turn it into a set of files inside $book/ot, indexed if the book in question
+        is already indexed into (e.g.) chapters and verses like the hebrew bible is, or split up in whatever way you think is most logical if it is not yet
+        indexed in any easy way. our eventual goal is to turn each book into a set of \Verse{} blocks like the ones you see in [01][0-9]-*/*.tex in this repo.
+        However, if that's too hard for a given book at this time (e.g., possibly Dream of the Red Chamber), then we can defer the problem of splitting the
+        original text and its english translation into matching verses that correspond exactly with no errors. For now, take item 3b of your tasks to be
+        to make a $book/ot directory for each of the above books, modeled after the hierarchy you see in ./heb/ of the repo root, with files like heb/01-genesis/01.md
+        if the book is already split into books, chapters, verses, etc. Try to standardize the $book/ot hierarchy formats and file formats if you can do so without
+        doing violence to a given book and without risking ending up with original text verses whose corresponding english we're not sure of.
+        if any problems arise that prevent you from organizing the original text into a $book/ot hierarchy, document them in $book/README.md.
+        also document whether the book is split into (a) books, (b) chapters, (c) verses, or any subset of these. be brief and not verbose
+        but give enough info that a future human or agent can know how far the pipeline got on that $book before hitting a blocker.
+    3c. search the $book/src repo for an english translation of the original text if you can find one. if you can't find one,
+        check online elsewhere, searching other github repos if needed. if you can find the english, then store it in a matching directory
+        hierarchy in $book/nt (i.e., one that matches $book/ot in its subdirs and files to the extent you can confidently do that without
+        guesses you're unsure of). in each case, document the situation w.r.t. the english translation and the state of $book/nt in $book/README.md.
+4. if you were able to get far enough in the process that you have a reasonably decent $book/{ot,nt} split into verses (if the book was already
+   split into verses by the github repo or by some standard system like the hebrew bible is) or split into sentences (by you in steps 3b and 3c
+   if there's no standard indexing of the book into verses and if the sentenve boundaries are predictable and consistent enough in both the
+   ot and nt that you can know with reasonable (say, 80-90%) confidence that the english of each verse corresponds to the original text of that same verse:
+   ... ok so we're still inside a conditional clause, so to recap... IF (you can get a book to the state of (a) ot (b) nt (c) paired verse or sentence pairs
+   for each verse or sentence, THEN (do this) create a third hierarchy called $book/tex modelled after [01][0-9]-*/*.tex (e.g., 01-genesis, etc) in
+   the repo root. Make each subdir of $book/tex be something like a "book" if the $book in question has subdivisions into 'books' like the heb. bible does,
+   make it have files called 01.tex, 02.tex, or whatever the "chapter equivalent" is for that book (e.g., tablet XIII? -> 13.tex). Inside the chapter-ish
+   .tex files, put the content of each chapter-ish into a set of short \Verse{} blocks like the ones you see in [01][0-9]-*/*.tex.
+5. Set up the tex project and make system:
+    5a. Take master.tex from the repo root, and write a much simplified version of that file inside each logos/$book/ directory.
+    5b. Take Makefile from the repo root, and write a much simplified version of that file inside each logos/$book/ directory.
+    5c. Take Makefile from the repo root, and write a much simplified top-level Makefile inside ./logos that has make targets for each book.
+        Add abbreviation make targets like 'make gilgamesh' and 'make babylon' that build (e.g.) babylon-gilgamesh/tex/* into babylon-gilgamesh/master.pdf
+        as well as fully spelled out make targets matching the full subdir names, e.g. 'make babylon-gilgamesh', 'make china-art-of-war', etc.
+6. Make a cover.tex file for each book, modelled after the 'simple' cover of the dark mode "We The Nameless" project.
+   I want each book's cover to say (a) "Logos\nDemos" where the We The Nameless book cover says "We", Logos above Demos, both centered, same size,
+   same font as used for We on the cover of the main project in the repo root (b) The LD logo where We says "The Nameless". You can find this in ld-logo.tex.
+   Use the same width/height ratio that's used on the We The Nameless book spine, but make the LD logo on the cover bigger, decide on the size based on
+   what you think looks best. (c) The name of the book, e.g. "Gilgamesh", "The Art of War", "Ramayana", "Bhagavad Gita", "The Iliad", etc., where
+   "Genesis" is in the 01-genesis.pdf, see pub/ for tex that defines the positions of the bits for the We cover. These covers should be the same color
+   as in pub/'s simple cover, but for now we're not building pub/ style covers with book spines, we're just building the pdf covers. We'll get to the
+   pub/ style ones with book spines in a sec.
+7. Add a $book/pub directory to each book, and make targets modelled after the SIMPLE subset of pub targets in master.tex in the repo root,
+   e.g., 'make gilgamesh-kdp' should output cover files and internal content files to the logos/$book/pub directory for $book = babylon-gilgamesh
+   that have basenames and output locations modelled after the names and places that the repo's top-level Makefile and build system put
+   the final pub files in for the main book: e.g., logos/$book/pub/kdp/gilgamesh-{cover,interior}-paperback-7x10-{original,vectorized}.pdf
+   for $book = babylon-gilgamesh. You get the idea. Replicate the existing publication make targets and pub/ output locations in micro form
+   for each $book that we'll end up with in ./logos.
+8. Same for ebook/. Add make targets to each $book's Makefile (and let them be accessible from the top level ./logos Makefile) that will build
+   a kindle style ebook in the same way that 'make genesis-ebook' currently does when it builds and outputs a .epub file in the ./ebook directory.
+   Replicate the existing ebook make targets and ebook/ output locations in micro form for each $book that we'll end up with in ./logos.
+9. Final reminder: The overall goal is that for each book mentioned at the top of this prompt, we want a subdir of ./logos that contains
+   effectively a miniature version of the entire ot text in ./heb, nt text in ./eng, tex subdirs and files in [01][0-9]-*/*.tex (but in "$book/tex" for the $books),
+   a Makefile and master.tex for each book, 'make $book-kdp' and 'make $book-lulu' publication make targets for each book that output to logos/$book/pub/,
+   and make ebook make targets like 'make $book-ebook' that output to logos/$book/ebook.
+10. Document in each $book's README.md each step that completed successfully, with a '- 🟢 Blah blah' line for stuff that worked (md bullet plut green circle),
+    a 🔴 line for ones that failed with the reason why they failed and a suggestion of how to maybe fix eventually, and a ⚪ line for things that still need to be
+    done but neither failed nor succeeded, e.g., because they're after where we failed and we didn't get to them yet.
+
+Do all that, and work on it until the ./logos directory is essentially an entire company waiting to happen, possibly with a few minor todos left over for the
+more obscure and less central books, but more or less with buildable beautiful versions of the 'super-classics' of the above culture that are ready to be
+published as paperbakc, hardcover, or ebook on self-publishing platforms or on our own platform which we will soon build in "Fulfillment By Merchant"
+mode so we can get the profits instead of Amazon. Don't worry about whether the English translations are copyrighted yet, we'll use whatever we have as
+scaffolding, and build our own Friedman-style simple-but-correct translations for english and other languages using AI tools later on. For now,
+let's just build all of the above, and work until we're incredibly proud of the robustness, non-fragility, and consistency of the infrastructure,
+and stop when it's clear we've got a what's more or less an entire serious viable company in the logos subdirectory.
+
+You've been doing great so far. Work on this hard and with full focus. You'll do great. Make us proud. <3
+EOF
