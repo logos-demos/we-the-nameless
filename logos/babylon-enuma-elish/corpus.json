@@ -1,0 +1,1302 @@
+{
+  "schema": 1,
+  "book": "babylon-enuma-elish",
+  "complete": false,
+  "note": "Tablets present: 01.",
+  "sources": [
+    {
+      "path": "sources/enuma-elish.html",
+      "sha256": "be69e2f92f846b5388fc722d081f46293e9849230f991e8f7bf6803c0793f1bf"
+    }
+  ],
+  "records": [
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "1",
+      "ot": "e-nu-ma e-lish la na-bu-u sha-ma-mu",
+      "nt": "When the heaven above was not named,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "2",
+      "ot": "shap-lish am-ma-tum shu-ma la zak-rat",
+      "nt": "the earth below was not called by name,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "3",
+      "ot": "apsu-um-ma rish-tu-u za-ru-shu-un",
+      "nt": "but Apsu, the primeval, their progenitor,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "4",
+      "ot": "mu-um-mu ti-amat mu-al-li-da-at gim-ri-shu-un",
+      "nt": "Mummu and Tiamat, who bore all of them,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "5",
+      "ot": "me-shu-nu ish-te-nish i-hi-ku-ma",
+      "nt": "their waters as one they mingled:",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "6",
+      "ot": "gi-pa-ra la ki-is-su-ru su-sa-a la she-i-u",
+      "nt": "when reeds were not yet matted together, marshes had not yet appeared,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "7",
+      "ot": "e-nu-ma ilani la shu-pu-u ma-na-ma",
+      "nt": "when the gods had not yet been fashioned, not one,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "8",
+      "ot": "shu-ma la zuk-ku-ru shi-ma-ta la shi-i-mu",
+      "nt": "none was called by name, destinies were not fixed:",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "9",
+      "ot": "ib-ba-nu-ma ilani ki-rib-shu-un",
+      "nt": "then the gods were created in their midst.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "10",
+      "ot": "ilu lah-mu ilat la-ha-mu ush-ta-pu-u shu-mi iz-zak-ru",
+      "nt": "Lahmu and Lahamu were fashioned, were called by name;",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "11",
+      "ot": "a-di-i ir-bu-u i-shi-hu",
+      "nt": "as they grew they became mighty.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "12",
+      "ot": "an-shar ilu ki-shar ib-ba-nu-u e-li-shu-nu at-ru",
+      "nt": "Anshar and Kishar were created-they were now more than they.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "13",
+      "ot": "ur-ri-ku ume us-si-pu shanate",
+      "nt": "Long were the days; years were added thereto:",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "14",
+      "ot": "ilu a-nu-um a-pil-shu-nu sha-nin abe-shu",
+      "nt": "Anu, their son, rival of his fathers-",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "15",
+      "ot": "an-shar ilu a-nu-um bu-uk-ra-shu u-mash-shil-ma",
+      "nt": "Anshar made Anu, his first-born, their equal.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "16",
+      "ot": "u ilu a-nu-um tam-shi-la-shu u-lid ilu nu-dim-mud",
+      "nt": "Then Anu begat Nudimmud in his own image.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "17",
+      "ot": "ilu nu-dim-mud sha abe-shu sha-lit-shu-nu shu-u",
+      "nt": "Nudimmud became master of his fathers;",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "18",
+      "ot": "pal-ka uz-ni ha-sis e-mu-kan pu-uk-ku-ul",
+      "nt": "keen open-eared, thoughtful, mighty in strength,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "19",
+      "ot": "gu-ush-shur ma-i-dish a-na a-lit abi-shu an-shar",
+      "nt": "stronger, by far, than his begetter, his father Anshar:",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "20",
+      "ot": "la i-shi sha-nin ina ilani at-he-e-shu",
+      "nt": "he had no equal among the gods, his brothers.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "21",
+      "ot": "in-nin-du-ma at-hu-u ilani ni",
+      "nt": "So came into being the brothers, the gods.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "22",
+      "ot": "e-shu-u ti-amat kishat na-sir-shu-nu ish-tab-bu",
+      "nt": "They perturbed Tiamat, they overpowered all of their guards,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "23",
+      "ot": "da-al-hu-nim-ma sha ti-amat kar-as-sa",
+      "nt": "They troubled the thoughts of Tiamat,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "24",
+      "ot": "i-na shu-i-a-ru shu-du-ru ki-rib an-duru-na",
+      "nt": "With singing in the midst of Anduruna.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "25",
+      "ot": "la na-shi-ir apsu-u ri-gim-shu-un",
+      "nt": "Apsu could not diminish their uproar,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "26",
+      "ot": "u ti-amat shu-ka-am-mu-ma-at akkil",
+      "nt": "and Tiamat was distressed by their clamor;",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "27",
+      "ot": "im-tar-sa-am-ma ip-she-ta-shu-un e-li-sha",
+      "nt": "their deeds were obnoxious unto her,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "28",
+      "ot": "la ta-bat al-kat-su-nu shu-nu-ti i-ta-til-la",
+      "nt": "their way was not good, for they had become powerful.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "29",
+      "ot": "i-nu-shu apsu za-ri ilani ra-bi-u-tim",
+      "nt": "Then Apsu, the begetter of the great gods,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "30",
+      "ot": "is-si-ma ilu mu-um-mu suk-kal-la-shu i-zak-kar-shu",
+      "nt": "cried to Mummu, his messenger, saying unto him:",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "31",
+      "ot": "ilu mu-um-mu suk-kal-li mu-tib-ba ka-bit-ti-ia",
+      "nt": "“Mummu, my messenger, who rejoicest my soul,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "32",
+      "ot": "al-kam-ma si-ri-ish ti-amat i ni-il-lik",
+      "nt": "come, unto Tiamat let us go.”",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "33",
+      "ot": "il-li-ku-ma ku-ud-mi-ish ti-amat sak-pu",
+      "nt": "They went and before Tiamat they sat down.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "34",
+      "ot": "a-ma-ti im-tal-li-ku ash-shum ilani mare-shu-un",
+      "nt": "They consulted on a plan concerning the gods, their sons.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "35",
+      "ot": "apsu pa-a-shu i-pu-sham-ma izakkar-shi",
+      "nt": "Apsu opened his mouth, addressing her,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "36",
+      "ot": "a-na ti-amat el-li-tu-ma i-zak-kar a-ma-tum",
+      "nt": "to the shining Tiamat he spoke:",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "37",
+      "ot": "im-ra-as al-kat-su-nu e-li-ia",
+      "nt": "“Their way annoys me.”",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "38",
+      "ot": "ur-ra la shu-up-shu-ha-ak mu-shi la sa-al-la-ku",
+      "nt": "By day I am rested not, by night I sleep not.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "39",
+      "ot": "lu-ush-hal-lik-ma al-kat-su-nu lu-shap-pi-ih",
+      "nt": "I will destroy them and confound their ways.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "40",
+      "ot": "ku-u-lu lish-sha-kin-ma I ni-is-lal ni-i-nu",
+      "nt": "Let tranquillity reign, and let us sleep, even us.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "41",
+      "ot": "Ti-amat an-ni-ta i-na she-me-e-sha",
+      "nt": "When Tiamat heard this,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "42",
+      "ot": "i-zu-uz-ma il-ta-si e-li har-mi-sha",
+      "nt": "She raged crying out to her husband.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "43",
+      "ot": "mar-si-ish ug-gu-gat e-dish-shi-sha",
+      "nt": "In pain she raged, she alone.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "44",
+      "ot": "li-mut-ta it-ta-di a-na kar-shi-sha",
+      "nt": "She planned evil for herself:",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "45",
+      "ot": "mi-na-a ni-i-nu sha ni-ip-pu-sham nu-ush-hal-lak",
+      "nt": "How shall we destroy that which we have made?",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "46",
+      "ot": "al-kat-su-nu lu shum-ru-sa-ma i ni-ish-du-ud ta-bish",
+      "nt": "Let their way be made troublesome but let us travel happily.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "47",
+      "ot": "i-pu-ul-ma ilu Mu-um-mu Apsam i-ma-al-lik",
+      "nt": "Mummu replied giving counsel to Apsu.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "48",
+      "ot": "rag-gu u la ma-gi-ru mi-lik Mu-um-me-shu",
+      "nt": "Wicked and not favorable was the advice of his ‘ Mummu ‘.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "49",
+      "ot": "a-lik li-’-at al-ka-ta e-si-ta",
+      "nt": "Go, thou art able, even upon a gloomy way go,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "50",
+      "ot": "ur-rish lu shup-shu-hat mu-shish lu sal-la-at",
+      "nt": "Mayest thou have rest by day and by night mayest thou sleep.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "51",
+      "ot": "ish-me-shum-ma Apsu im-me-ru pa-nu-ush-shu",
+      "nt": "Apsu hearkened unto him and his countenance brightened,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "52",
+      "ot": "sha lim-ni-e-ti ik-pu-du a-na ilani ma-ri-e-shu",
+      "nt": "At the injuries which he planned against the gods his sons.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "53",
+      "ot": "ilu Mu-um-mu i-te-dir ki-shad-su",
+      "nt": "The neck of Mummu he embraced.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "54",
+      "ot": "ush-ba-am-ma bir-ka-a-shu u-na-sha-ku sha-a-shu",
+      "nt": "He lifted him upon his knees as he kissed him.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "55",
+      "ot": "mim-mu-u ik-pu-du pu-uh-ru-ush-shun",
+      "nt": "Whatsoever they planned in their assembly,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "56",
+      "ot": "a-na ilani bu-uk-ri-shu-nu ush-tan-nu-ni",
+      "nt": "Unto the gods their first-born they repeated.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "57",
+      "ot": "id-mu-nim-ma ilani i-dul-lu",
+      "nt": "The gods wept as they hastened.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "58",
+      "ot": "ku-lu is-ba-tu sa-ku-um-mi-is us-bu",
+      "nt": "Silence reigned and they sat whispering.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "59",
+      "ot": "shu-tur uz-ni it-pi-sha te-li-’-e Ea",
+      "nt": "The exceedingly wise, the clever in skill,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "60",
+      "ot": "ilu E-a ha-sis mi-im-ma-ma i-she-’a me-ki-shu-un",
+      "nt": "who knoweth all things, perceived their plan.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "61",
+      "ot": "ib-shim-ma us-rat ka-li u-kin-shu",
+      "nt": "He devised for himself a curse having power over all things and he made it sure.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "62",
+      "ot": "u-nak-kil-shu shu-tu-ru ta-a-shu el-lum",
+      "nt": "He made skillfully his pure incantation, surpassing all.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "63",
+      "ot": "im-ni-shum-ma ina me u-shab-shi",
+      "nt": "He recited it and caused it to be upon the waters.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "64",
+      "ot": "shit-tam ir-te-hi-shu sa-lil tu-ub-kit-tum",
+      "nt": "He bewitched him in sleep as he reposed in a cavern.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "65",
+      "ot": "u-sha-as-lil-ma Apsa-am ri-hi shit-tam",
+      "nt": "Apsu he caused to slumber, bewitching the sleep.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "66",
+      "ot": "ilu Mu-um-mu ut-la-tush da-la-bish ku-u-ru",
+      "nt": "Of Mummu whose manly parts frightfully he severed,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "67",
+      "ot": "ip-tur rik-si-shu ish-ta-hat a-ga-shu",
+      "nt": "He severed his sinews and tore off his crown.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "68",
+      "ot": "me-lam-me-shu it-ba-la shu-u u-ta-di-ik",
+      "nt": "His splendor he took from him, and he was dishonored.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "69",
+      "ot": "ik-me-shu-ma Apsa-am i-na-ra-ash-shu",
+      "nt": "Then he bound Apsu and slew him.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "70",
+      "ot": "ilu Mu-um-mu i-ta-sir eli-shu ip-tar-ka",
+      "nt": "Mummu he tied and his skull he crushed.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "71",
+      "ot": "u-kin-ma eli Apsi shu-bat-su",
+      "nt": "He fixed upon Apsu his dwelling.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "72",
+      "ot": "ilu Mu-um-mu it-ta-mah u-dan sir-rit-su",
+      "nt": "Mummu he seized and strengthened his bands.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "73",
+      "ot": "ul-tu lim-ni-e-shu ik-mu-u i-sa-a-du",
+      "nt": "After he had bound his enemies and had slain them,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "74",
+      "ot": "ilu E-a ush-ziz-zu ir-nit-ta-shu eli ga-ri-shu",
+      "nt": "And he, Ea, had established his victory over his foes,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "75",
+      "ot": "kir-bish kum-mi-shu shup-shu-hi-ish i-nu-uh-hu",
+      "nt": "And in his chamber he had become composed as one who is soothed,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "76",
+      "ot": "im-bi-shum-ma Apsam u-ad-du-u esh-ri-e-ti",
+      "nt": "He named it Apsu and they determined the holy places.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "77",
+      "ot": "ash-ru-ush-shu ge-pir-ra-shu u-shar-shid-ma",
+      "nt": "Therein he caused to be founded his secret chamber.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "78",
+      "ot": "ilu Lah-mu ilat La-ha-mu hi-ra-tush ina rab-ba-a-te ush-bu",
+      "nt": "Lahmu and Lahamu his wife abode therein in majesty.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "79",
+      "ot": "ina ki-is-si shimati at-ma-an usurati",
+      "nt": "In the shrine of fates, the dwelling of concepts,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "80",
+      "ot": "li-’-u li-’-u-ti abkal ilani ilu ush-tar-hi",
+      "nt": "The wisest of the wise ones, the adviser of the gods, a god, was engendered.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "81",
+      "ot": "ina ki-rib Apsi ib-ba-ni ilu Ashur",
+      "nt": "In the midst of the nether sea was born Ashur.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "82",
+      "ot": "ina ki-rib elli Apsi ib-ba-ni ilu Ashur",
+      "nt": "In the midst of the pure nether sea was born Ashur.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "83",
+      "ot": "ib-ni-shu-ma ilu Lah-mu a-ba-shu",
+      "nt": "Lahmu his father begat him,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "84",
+      "ot": "ilat La-ha-mu umma-shu har-sha-as-shu",
+      "nt": "Lahamu his mother was his bearer.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "85",
+      "ot": "i-ti-nik-ma sir-rit Ishtarati",
+      "nt": "He sucked at the breasts of goddesses.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "86",
+      "ot": "ta-ri-tu it-tar-ru-shu pul-ha-a-ta ush-ma-al-li",
+      "nt": "A nurse tended him and filled him with terribleness.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "87",
+      "ot": "sham-hat nab-nit-su sa-ri-ir ni-shi e-ni-shu",
+      "nt": "Enticing was his form, the gaze of his eye was brilliant.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "88",
+      "ot": "ut-tu-lat si-ta-shu mu-shir ul-tu ul-la",
+      "nt": "Virile became his growth, he was given to procreation from the beginning.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "89",
+      "ot": "i-mur-shu-ma ilu Lah-mu ba-nu-u abi-shu",
+      "nt": "Lahmu, the begetter, his father beheld him.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "90",
+      "ot": "i-rish im-mir lib-ba-shu hi-du-ta im-la",
+      "nt": "His heart rejoiced and was glad ; he was filled with joy.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "91",
+      "ot": "ush-te-is-bi-shum-ma shu-un-na-at ili us-si-ip-shu",
+      "nt": "He perfected him and double godhead he added unto him.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "92",
+      "ot": "shu-ush-ku ma-’dish eli-shu-nu a-tar mim-mu-ma",
+      "nt": "He was made exceedingly tall and he surpassed them somewhat.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "93",
+      "ot": "la lam-da-ma nu-uk-ku-la mi-na-tu-shu",
+      "nt": "Not comprehended were his measurements, and they were skillfully made.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "94",
+      "ot": "ha-sa-si-ish la na-ta-a a-ma-rish pa-ash-ka",
+      "nt": "They were not suited to be understood, and were oppressive to behold.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "95",
+      "ot": "ir-ba ena-shu ir-ba uzna-shu",
+      "nt": "Four were his eyes, four were his ears.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "96",
+      "ot": "shap-ta-shu ina shu-ta-bu-li ilu Gibil it-tan-pah",
+      "nt": "When he moved his lips fire blazed forth.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "97",
+      "ot": "ir-bu-’u-ta-am ha-si-sa",
+      "nt": "Four ears grew large.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "98",
+      "ot": "u ena ki-ma shu-a-tu i-bar-ra-a gim-ri-e-ti",
+      "nt": "And the eyes behold all things, even as that one.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "99",
+      "ot": "ul-lu-u-ma ina ilani shu-tur la-a-an-shu",
+      "nt": "He was lifted up among the gods, surpassing all in form.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "100",
+      "ot": "mesh-ri-tu-shu shu-ut-tu-ha i-li-tam shu-tur",
+      "nt": "His limbs were made massive, and he was made to excel in height.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "101",
+      "ot": "ma-ri ilu Ea ma-ri ilat Damkina",
+      "nt": "Son of Enki son of Damkina",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "102",
+      "ot": "mari nig-gu-la shilig ina ilu",
+      "nt": "Son, majesty, majesty of the gods!",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "103",
+      "ot": "la-bish me-lam-me esh-rit ilani sha-kish it-bur",
+      "nt": "He was clothed in splendor of ten gods, powerful was he exceedingly.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "104",
+      "ot": "ia me-lim ash-me pa-har ugu-su",
+      "nt": "Five fearsome rays were clustered above him.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "106",
+      "ot": "e-ne sig dal-ha-mun ak im-hul shu tum",
+      "nt": "He fashioned dust and made the whirlwind carry it;",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "107",
+      "ot": "e-ne i-ri a-gi a-ga-am-ma i-dal-lah ilat Ti-amat",
+      "nt": "He made the flood-wave and stirred up Tiamat,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "108",
+      "ot": "ilat Ti-amat dalahu bal su-ku-du ud-ma gi-u-na",
+      "nt": "Tiamat was stirred up, and heaved restlessly day and night.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "109",
+      "ot": "ina ilani nu-kus-u gal tag-tag",
+      "nt": "The gods, unable to rest, had to suffer.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "110",
+      "ot": "su-nu shag nig-a-zig ina-ne-ne lipish-ma",
+      "nt": "They plotted evil in their hearts, and",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "111",
+      "ot": "su-nu gu de ilat Ti-amat ama-ne-ne dug",
+      "nt": "They addressed Tiamat their mother, saying,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "112",
+      "ot": "Apsa-am har-ma-ki i-na-ru-ma",
+      "nt": "Apsu thy husband they have slain.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "113",
+      "ot": "mar-si-ish tab-ba-ki-ma ka-li-ish tu-ush-ba",
+      "nt": "Bitterly she wept and she sat down as one wailing.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "114",
+      "ot": "e-nu dim ina limma im-hul",
+      "nt": "He has created the four, fearful winds",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "115",
+      "ot": "a-di nu-te-ru gi-mil-la-shu ul ni-sa-al-lal ni-i-ni",
+      "nt": "Until we shall have brought about his revenge, verily not shall we sleep.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "116",
+      "ot": "in-na-nu im-ma-has-su Ap-su-u har-ma-ki",
+      "nt": "And now although they have slain, Apsu thy husband",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "117",
+      "ot": "u ilu Mu-um-mu sha ik-ka-mu-u la e-dish ash-ba-a-ti",
+      "nt": "And Mummu, who has been bound, now alone sittest thou.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "118",
+      "ot": "ur-ru-hi-ish ta-du-ul-li",
+      "nt": "Quickly hasten thou.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "119",
+      "ot": "nu-ta-ar gi-mil-la-shu-nu i ni-is-lal ni-i-ni",
+      "nt": "We will bring about their revenge and let us repose.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "120",
+      "ot": "tab-ku ma-’-ni hu-um-mu-ra e-na-tu-u-ni",
+      "nt": "Poured out are our bowels, dazed are our eyes.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "121",
+      "ot": "nu-ta-ar gi-mil-la-shu-nu i ni-is-lal ni-i-ni",
+      "nt": "We will bring about their revenge and let us repose.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "122",
+      "ot": "zig gu-gesh-kiri gi-mil-la-su-nu tir-ri",
+      "nt": "set up a battle cry and take vengeance for them.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "123",
+      "ot": "a-na za-ki-ku shu-uk-ki-shi",
+      "nt": "unto the whirlwind annihilate.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "124",
+      "ot": "ish-me-ma Ti-amat a-ma-tum i-lu el-lu",
+      "nt": "Tiamat heard the words of the bright god.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "125",
+      "ot": "lu ta-ad-di-nu i ni-pu-ush mush-ma-hu",
+      "nt": "verily give ye and let us make monsters.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "126",
+      "ot": "shu-tag-tag ilani ki-rib an-duru-na",
+      "nt": "disturb the gods in the midst of Anduruna,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "127",
+      "ot": "ni il sag shum ina ilani",
+      "nt": "shall draw nigh against the gods",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "128",
+      "ot": "im-ma az-ru-nim-ma i-du-ush Ti-amat ti-bi-u-ni",
+      "nt": "They cursed the day and went forth beside Tiamat.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "129",
+      "ot": "iz-zu kap-du la sa-ki-pu mu-sha u im-ma",
+      "nt": "They raged, they plotted, without resting day and night",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "130",
+      "ot": "na-shu-u tam-ha-ri na-zar-bu-bu la-ab-bu",
+      "nt": "They joined battle, they fumed, they raged.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "131",
+      "ot": "ukkin-na shit-ku-nu-ma i-ban-nu-u su-la-a-ti",
+      "nt": "They assembled forces making hostility.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "132",
+      "ot": "um-ma hu-bur pa-ti-ka-at ka-la-ma",
+      "nt": "Mother Hubur, the designer of all things,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "133",
+      "ot": "ush-rad-di kak-ku la mah-ru it-ta-lad mush-mahhe",
+      "nt": "added thereto weapons which are not withstood ; she gave birth to the monsters.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "134",
+      "ot": "zak-tu-ma shin-ni la pa-du-u at-ta-’a",
+      "nt": "Sharp of tooth, they spare not the fang.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "135",
+      "ot": "im-tu ki-ma da-mu zu-mur-shu-nu ush ma-al-la",
+      "nt": "With poison like blood she filled their bodies.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "136",
+      "ot": "ushumgalle na-ad-ru-tum pu-ul-ha-a-ti u-shal-bish-ma",
+      "nt": "Gruesome monsters she caused to be clothed with terror.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "137",
+      "ot": "me-lam-me ush-tash-sha-sha-a i-li-ish um-tash-shi-il",
+      "nt": "She caused them to bear dreadfulness, she made them like the gods.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "138",
+      "ot": "a-mir-shu-nu shar-ba-ba lish-har-mi-mu",
+      "nt": "Whosoever beholds them verily they ban him with terror.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "139",
+      "ot": "zu-mur-shu-nu lish-tah-hi-tam-ma la i-ni-’u i-rat-su-nu",
+      "nt": "Their bodies rear up and none restrain their breast.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "140",
+      "ot": "ush-ziz ba-ash-mu mushrushshu u ilu La-ha-mu",
+      "nt": "She established the Viper, the Raging-Serpent, and Lahamu,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "141",
+      "ot": "ugallum uridimmu u akrab-amelu girtablili",
+      "nt": "The Great-lion, the Gruesome Hound, the Scorpion-man,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "142",
+      "ot": "u-mi da-ap-ru-te kulilu u ku-sa-rik-ku",
+      "nt": "The destructive spirits of wrath, the Fish-man and the Fish-ram,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "143",
+      "ot": "na-shi kak-ku la pa-du-u la a-di-ru ta-ha-zi",
+      "nt": "Bearers of weapons that spare not, fearing not the battle.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "144",
+      "ot": "gap-sha te-ri-tu-sha la mah-ra shi-na-a-ma",
+      "nt": "Prodigious were her designs, not to be opposed are they.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "145",
+      "ot": "ap-pu-na-ma ish-ten esh-rit kima shu-a-ti ush-tab-shi",
+      "nt": "In all eleven were they and thus she brought them into being.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "146",
+      "ot": "i-na ilani bu-uk-ri-sha shu-ut ish-ku-nu-shi pu-uh-ri",
+      "nt": "Among the gods her first born who formed her assembly,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "147",
+      "ot": "u-sha-ash-ki ilu Kin-gu ina bi-ri-shu-nu sha-a-shu ush-rab-bi-ish",
+      "nt": "She exalted Kingu ; in their midst she magnified him.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "148",
+      "ot": "a-li-kut mah-ri pa-an um-ma-ni mu-’-ir-ru-tu pu-uh-ri",
+      "nt": "As for those who go before the host, as for those who direct the assembly,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "149",
+      "ot": "na-ash kakki ti-is-bu-tu te-bu-u a-na-an-ta",
+      "nt": "To undertake the bearing of arms, to advance to the attack,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "150",
+      "ot": "shu-ut tam-ha-ru ra-ab shik-ka-tu-tu",
+      "nt": "As to matters of battle, to be mighty in victory,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "151",
+      "ot": "ip-kid-ma ka-tush-shu u-she-shi-ba-ash-shu ina kar-ri",
+      "nt": "She entrusted to his hand, and she caused him to sit in sack-cloth, saying,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "152",
+      "ot": "a-di ta-a-ka ina puhur ilani u-sar-bi-ka",
+      "nt": "I have uttered thy spell ; in the assembly of the gods I have magnified thee.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "153",
+      "ot": "ma-li-kut ilani gim-ra-at-su-nu ka-tuk-ka ush mal-li",
+      "nt": "The dominion of the gods, all of them, I have put into thy hand.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "154",
+      "ot": "lu shur-ba-ta-ma ha-’-i-ri e-du-u at-ta",
+      "nt": "Verily thou hast been exalted, O my husband, thou alone.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "155",
+      "ot": "li-ir-tab-bu-u zik-ru-ka eli kali-shu-nu ilu A-nu-uk-ki",
+      "nt": "May thy names be greater than all of the names of the Anunnaki.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "156",
+      "ot": "id-din-shu-ma dupshimati i-rat-tush u-shat-mi-ih",
+      "nt": "She gave him the tablets of fate, she caused them to be fastened upon his breast, saying,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "157",
+      "ot": "ka-ta kibit-ka la in-nin-na-a li-kun si-it pi-ika",
+      "nt": "As for thee, thy command is not annulled ; the issue of thy mouth is sure.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "158",
+      "ot": "e-nin-na ilu Kin-gu shu-ush-ku li-ku-u ilu An-nu-ti",
+      "nt": "And now Kingu who had been exalted, who had received Anuship,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "159",
+      "ot": "ina ilani ma-ri-e-shu shi-ma-ta ish-ti-mu",
+      "nt": "Among the gods her sons fixed the destinies, saying,",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "160",
+      "ot": "ip-sha pi-ku-nu ilu Gibil li-ni-ih-ha",
+      "nt": "Open ye your mouths; verily it shall quench the fire-god.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "161",
+      "ot": "gashru ina kit-mu-ru ma-ag-sha-ru lish-rab-bi-ib",
+      "nt": "He who is strong in conflict may humiliate might.",
+      "alignment": "upstream-li"
+    },
+    {
+      "division": "01-enuma-elish",
+      "chapter": "01",
+      "unit": "162",
+      "ot": "u-kab-bit-ma Ti-a-ma-tum pi-ti-ik-shu",
+      "nt": "Tiamat strengthened her handiwork.",
+      "alignment": "upstream-li"
+    }
+  ]
+}

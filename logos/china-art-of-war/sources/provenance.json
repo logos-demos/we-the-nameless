@@ -1,0 +1,19 @@
+{
+  "captured_on": "2026-10-26",
+  "requested_repository": "https://github.com/3D3Q3/chtext",
+  "method": "Browser-mediated acquisition because shell GitHub DNS is blocked. Hashes identify captured files, not upstream Git commits; captures may normalize presentation and newlines.",
+  "files": [
+    {
+      "file": "art-of-war-chinese.txt",
+      "url": "https://www.gutenberg.org/cache/epub/23864/pg23864.txt",
+      "capture": "Complete browser text capture, 478 source lines",
+      "sha256": "cec9ccc9bd7be3c0488b02c92f6474647be94df54b47d50300ac826d85fa5488"
+    },
+    {
+      "file": "art-of-war-giles.txt",
+      "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+      "capture": "Complete browser text capture, 6914 source lines; commentary preserved",
+      "sha256": "d6a64f4ec4316e7d347bd1a7de93bd9d8b5b299b1a9a0bfe4919d2a6618fa9c2"
+    }
+  ]
+}

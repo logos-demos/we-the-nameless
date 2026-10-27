@@ -1,0 +1,13 @@
+{
+  "captured_on": "2026-10-26",
+  "requested_repository": "https://github.com/Communio-Templorum/cuneiform-text-corpus",
+  "method": "Browser-mediated acquisition because shell GitHub DNS is blocked. Hashes identify captured files, not upstream Git commits; captures may normalize presentation and newlines.",
+  "files": [
+    {
+      "file": "enuma-elish.html",
+      "url": "https://raw.githubusercontent.com/Communio-Templorum/cuneiform-text-corpus/master/src/enuma-elish.html",
+      "capture": "Complete browser text capture, 341 numbered source lines",
+      "sha256": "be69e2f92f846b5388fc722d081f46293e9849230f991e8f7bf6803c0793f1bf"
+    }
+  ]
+}

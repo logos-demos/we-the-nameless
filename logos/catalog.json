@@ -1,0 +1,268 @@
+[
+  {
+    "id": "babylon-gilgamesh",
+    "slug": "gilgamesh",
+    "title": "Gilgamesh",
+    "civilization": "babylon",
+    "repo": "lurnake/world-myth-archive",
+    "language": "akk",
+    "font": "FreeSerif",
+    "structure": "12 tablets; manuscript witnesses and line numbering vary",
+    "notes": [
+      "The requested archive supplies English retellings/translations, not an established Akkadian edition. Do not label its English as OT.",
+      "Find a cited Akkadian composite/witness edition and align tablets and lines before generating bilingual TeX."
+    ],
+    "english": {
+      "translator": "R. Campbell Thompson (1928)",
+      "url": "https://github.com/lurnake/world-myth-archive/blob/main/Corpus%20Forge/works/epic_of_gilgamish_full.md"
+    },
+    "blockers": [
+      "Akkadian/cuneiform OT is absent from the requested English archive. Obtain a cited composite or witness edition and tablet/column/line concordance."
+    ]
+  },
+  {
+    "id": "babylon-enuma-elish",
+    "slug": "enuma-elish",
+    "title": "Enuma Elish",
+    "civilization": "babylon",
+    "repo": "Communio-Templorum/cuneiform-text-corpus",
+    "language": "akk-Latn",
+    "font": "FreeSerif",
+    "structure": "7 tablets, numbered lines; requested repository contains only Tablet 1",
+    "notes": [
+      "src/enuma-elish.html pairs English and sign-name transliteration in each li. Preserve that explicit pairing.",
+      "Sign-name transliteration is retained. Reconstructing Unicode cuneiform is a separate, unverified step; it is not a manuscript facsimile."
+    ],
+    "english": {
+      "translator": "Attribution requires review of upstream sources",
+      "url": "https://github.com/Communio-Templorum/cuneiform-text-corpus/blob/master/src/enuma-elish.html"
+    },
+    "blockers": [
+      "Tablets 2–7 and verified cuneiform signs are absent from the supplied source file. Acquire the remaining tablet texts; the current paired edition is a transliteration fragment."
+    ]
+  },
+  {
+    "id": "china-i-ching",
+    "slug": "i-ching",
+    "title": "I Ching",
+    "civilization": "china",
+    "repo": "gujilab/chinese-classical-corpus",
+    "language": "zh-Hant",
+    "font": "Noto Serif CJK TC",
+    "structure": "64 hexagrams plus appendices; judgment, line statements and commentary",
+    "notes": [
+      "output/wujing/zhouyi.json contains merged and duplicate sections: the Kun record also contains hexagram 3. Source section IDs are not hexagram numbers.",
+      "Preserve source sections until judgment, six lines, and the Wings can be separated and matched to Legge without guessing.",
+      "Complete fallback OT is Gutenberg 25501: 64 hexagrams plus five appendix files. The defective 69-record repository projection remains in sources/ for audit."
+    ],
+    "english": {
+      "translator": "James Legge (candidate)",
+      "url": "https://ctext.org/book-of-changes"
+    },
+    "blockers": [
+      "English Legge text was not recovered; ctext.org returned 403. Obtain a downloadable edition, then align hexagrams, line statements, and appendices."
+    ]
+  },
+  {
+    "id": "china-art-of-war",
+    "slug": "art-of-war",
+    "title": "The Art of War",
+    "civilization": "china",
+    "repo": "3D3Q3/chtext",
+    "language": "zh-Hant",
+    "font": "Noto Serif CJK TC",
+    "structure": "13 chapters; Giles paragraph numbers are translation-specific",
+    "notes": [
+      "The requested repository is a ctext.org quote generator using Google Translate, not a full bilingual edition. Running random quote generation cannot recover a complete book.",
+      "Use a complete Chinese witness and Lionel Giles's translation; chapter agreement alone does not establish paragraph alignment.",
+      "Fallback Chinese: Project Gutenberg 23864; English: Gutenberg 132. All 13 chapters retained; the English source includes clearly bracketed Giles commentary."
+    ],
+    "english": {
+      "translator": "Lionel Giles",
+      "url": "https://www.gutenberg.org/ebooks/132"
+    },
+    "blockers": [
+      "The requested quote scraper is not a full edition. Full fallback witnesses are present, but paragraph/sentence concordance is still needed before generating paired TeX."
+    ]
+  },
+  {
+    "id": "china-dream-of-the-red-chamber",
+    "slug": "dream-of-the-red-chamber",
+    "title": "Dream of the Red Chamber",
+    "civilization": "china",
+    "repo": "JasonWade001/chtxt",
+    "language": "zh-Hant",
+    "font": "Noto Serif CJK TC",
+    "structure": "120 chapters in the received edition; first 80 have distinct authorship history",
+    "notes": [
+      "The inspected x.小說 tree contains 三國演義.txt, 世說新語.txt, 西遊記.txt; no 紅樓夢 file was visible. Locate another complete Chinese edition if checkout confirms this.",
+      "Joly's public-domain English is partial (56 chapters). Preserve chapter-level text independently; sentence alignment is deferred.",
+      "The novel uses vernacular literary Chinese; it should not be described as uniformly 文言文.",
+      "Gutenberg 24264 provides all 120 Chinese chapters; 9603 and 9604 supply Joly 1–56. The duplicated Chinese chapter 45 heading is retained within chapter 45; positional numerals such as 一零零 are decoded explicitly."
+    ],
+    "english": {
+      "translator": "H. Bencraft Joly (partial)",
+      "url": "https://www.gutenberg.org/ebooks/9603",
+      "additional_url": "https://www.gutenberg.org/ebooks/9604"
+    },
+    "blockers": [
+      "Joly ends at chapter 56. Obtain an English witness for chapters 57–120; sentence pairing remains deferred."
+    ]
+  },
+  {
+    "id": "india-bhagavad-gita",
+    "slug": "bhagavad-gita",
+    "title": "Bhagavad Gita",
+    "civilization": "india",
+    "repo": "Tanmaisutrave/BhagavadGita-Dataset",
+    "language": "sa-Deva",
+    "font": "Noto Serif Devanagari",
+    "structure": "18 chapters, 701 source verse positions including the additional Arjuna question at 13.1",
+    "notes": [
+      "data/processed/bhagavad_gita_complete.json supplies Sanskrit and English with chapter/verse IDs. Preserve combined ranges and reject gaps, conflicts, and empty translations.",
+      "The source uses Devanagari, not Brahmi. Preserve the source script; a scholarly Brahmi conversion remains separate.",
+      "English is upstream scaffolding; translator attribution is unresolved, so no translator is invented.",
+      "The upstream file has 700 rows, repeated combined ranges, and omits 2.17. An explicit gita/gita ID join repairs 2.17; see sources/gita-2-17-evidence.json. The 640 normalized pairs cover all 701 source positions."
+    ],
+    "english": {
+      "translator": "Swami Sivananda (sampled wording matches; full attribution review pending)",
+      "url": "https://bhagavadgita.com/"
+    },
+    "blockers": [
+      "Requested Brahmi script is not supplied by these sources; Sanskrit is retained in Devanagari. Add a separately verified Brahmi rendering without replacing source text."
+    ]
+  },
+  {
+    "id": "india-ramayana",
+    "slug": "ramayana",
+    "title": "Ramayana",
+    "civilization": "india",
+    "repo": "cltk/sanskrit_text_sacred_texts",
+    "language": "sa-Deva",
+    "font": "Noto Serif Devanagari",
+    "structure": "7 kandas, sargas, numbered shlokas",
+    "notes": [
+      "Use devangari/ (upstream spelling), retaining kanda/sarga/shloka IDs. latin/ contains Sanskrit transliteration, not English.",
+      "Griffith is a candidate English translation. Its canto/verse arrangement is not automatically one-to-one with this Sanskrit edition.",
+      "The upstream text uses Devanagari; Brahmi conversion remains a separate task.",
+      "The inspected Mahabharata scraper removes numeric labels before writing text. Recover verse numbering from the original source HTML rather than relabeling physical text lines as canonical shlokas."
+    ],
+    "english": {
+      "translator": "Ralph T. H. Griffith (candidate)",
+      "url": "https://sacred-texts.com/hin/rama/"
+    },
+    "blockers": [
+      "Full source acquisition is blocked by shell DNS. Retry make fetch with network access, inspect the source files and stripped numeric labels, and add an edition-specific original-text adapter. English candidates are recorded, but are not downloaded or aligned.",
+      "Requested Brahmi is not supplied upstream. The original-text adapter must preserve Devanagari and add a separately verified Brahmi rendering."
+    ]
+  },
+  {
+    "id": "india-mahabharata",
+    "slug": "mahabharata",
+    "title": "Mahabharata",
+    "civilization": "india",
+    "repo": "cltk/sanskrit_text_sacred_texts",
+    "language": "sa-Deva",
+    "font": "Noto Serif Devanagari",
+    "structure": "18 parvas, adhyayas, numbered shlokas",
+    "notes": [
+      "Use devangari/ (upstream spelling). latin/ is Sanskrit transliteration, not English.",
+      "Ganguli's section numbers and the Sanskrit adhyaya/shloka numbering require an explicit edition concordance; matching numeric positions is unsafe.",
+      "The upstream text uses Devanagari; Brahmi conversion remains a separate task.",
+      "The inspected Mahabharata scraper removes numeric labels before writing text. Recover verse numbering from the original source HTML rather than relabeling physical text lines as canonical shlokas."
+    ],
+    "english": {
+      "translator": "Kisari Mohan Ganguli (candidate)",
+      "url": "https://sacred-texts.com/hin/maha/"
+    },
+    "blockers": [
+      "Full source acquisition is blocked by shell DNS. Retry make fetch with network access, inspect the source files and stripped numeric labels, and add an edition-specific original-text adapter. English candidates are recorded, but are not downloaded or aligned.",
+      "Requested Brahmi is not supplied upstream. The original-text adapter must preserve Devanagari and add a separately verified Brahmi rendering."
+    ]
+  },
+  {
+    "id": "greece-iliad",
+    "slug": "iliad",
+    "title": "The Iliad",
+    "civilization": "greece",
+    "repo": "PerseusDL/canonical-greekLit",
+    "language": "grc",
+    "font": "FreeSerif",
+    "structure": "24 books, numbered Greek lines; English prose may span line ranges",
+    "cts": "tlg0012.tlg001",
+    "notes": [
+      "Use data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml; verify English TEI translator and edition in its header.",
+      "English milestone anchors may delimit ranges, not individual Greek lines. Keep ranges together; never zip Greek lines to English paragraphs.",
+      "Whole source and English TEI files were recovered through the browser. corpus.json alignment_notes records removed defective boundaries; source_lines retains actual Greek line labels, including editorial omissions."
+    ],
+    "english": {
+      "translator": "A. T. Murray (Perseus eng3; TEI header verified)",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0012/tlg001"
+    }
+  },
+  {
+    "id": "greece-odyssey",
+    "slug": "odyssey",
+    "title": "The Odyssey",
+    "civilization": "greece",
+    "repo": "PerseusDL/canonical-greekLit",
+    "language": "grc",
+    "font": "FreeSerif",
+    "structure": "24 books, numbered Greek lines; English prose may span line ranges",
+    "cts": "tlg0012.tlg002",
+    "notes": [
+      "Use data/tlg0012/tlg002/tlg0012.tlg002.perseus-grc2.xml; verify English TEI translator and edition in its header.",
+      "Preserve explicit translation line ranges. A prose paragraph is not a Greek verse.",
+      "Whole source and English TEI files were recovered through the browser. corpus.json alignment_notes records removed defective boundaries; source_lines retains actual Greek line labels, including editorial omissions."
+    ],
+    "english": {
+      "translator": "A. T. Murray (Perseus eng3; TEI header verified)",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0012/tlg002"
+    }
+  },
+  {
+    "id": "rome-aeneid",
+    "slug": "aeneid",
+    "title": "The Aeneid",
+    "civilization": "rome",
+    "repo": "ilaydabdogan/ancient-wisdom-atlas",
+    "language": "la",
+    "font": "FreeSerif",
+    "structure": "12 books, numbered Latin lines; Dryden uses a different English line count",
+    "notes": [
+      "Requested Latin file: texts/public-domain/roman/project-gutenberg/aeneid-latin-vergil.md. Inspect completeness before normalization.",
+      "Dryden expands and rearranges line lengths. Split both editions by book; bilingual verses need an explicit Latin-to-Dryden concordance.",
+      "Latin source and Dryden (Gutenberg 228) recovered in full. Each of the 12 books is preserved as an independent text unit; Dryden arguments remain part of NT."
+    ],
+    "english": {
+      "translator": "John Dryden",
+      "url": "https://www.gutenberg.org/ebooks/228"
+    },
+    "blockers": [
+      "Latin and Dryden are complete by book, but their line counts differ. Supply a reviewed concordance before paired TeX or artifact builds."
+    ]
+  },
+  {
+    "id": "england-beowulf",
+    "slug": "beowulf",
+    "title": "Beowulf",
+    "civilization": "england",
+    "repo": "old-english-learner-texts/old-english-texts",
+    "language": "ang",
+    "font": "FreeSerif",
+    "structure": "3182 Old English lines, conventionally grouped into fitts",
+    "notes": [
+      "beowulf/ contains Brunetti, Perseus and Thorpe material; inspect whether the witness is complete before importing.",
+      "Tolkien's requested English was not found in the source repository. Obtain a supplied digital text and an explicit Old English line concordance; Thorpe is a named fallback, not Tolkien.",
+      "Keep half-line and full-line labels distinct; do not align token rows with translation sentences.",
+      "Fallback: BenjaminNolan/beowulf-in-ipa/resources/Klaeber_edition.md. It is incomplete and its physical lines are not treated as canonical verse numbers."
+    ],
+    "english": {
+      "translator": "J. R. R. Tolkien (requested; not acquired)",
+      "url": "https://github.com/old-english-learner-texts/old-english-texts/tree/master/beowulf"
+    },
+    "blockers": [
+      "The requested checkout is unavailable. The acquired fallback ends at line 2601 and contains overlapping range labels, so OT is preserved as an unindexed fragment. Acquire the complete Old English witness and the requested Tolkien English."
+    ]
+  }
+]

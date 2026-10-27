@@ -1,0 +1,11 @@
+/*/src/*
+!/*/src/.gitkeep
+/*/.src-clone-*/
+/*/sources/*.download
+/*/.logos.lock
+/*/ebook/cover.jpg
+/*/ebook/cover.png
+/*/pub/**/*.json
+/*/pub/**/*.txt
+/*/pub/**/*.png
+/*/pub/**/*.html

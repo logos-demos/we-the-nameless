@@ -1,0 +1,19 @@
+{
+  "captured_on": "2026-10-26",
+  "requested_repository": "https://github.com/ilaydabdogan/ancient-wisdom-atlas",
+  "method": "Browser-mediated acquisition because shell GitHub DNS is blocked. Hashes identify captured files, not upstream Git commits; captures may normalize presentation and newlines.",
+  "files": [
+    {
+      "file": "aeneid-latin.md",
+      "url": "https://raw.githubusercontent.com/ilaydabdogan/ancient-wisdom-atlas/main/texts/public-domain/roman/project-gutenberg/aeneid-latin-vergil.md",
+      "capture": "Complete browser text capture, 10040 source lines",
+      "sha256": "074b2b2bcca1737d8944651f80ba946b2185b9e12d71c94f427ec43d73d3643d"
+    },
+    {
+      "file": "aeneid-dryden.txt",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "capture": "Complete browser text capture, 14795 source lines",
+      "sha256": "c2ef87a1a688bf4780b70d5f84c02d0c37ed9397add2565364710cb3b0533c60"
+    }
+  ]
+}

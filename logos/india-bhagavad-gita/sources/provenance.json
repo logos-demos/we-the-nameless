@@ -1,0 +1,19 @@
+{
+  "captured_on": "2026-10-26",
+  "requested_repository": "https://github.com/Tanmaisutrave/BhagavadGita-Dataset",
+  "method": "Browser-mediated acquisition because shell GitHub DNS is blocked. Hashes identify captured files, not upstream Git commits; captures may normalize presentation and newlines.",
+  "files": [
+    {
+      "file": "bhagavad_gita.projection.json",
+      "url": "https://raw.githubusercontent.com/Tanmaisutrave/BhagavadGita-Dataset/main/data/processed/bhagavad_gita_complete.json",
+      "capture": "Selected fields from all 700 upstream rows; all 11545 source lines inspected. Commentary and word meanings not copied",
+      "sha256": "08df8b94d23cb416554468758cffc1384a751f0b927537b2d7951b5fbb9b2c27"
+    },
+    {
+      "file": "gita-supplement.json",
+      "url": "https://github.com/gita/gita/tree/master/data",
+      "capture": "Explicit chapter/verse and internal verse_id join for missing 2.17; see gita-2-17-evidence.json",
+      "sha256": "c993762235d0cad191037223a9c4e974945773906b4a258959a19cff0a406254"
+    }
+  ]
+}

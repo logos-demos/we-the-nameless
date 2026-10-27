@@ -1,0 +1,13 @@
+{
+  "captured_on": "2026-10-26",
+  "requested_repository": "https://github.com/old-english-learner-texts/old-english-texts",
+  "method": "Browser-mediated acquisition because shell GitHub DNS is blocked. Hashes identify captured files, not upstream Git commits; captures may normalize presentation and newlines.",
+  "files": [
+    {
+      "file": "beowulf-klaeber.md",
+      "url": "https://raw.githubusercontent.com/BenjaminNolan/beowulf-in-ipa/master/resources/Klaeber_edition.md",
+      "capture": "Complete capture of an incomplete transcription, 2743 source lines; text ends at canonical line 2601",
+      "sha256": "ca3c648771ea085ac6e0c4d02b66fe1f194f2c1ac8e23cd61bd184dac703ad11"
+    }
+  ]
+}

@@ -1,0 +1,697 @@
+"""Text acquisition, normalization and validation. No command in this module builds a book."""
+from __future__ import annotations
+
+import contextlib
+import csv
+import fcntl
+import hashlib
+import html
+from html.parser import HTMLParser
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import unicodedata
+import xml.etree.ElementTree as ET
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+CATALOG = json.loads((HERE / 'catalog.json').read_text())
+GITA_COUNTS = (47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 35, 27, 20, 24, 28, 78)
+
+
+def books(name='all'):
+    selected = [b for b in CATALOG if name in ('all', b['id'], b['slug'], b['civilization'])]
+    if not selected:
+        raise ValueError(f'Unknown book or civilization: {name}')
+    return selected
+
+
+def read_json(path, default=None):
+    return json.loads(path.read_text()) if path.exists() else default
+
+
+def write(path, value):
+    """Publish a complete UTF-8 file atomically; a failed write leaves its predecessor intact."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, indent=2) + '\n'
+    fd, temp = tempfile.mkstemp(dir=path.parent, prefix='.' + path.name + '-')
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8', newline='\n') as stream:
+            stream.write(data)
+        os.replace(temp, path)
+    finally:
+        Path(temp).unlink(missing_ok=True)
+
+
+@contextlib.contextmanager
+def locked(directory):
+    with (directory / '.logos.lock').open('a') as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX)
+        yield
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_generated(book):
+    directory = HERE / book['id']
+    corpus = read_json(directory / 'corpus.json', {})
+    marker = directory / 'normalized-corpus.sha256'
+    if not marker.exists() or marker.read_text().strip() != digest(directory / 'corpus.json'):
+        raise ValueError('corpus.json changed after normalization; run make normalize')
+    generated = read_json(directory / 'generated.json', {})
+    if not generated or any(not (directory / path).exists() or digest(directory / path) != checksum
+                            for path, checksum in generated.items()):
+        raise ValueError('Generated text is absent or changed; run make normalize before building')
+    for source in corpus.get('sources', []):
+        path = directory / source['path']
+        if not path.resolve().is_relative_to(directory.resolve()) or not path.is_file() or digest(path) != source['sha256']:
+            raise ValueError('Captured source changed or is missing: ' + source['path'] + '; review and re-import it')
+
+
+def clean(value):
+    # NFC and whitespace normalization only: never rewrite spelling, script or punctuation.
+    return ' '.join(unicodedata.normalize('NFC', str(value)).split())
+
+
+def tex(value):
+    replacements = {'\\': r'\textbackslash{}', '{': r'\{', '}': r'\}',
+                    '&': r'\&', '%': r'\%', '$': r'\$', '#': r'\#', '_': r'\_',
+                    '~': r'\textasciitilde{}', '^': r'\textasciicircum{}'}
+    return ''.join(replacements.get(c, c) for c in value)
+
+
+def clone(book):
+    directory = HERE / book['id']
+    target = directory / 'src'
+    url = f"https://github.com/{book['repo']}.git"
+    state = {'url': url}
+    try:
+        if (target / '.git').exists():
+            actual = subprocess.check_output(['git', '-C', str(target), 'remote', 'get-url', 'origin'], text=True).strip()
+            if actual.removesuffix('.git') != url.removesuffix('.git'):
+                raise ValueError(f'src origin mismatch: {actual}')
+        else:
+            if any(p.name != '.gitkeep' for p in target.iterdir()):
+                raise ValueError('src is nonempty and is not the expected Git clone; left untouched')
+            # Clone in a sibling staging directory. Never replace a real checkout.
+            with tempfile.TemporaryDirectory(prefix='.src-clone-', dir=directory) as staging:
+                checkout = Path(staging) / 'checkout'
+                result = subprocess.run(['git', 'clone', '--depth', '1', url, str(checkout)],
+                                        capture_output=True, text=True, timeout=180,
+                                        env={**os.environ, 'GIT_TERMINAL_PROMPT': '0'})
+                if result.returncode:
+                    raise ValueError(result.stderr.strip())
+                (target / '.gitkeep').unlink(missing_ok=True)
+                target.rmdir()
+                checkout.rename(target)
+        state.update(status='cloned', commit=subprocess.check_output(
+            ['git', '-C', str(target), 'rev-parse', 'HEAD'], text=True).strip())
+    except (ValueError, OSError, subprocess.SubprocessError) as error:
+        state.update(status='blocked', error=str(error))
+    write(directory / 'source-state.json', state)
+    return state
+
+
+class EnumaParser(HTMLParser):
+    """The upstream li explicitly contains English, br, and Akkadian sign names."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.tablet = None
+        self.heading = False
+        self.heading_text = ''
+        self.parts = None
+        self.side = 0
+        self.counter = 0
+        self.records = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'h2':
+            self.heading = True
+            self.heading_text = ''
+        elif tag == 'ol':
+            self.counter = int(attrs.get('start', '1')) - 1
+        elif tag == 'li':
+            self.counter = int(attrs.get('value', self.counter + 1))
+            self.parts = ['', '']
+            self.side = 0
+        elif tag == 'br' and self.parts is not None:
+            self.side = 1
+
+    def handle_data(self, data):
+        if self.heading:
+            self.heading_text += data
+        if self.parts is not None:
+            self.parts[self.side] += data
+
+    def handle_endtag(self, tag):
+        if tag == 'h2':
+            self.heading = False
+            match = re.fullmatch(r'Tablet\s+(\d+)', self.heading_text.strip())
+            self.tablet = int(match[1]) if match else None
+        elif tag == 'li' and self.parts is not None and self.tablet is not None:
+            if self.tablet is None or not all(clean(x) for x in self.parts):
+                raise ValueError('Enuma li lacks a tablet or one side of the explicit pair')
+            self.records.append(dict(division='01-enuma-elish', chapter=f'{self.tablet:02}',
+                unit=str(self.counter), ot=clean(self.parts[1]), nt=clean(self.parts[0]),
+                alignment='upstream-li'))
+            self.parts = None
+
+
+def enuma(path):
+    parser = EnumaParser()
+    parser.feed(path.read_text())
+    if not parser.records:
+        raise ValueError('No explicitly paired Enuma lines found')
+    tablets = sorted({r['chapter'] for r in parser.records})
+    complete = tablets == [f'{i:02}' for i in range(1, 8)]
+    return parser.records, complete, f"Tablets present: {', '.join(tablets)}."
+
+
+def gita(path, supplement=None):
+    rows = read_json(path) if path.suffix == '.json' else list(csv.DictReader(path.open(encoding='utf-8-sig', newline='')))
+    if not isinstance(rows, list):
+        raise ValueError('Gita dataset must be a JSON array or CSV table')
+    if supplement:
+        rows = rows + read_json(supplement)
+    records, seen = [], {}
+    for row in rows:
+        chapter = int(row['chapter'])
+        unit = str(row['verse']).replace('–', '-').replace('—', '-').strip()
+        if not re.fullmatch(r'\d+(?:-\d+)?', unit):
+            raise ValueError(f'Unrecognized Gita verse or range: {unit}')
+        start, end = span(unit)
+        if not 1 <= chapter <= 18 or not 1 <= start <= end <= GITA_COUNTS[chapter - 1]:
+            raise ValueError(f'Gita reference out of bounds: {chapter}.{unit}')
+        original, english = clean(row['sanskrit']), clean(row['translation'])
+        if not original or not english or english.casefold() in ('nan', 'none', 'null'):
+            raise ValueError(f'Empty Gita text: {chapter}.{unit}')
+        if not re.search('[\u0900-\u097f]', original):
+            raise ValueError(f'Gita original lacks Devanagari: {chapter}.{unit}')
+        # Some scrapers repeat a merged verse at each URL. Identical repeated
+        # ranges are deduplicated; conflicting/overlapping ranges are errors.
+        key = (chapter, unit)
+        if key in seen:
+            if seen[key] != (original, english):
+                raise ValueError(f'Conflicting duplicate Gita reference: {chapter}.{unit}')
+            continue
+        seen[key] = original, english
+        records.append(dict(division='01-bhagavad-gita', chapter=f'{chapter:02}', unit=unit,
+                            ot=original, nt=english, alignment='upstream-chapter-verse',
+                            ot_lines=[clean(line) for line in str(row['sanskrit']).splitlines() if clean(line)]))
+    covered = {(int(r['chapter']), i) for r in records for i in range(span(r['unit'])[0], span(r['unit'])[1] + 1)}
+    expected = {(chapter, i) for chapter, count in enumerate(GITA_COUNTS, 1) for i in range(1, count + 1)}
+    missing = sorted(expected - covered)
+    note = f'{len(covered)} of {len(expected)} source verse positions covered (13.1 is the additional Arjuna question).'
+    if missing:
+        note += ' Missing: ' + ', '.join(f'{c}.{v}' for c, v in missing) + '.'
+    return records, covered == expected, note
+
+
+def iching(path):
+    rows = read_json(path)
+    records = []
+    for index, row in enumerate(rows, 1):
+        # These are source sections, emphatically not reconstructed hexagrams.
+        records.append(dict(division='01-source-sections', chapter=f'{index:02}', unit='1',
+            ot=clean(row['content']), nt=None, alignment=None, source_id=row['id'],
+            heading=row['chapter']))
+    return records, False, 'Source sections preserved; merged/duplicate hexagrams need editorial separation.'
+
+
+def iching_complete(path):
+    text = path.read_text().split('*** END OF THE PROJECT GUTENBERG EBOOK', 1)[0]
+    wings = re.search(r'^《易經﹒繫辭上傳》\s*$', text, re.M)
+    if not wings:
+        raise ValueError('I Ching: cannot find the boundary between hexagrams and appendices')
+    main, appendices = text[:wings.start()], text[wings.start():]
+    headings = list(re.finditer(r'^第\s*([一二三四五六七八九十百\s]+)\s*卦\s*$', main, re.M))
+    if len(headings) != 64:
+        raise ValueError(f'I Ching: expected 64 explicit hexagram headings; found {len(headings)}')
+    if [chinese_number(h[1]) for h in headings] != list(range(1, 65)):
+        raise ValueError('I Ching hexagram numbering is not 1..64')
+    records = []
+    for index, heading in enumerate(headings, 1):
+        end = headings[index].start() if index < len(headings) else len(main)
+        records.append(dict(division='01-hexagrams', chapter=f'{index:02}', unit='1', granularity='chapter',
+            ot=clean(main[heading.end():end]), nt=None, alignment=None))
+    for index, title in enumerate(('繫辭上傳', '繫辭下傳', '說卦傳', '序卦傳', '雜卦傳'), 1):
+        marker = re.search(r'^《易經﹒' + title + r'》\s*$', appendices, re.M)
+        if not marker:
+            raise ValueError('Missing I Ching appendix: ' + title)
+        following = re.search(r'^《易經﹒[^》]+》\s*$', appendices[marker.end():], re.M)
+        end = marker.end() + following.start() if following else len(appendices)
+        records.append(dict(division='02-appendices', chapter=f'{index:02}', unit='1', granularity='chapter',
+            heading=title, ot=clean(appendices[marker.end():end]), nt=None, alignment=None))
+    return records, True, '64 hexagrams and five separate appendix sections from Gutenberg 25501. Embedded Tuan, Xiang and Wenyan remain with their hexagrams; source repo projection retained separately.'
+
+
+def beowulf(path):
+    text = path.read_text()
+    headings = list(re.finditer(r'^(\d+-\d+)\s*$', text, re.M))
+    records = []
+    for index, heading in enumerate(headings):
+        end = headings[index + 1].start() if index + 1 < len(headings) else len(text)
+        records.append(dict(division='01-beowulf', chapter='01', unit=heading[1],
+            ot=clean(text[heading.end():end]), nt=None, alignment=None))
+    if not records:
+        raise ValueError('Beowulf: no explicit Old English line ranges')
+    last = max(span(r['unit'])[1] for r in records)
+    covered = {i for r in records for i in range(span(r['unit'])[0], span(r['unit'])[1] + 1)}
+    overlap = sum(span(r['unit'])[1] - span(r['unit'])[0] + 1 for r in records) != len(covered)
+    if overlap:
+        records = [dict(division='01-source-fragment', chapter='01', unit='1', granularity='chapter',
+            ot=clean(text[headings[0].start():]), nt=None, alignment=None)]
+    return records, covered == set(range(1, 3183)) and not overlap, f'Fallback Klaeber transcription ends at line {last}; conflicting labels require an unindexed source fragment, with every supplied label retained. Tolkien English unavailable.'
+
+
+def gilgamesh(book, path):
+    text = path.read_text().split('You can’t perform that action at this time.', 1)[0]
+    footnotes = re.search(r'^## Footnotes\s*$', text, re.M)
+    notes = text[footnotes.start():] if footnotes else None
+    text = text[:footnotes.start()] if footnotes else text
+    headings = list(re.finditer(r'^# The Epic of Gilgamesh: Tablet ([IVX]+)\s*$', text, re.M))
+    if len(headings) != 12:
+        raise ValueError('Thompson snapshot must contain all twelve explicit tablet headings')
+    if [roman_number(h[1]) for h in headings] != list(range(1, 13)):
+        raise ValueError('Thompson tablet numbering is not I..XII')
+    english = []
+    for index, heading in enumerate(headings, 1):
+        end = headings[index].start() if index < len(headings) else len(text)
+        english.append(dict(division='01-gilgamesh', chapter=f'{index:02}', unit='1', granularity='chapter',
+                            text=clean(text[heading.end():end])))
+    if notes:
+        english.append(dict(division='02-notes', chapter='01', unit='1', granularity='chapter', text=clean(notes)))
+    return dict(schema=1, book=book['id'], complete=False, records=[], english=english,
+                sources=[dict(path=str(path.relative_to(HERE / book['id'])), sha256=digest(path))],
+                note='Thompson English retained by twelve tablets; Akkadian original unavailable. Browser-rendered Markdown snapshot is not a Git checkout.')
+
+
+def section_text(path, pattern, expected, remove_toc=False):
+    """Preserve complete chapters, not invented source/translation sentences."""
+    text = path.read_text()
+    if '*** END OF THE PROJECT GUTENBERG EBOOK' in text:
+        text = text.split('*** END OF THE PROJECT GUTENBERG EBOOK', 1)[0]
+    matches = list(re.finditer(pattern, text, re.M))
+    if remove_toc:
+        matches = matches[-expected:]
+    if len(matches) != expected:
+        raise ValueError(f'{path.name}: expected {expected} chapter headings; found {len(matches)}')
+    return [clean(text[m.end():matches[i + 1].start() if i + 1 < len(matches) else len(text)])
+            for i, m in enumerate(matches)]
+
+
+def independent_chapters(book, original, english):
+    """Same chapters; each text keeps its own internal boundaries and indexing."""
+    slug = book['slug']
+    if slug == 'art-of-war':
+        ot = section_text(original, r'^[\u3400-\u9fff]+第[一二三四五六七八九十]+\s*$', 13)
+        nt = section_text(english, r'^Chapter [IVX]+\. [^\n]+$', 13)
+    elif slug == 'aeneid':
+        ot = section_text(original, r'^\s*LIBER [IVX]+\s*$', 12)
+        nt = section_text(english, r'^ *BOOK +[IVX]+ *$', 12, remove_toc=True)
+    else:
+        raise ValueError('Unsupported chapter-only edition')
+    records = [dict(division='01-' + slug, chapter=f'{i:02}', unit='1', granularity='chapter',
+                    ot=text, nt=None, alignment=None) for i, text in enumerate(ot, 1)]
+    translation = [dict(division='01-' + slug, chapter=f'{i:02}', unit='1', text=text, granularity='chapter')
+                   for i, text in enumerate(nt, 1)]
+    return dict(schema=1, book=book['id'], complete=True,
+        note='Complete chapter-level witnesses; English is independently indexed. Verse/sentence concordance deferred.',
+        sources=[dict(path=str(p.relative_to(HERE / book['id'])), sha256=digest(p)) for p in (original, english)],
+        records=records, english=translation)
+
+
+def chinese_number(value):
+    digits = dict(zip('零一二三四五六七八九', range(10)))
+    value = ''.join(value.split())
+    if not any(c in value for c in ('十', '百')):
+        return int(''.join(str(digits[c]) for c in value))
+    total = current = 0
+    for char in value.replace(' ', '').replace('\n', ''):
+        if char in digits:
+            current = digits[char]
+        elif char in ('十', '百'):
+            total += (current or 1) * {'十':10, '百':100}[char]
+            current = 0
+        else:
+            raise ValueError('Unknown Chinese numeral: ' + value)
+    return total + current
+
+
+def roman_number(value):
+    digits = {'I':1, 'V':5, 'X':10, 'L':50, 'C':100, 'D':500, 'M':1000}
+    return sum(-digits[c] if i + 1 < len(value) and digits[c] < digits[value[i + 1]] else digits[c]
+               for i, c in enumerate(value))
+
+
+def dream(book, paths):
+    original = paths[0].read_text().split('*** END OF THE PROJECT GUTENBERG EBOOK', 1)[0]
+    headings = list(re.finditer(r'^第([一二三四五六七八九十百零]+)回(?:[ \t\u3000].*)?$', original, re.M))
+    filtered = []
+    for heading in headings:
+        if filtered and heading[0] == filtered[-1][0] and not original[filtered[-1].end():heading.start()].strip().strip('-').strip():
+            # PG repeats the chapter 45 title around a separator. Preserve the
+            # repeated heading inside chapter 45, not as a second chapter.
+            continue
+        filtered.append(heading)
+    headings = filtered
+    numbers = [chinese_number(m[1]) for m in headings]
+    if numbers != list(range(1, 121)):
+        raise ValueError(f'Dream Chinese chapter sequence is not 1..120: {numbers}')
+    records = [dict(division='01-dream-of-the-red-chamber', chapter=f'{i + 1:03}', unit='1', granularity='chapter',
+        ot=clean(original[m.end():headings[i + 1].start() if i + 1 < len(headings) else len(original)]), nt=None, alignment=None)
+        for i, m in enumerate(headings)]
+    english = []
+    for path in paths[1:]:
+        text = path.read_text().split('*** END OF THE PROJECT GUTENBERG EBOOK', 1)[0]
+        headings = list(re.finditer(r'^CHAPTER ([IVXLCDM]+)\.?\s*$', text, re.M))
+        for i, heading in enumerate(headings):
+            number = roman_number(heading[1])
+            english.append(dict(division='01-dream-of-the-red-chamber', chapter=f'{number:03}', unit='1', granularity='chapter',
+                text=clean(text[heading.end():headings[i + 1].start() if i + 1 < len(headings) else len(text)])))
+    if [int(r['chapter']) for r in english] != list(range(1, 57)):
+        raise ValueError('Joly English chapter sequence is not 1..56')
+    return dict(schema=1, book=book['id'], complete=False,
+        note='Chinese 120/120 chapters; Joly English 56/120 chapters. Independent complete chapters are retained; sentence alignment is deferred.',
+        sources=[dict(path=str(p.relative_to(HERE / book['id'])), sha256=digest(p)) for p in paths],
+        records=records, english=english)
+
+
+TEI = '{http://www.tei-c.org/ns/1.0}'
+
+
+def tei_text(element):
+    """Read the edition, excluding note text and deletion apparatus."""
+    text = element.text or ''
+    for child in element:
+        if child.tag not in (TEI + 'note', TEI + 'del'):
+            text += tei_text(child)
+        text += child.tail or ''
+    return text
+
+
+def greek(book, original, english):
+    source, translation = ET.parse(original).getroot(), ET.parse(english).getroot()
+    # Both text witnesses use the same CTS work; never join unrelated editions.
+    for root in (source, translation):
+        body = root.find('.//' + TEI + 'body')
+        if body is None or book['cts'] not in body.attrib.get('{http://www.w3.org/XML/1998/namespace}base', ''):
+            raise ValueError('TEI work identifier does not match this book')
+    original_books = {int(d.attrib['n']): d for d in source.iter(TEI + 'div') if d.attrib.get('subtype', '').lower() == 'book'}
+    english_books = {int(d.attrib['n']): d for d in translation.iter(TEI + 'div') if d.attrib.get('subtype', '').lower() == 'book'}
+    if set(original_books) != set(english_books):
+        raise ValueError('Greek/English book coverage differs')
+    records, repairs = [], []
+    for number, division in sorted(original_books.items()):
+        lines = {}
+        for line in division.iter(TEI + 'l'):
+            label = line.attrib['n']
+            if not label.isdecimal() or int(label) in lines:
+                raise ValueError(f'Greek {number}.{label}: nonnumeric/duplicate line requires editorial review')
+            lines[int(label)] = clean(tei_text(line))
+        segments, current, buffer = [], None, []
+
+        def visit(element, skip=False):
+            nonlocal current, buffer
+            if element.tag in (TEI + 'note', TEI + 'del', TEI + 'head'):
+                return
+            if element.tag == TEI + 'milestone' and element.attrib.get('unit') == 'line':
+                label = element.attrib['n']
+                if not label.isdecimal():
+                    raise ValueError(f'English milestone {number}.{label} requires review')
+                anchor = int(label)
+                if anchor == current:
+                    repairs.append(dict(book=number, anchor=anchor, action='coalesced-repeated-boundary'))
+                    buffer.append(' ')
+                if anchor != current:
+                    if current is not None:
+                        segments.append((current, clean(''.join(buffer))))
+                    current, buffer = anchor, []
+            if element.text:
+                buffer.append(element.text)
+            for child in element:
+                visit(child)
+                if child.tail:
+                    buffer.append(child.tail)
+        # Walk once: nested note paragraphs must never be visited a second time.
+        visit(english_books[number])
+        if current is not None:
+            segments.append((current, clean(''.join(buffer))))
+        # Defective boundary labels can be removed without inventing a new
+        # label: keep the text inside a larger range bounded by intact anchors.
+        coalesced = []
+        for anchor, text in segments:
+            if anchor < min(lines) or anchor > max(lines):
+                if not coalesced:
+                    raise ValueError(f'Book {number}: out-of-bounds opening anchor {anchor}')
+                repairs.append(dict(book=number, anchor=anchor, action='coalesced-out-of-bounds-boundary'))
+                coalesced[-1][1] += ' ' + text
+            elif coalesced and anchor <= coalesced[-1][0]:
+                repairs.append(dict(book=number, anchor=anchor, action='coalesced-repeated-or-reversed-boundary'))
+                merged = ''
+                while len(coalesced) > 1 and coalesced[-1][0] >= anchor:
+                    merged = coalesced.pop()[1] + ' ' + merged
+                coalesced[-1][1] += ' ' + merged + text
+            else:
+                coalesced.append([anchor, text])
+        segments = coalesced
+        if not segments or segments[0][0] != min(lines):
+            raise ValueError(f'Book {number}: English lacks an explicit opening line anchor')
+        for index, (start, text) in enumerate(segments):
+            end = segments[index + 1][0] - 1 if index + 1 < len(segments) else max(lines)
+            actual = [n for n in sorted(lines) if start <= n <= end]
+            if not start <= end or not actual or not text:
+                raise ValueError(f'Book {number}: invalid English anchored range {start}-{end}')
+            # A missing Greek line may be an intentional editorial omission.
+            # Keep that evidence; never silently fill it with another witness.
+            records.append(dict(division='01-' + book['slug'], chapter=f'{number:02}',
+                unit=str(start) if start == end else f'{start}-{end}',
+                ot=clean(' '.join(lines[n] for n in actual)), nt=text, alignment='perseus-explicit-line-milestones',
+                source_lines=actual, source_omissions=[n for n in range(start, end + 1) if not lines.get(n)],
+                ot_lines=[lines[n] for n in actual]))
+    return dict(schema=1, book=book['id'], complete=set(original_books) == set(range(1, 25)),
+        note='Greek lines grouped only by Murray TEI line milestones; retained ranges are not English verse numbers. Defective/repeated boundaries are conservatively coalesced inside intact surrounding anchors; see alignment_notes. Omitted Greek lines remain omitted and source_lines records the surviving labels.',
+        alignment_notes=repairs,
+        sources=[dict(path=str(p.relative_to(HERE / book['id'])), sha256=digest(p)) for p in (original, english)], records=records)
+
+
+def span(unit):
+    values = [int(x) for x in unit.split('-')]
+    return values[0], values[-1]
+
+
+def validate(corpus, require_ready=False, allow_partial=False):
+    errors, ids, occupied = [], set(), set()
+    records = corpus.get('records', [])
+    english_ids = set()
+    for row in corpus.get('english', []):
+        identity = tuple(row.get(k, '') for k in ('division', 'chapter', 'unit'))
+        if identity in english_ids or not clean(row.get('text') or '') or row.get('granularity') != 'chapter' or not re.fullmatch(r'\d{2}-[a-z0-9-]+', identity[0]) or not re.fullmatch(r'\d{2,4}', identity[1]):
+            errors.append(f'Invalid independently indexed English chapter: {identity}')
+        english_ids.add(identity)
+    for row in records:
+        division, chapter, unit = (row.get(k, '') for k in ('division', 'chapter', 'unit'))
+        identity = (division, chapter, unit)
+        if not re.fullmatch(r'\d{2}-[a-z0-9-]+', division) or not re.fullmatch(r'\d{2,4}', chapter):
+            errors.append(f'Invalid hierarchy: {identity}')
+        if not re.fullmatch(r'\d+(?:-\d+)?', unit) or span(unit)[0] < 1 or span(unit)[0] > span(unit)[1]:
+            errors.append(f'Invalid unit: {identity}')
+            continue
+        if identity in ids:
+            errors.append(f'Duplicate reference: {identity}')
+        ids.add(identity)
+        for position in range(span(unit)[0], span(unit)[1] + 1):
+            anchor = (division, chapter, position)
+            if anchor in occupied:
+                errors.append(f'Overlapping reference: {anchor}')
+            occupied.add(anchor)
+        if not clean(row.get('ot') or ''):
+            errors.append(f'Missing original: {identity}')
+        if row.get('ot_lines') and clean(' '.join(row['ot_lines'])) != row['ot']:
+            errors.append(f'Original line structure differs from original text: {identity}')
+        if row.get('nt') and not row.get('alignment'):
+            errors.append(f'English lacks alignment evidence: {identity}')
+        for key in ('ot', 'nt'):
+            if any(ord(c) < 32 for c in row.get(key) or ''):
+                errors.append(f'Unnormalized control character in {identity}/{key}')
+    if require_ready:
+        if not records or any(not r.get('nt') or not r.get('alignment') for r in records):
+            errors.append('Bilingual verse alignment is incomplete; see README.md')
+        if not corpus.get('complete') and not allow_partial:
+            errors.append('The complete work is unavailable. ALLOW_PARTIAL=1 permits an explicitly labeled reading proof only')
+    if errors:
+        raise ValueError('\n'.join(errors[:30]))
+    return records
+
+
+def export(book, corpus):
+    """Validate the whole import before replacing any generated hierarchy."""
+    records = validate(corpus)
+    directory = HERE / book['id']
+    groups = {}
+    for row in records:
+        groups.setdefault((row['division'], row['chapter']), []).append(row)
+    for row in corpus.get('english', []):
+        groups.setdefault((row['division'], row['chapter']), [])
+    with tempfile.TemporaryDirectory(prefix='.export-', dir=directory) as staging:
+        staging = Path(staging)
+        for layer in ('ot', 'nt', 'tex'):
+            (staging / layer).mkdir()
+        for (division, chapter), rows in sorted(groups.items()):
+            rows.sort(key=lambda r: span(r['unit']))
+            label = book['title'] + ' ' + chapter
+            for layer in ('ot', 'nt'):
+                text = ''.join(f"{label}{'' if r.get('granularity') == 'chapter' else ':' + r['unit']}\t{r[layer]}\n" for r in rows if r.get(layer))
+                independent = [r for r in corpus.get('english', []) if (r['division'], r['chapter']) == (division, chapter)]
+                if layer == 'nt' and independent:
+                    if text:
+                        raise ValueError('Cannot combine aligned and independent English in the same chapter')
+                    text = ''.join(f"{label}\t{r['text']}\n" for r in independent)
+                if text:
+                    write(staging / layer / division / (chapter + '.md'), text)
+            # Only a whole explicitly aligned chapter becomes TeX.
+            if rows and all(r.get('nt') and r.get('alignment') for r in rows):
+                text = '% Generated from corpus.json; edit data there, then make normalize.\n'
+                text += f'\\Chapter{{{tex(chapter)}}}\n\n'
+                for row in rows:
+                    original = '\n'.join('\\oP{' + tex(line) + '}' for line in row.get('ot_lines', [row['ot']]))
+                    text += '\\Verse{' + tex(row['unit']) + '}\n{' + original + '}\n{\\eP{' + tex(row['nt']) + '}}\n{}\n\n'
+                write(staging / 'tex' / division / (chapter + '.tex'), text)
+        inputs = ''.join('\\input{' + str(p.relative_to(staging)) + '}\n'
+                         for p in sorted((staging / 'tex').rglob('*.tex')))
+        write(staging / 'content.tex', inputs or '% No chapters with verified bilingual alignment yet.\n')
+        # Check the expected layout before any changes. Do not overwrite hand edits.
+        previous = read_json(directory / 'generated.json', {})
+        for relative, checksum in previous.items():
+            path = directory / relative
+            if path.exists() and digest(path) != checksum:
+                raise ValueError(f'Generated file was edited: {relative}; move its edits into corpus.json before normalizing')
+        new = {}
+        for path in staging.rglob('*'):
+            if path.is_file():
+                relative = str(path.relative_to(staging))
+                destination = directory / relative
+                if destination.exists() and relative not in previous and destination.read_bytes() != path.read_bytes():
+                    initial_index = relative == 'content.tex' and destination.read_text() == '% No chapters with verified bilingual alignment yet.\n'
+                    if not initial_index:
+                        raise ValueError(f'Unmanaged file would be overwritten: {relative}')
+                new[relative] = digest(path)
+        # A crash halfway through replacement must never leave a valid-looking
+        # readiness marker referring to a mixture of old and new chapters.
+        (directory / 'normalized-corpus.sha256').unlink(missing_ok=True)
+        for relative in previous:
+            if relative not in new:
+                (directory / relative).unlink(missing_ok=True)
+        for relative in new:
+            destination = directory / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(staging / relative, destination)
+        write(directory / 'generated.json', new)
+    write(directory / 'corpus.json', corpus)
+    write(directory / 'normalized-corpus.sha256', digest(directory / 'corpus.json') + '\n')
+    return len(records)
+
+
+def acquire_local(book):
+    directory = HERE / book['id']
+    if book['slug'] == 'gilgamesh':
+        return gilgamesh(book, directory / 'sources/gilgamesh-rendered.md')
+    if book['slug'] == 'dream-of-the-red-chamber':
+        return dream(book, [directory / 'sources' / name for name in ('dream-chinese.txt', 'dream-joly-1.txt', 'dream-joly-2.txt')])
+    if book['slug'] in ('art-of-war', 'aeneid'):
+        candidates = ('sources/art-of-war-chinese.txt', 'sources/art-of-war-giles.txt') if book['slug'] == 'art-of-war' else ('sources/aeneid-latin.md', 'sources/aeneid-dryden.txt')
+        return independent_chapters(book, *(directory / p for p in candidates))
+    if book['civilization'] == 'greece':
+        prefix = book['cts']
+        paths = [directory / 'sources' / (prefix + '.' + edition + '.xml') for edition in ('perseus-grc2', 'perseus-eng3')]
+        if not all(p.exists() for p in paths):
+            base = directory / 'src/data/tlg0012' / prefix.split('.')[1]
+            paths = [base / (prefix + '.' + edition + '.xml') for edition in ('perseus-grc2', 'perseus-eng3')]
+        return greek(book, *paths)
+    choices = {
+        'enuma-elish': ('enuma', ['src/src/enuma-elish.html', 'sources/enuma-elish.html']),
+        'i-ching': ('iching_complete', ['sources/i-ching-chinese.txt']),
+        'beowulf': ('beowulf', ['sources/beowulf-klaeber.md']),
+        'bhagavad-gita': ('gita', ['src/data/processed/bhagavad_gita_complete.json',
+            'src/data/processed/bhagavad_gita_clean.json', 'sources/bhagavad_gita.projection.json']),
+    }
+    if book['slug'] not in choices:
+        raise ValueError('This source needs edition-specific extraction/concordance; see README.md. Import reviewed records with --corpus FILE')
+    adapter, candidates = choices[book['slug']]
+    path = next((directory / p for p in candidates if (directory / p).exists()), None)
+    if path is None:
+        raise ValueError('Source data unavailable; run make fetch when GitHub shell access is available')
+    supplement = directory / 'sources/gita-supplement.json'
+    inputs = [path]
+    if adapter == 'gita' and supplement.exists():
+        rows, complete, note = gita(path, supplement)
+        inputs.append(supplement)
+    else:
+        rows, complete, note = globals()[adapter](path)
+    return dict(schema=1, book=book['id'], complete=complete, note=note,
+                sources=[{'path':str(p.relative_to(directory)), 'sha256':digest(p)} for p in inputs], records=rows)
+
+
+def status(book):
+    directory = HERE / book['id']
+    corpus = read_json(directory / 'corpus.json', {})
+    source = read_json(directory / 'source-state.json', {})
+    rows = corpus.get('records', [])
+    paired = sum(bool(r.get('nt') and r.get('alignment')) for r in rows)
+    return dict(book=book['id'], clone=source.get('status', 'pending'), complete=corpus.get('complete', False),
+                units=len(rows), paired=paired, english_chapters=len(corpus.get('english', [])),
+                chapters=len({(r['division'], r['chapter']) for r in rows}))
+
+
+def readme(book):
+    directory = HERE / book['id']
+    summary = status(book)
+    source = read_json(directory / 'source-state.json', {})
+    corpus = read_json(directory / 'corpus.json', {})
+    text = '# ' + book['title'] + '\n\n'
+    text += '- 🟢 Book directory, `src/`, `ot/`, `nt/`, `tex/`, `pub/`, and `ebook/` created.\n'
+    text += f"- {'🟢' if summary['clone'] == 'cloned' else '🔴' if summary['clone'] == 'blocked' else '⚪'} Source clone: [{book['repo']}](https://github.com/{book['repo']}). "
+    error = source.get('error', 'Not attempted.')
+    if 'Could not resolve host: github.com' in error:
+        error = 'Shell network cannot resolve github.com.'
+    text += ('Commit `' + source['commit'] + '`.\n') if source.get('commit') else (clean(error) + ' Retry `make fetch`; browser snapshots in `sources/` are not Git clones.\n')
+    text += '- 🟢 Indexing model recorded: ' + book['structure'] + '.\n'
+    if summary['units']:
+        text += f"- 🟢 OT normalized: {summary['units']} source units in {summary['chapters']} chapter/section files. {corpus.get('note', '')}\n"
+        text += f"- {'🟢' if summary['paired'] or summary['english_chapters'] else '⚪'} NT: {summary['paired']} explicitly paired source units; {summary['english_chapters']} independently indexed chapter files. " + book['english']['translator'] + '.\n'
+        text += f"- {'🟢' if summary['paired'] else '⚪'} TeX: " + ('paired chapters generated with `\u005cVerse` blocks.\n' if summary['paired'] else 'deferred until English is aligned; no guessed pairs generated.\n')
+    elif summary['english_chapters']:
+        text += '- ⚪ OT: original-language witness not acquired.\n'
+        text += f"- 🟢 NT: {summary['english_chapters']} independently indexed tablet/chapter files. {corpus.get('note', '')}\n"
+        text += '- ⚪ Aligned TeX: deferred until original text and a concordance are available.\n'
+    else:
+        text += '- ⚪ OT extraction, NT acquisition, and aligned TeX: pending source acquisition and edition review.\n'
+    text += '- 🟢 Simplified `master.tex`, `Makefile`, and simple LD `cover.tex` configured.\n'
+    text += '- 🟢 KDP/Lulu paperback, hardcover, and EPUB targets configured; complete-work builds require validated text.\n'
+    text += '- ⚪ PDF/cover/EPUB builds and visual/publisher review: not run (standing instruction: do not build books).\n'
+    text += '- ⚪ Publication readiness: proofing, source/translation attribution, and platform review remain. No release files are claimed.\n\n'
+    text += ''.join('- 🔴 ' + issue + '\n' for issue in book.get('blockers', []))
+    text += '\n'.join('- ' + n for n in book['notes']) + '\n\n'
+    text += 'English lead: [' + book['english']['translator'] + '](' + book['english']['url'] + ').\n\n'
+    text += 'From this directory: `make fetch`, `make import`, `make validate`, `make plan`. '
+    text += 'See [the shared guide](../README.md). '
+    text += '`make pdf`, `make kdp`, `make lulu`, and `make ebook` build only when explicitly requested.\n'
+    begin, end = '<!-- logos:status:start -->', '<!-- logos:status:end -->'
+    report = begin + '\n' + text.rstrip() + '\n' + end
+    path = directory / 'README.md'
+    existing = path.read_text() if path.exists() else ''
+    if begin in existing and end in existing:
+        start, finish = existing.index(begin), existing.index(end) + len(end)
+        text = existing[:start] + report + existing[finish:]
+    else:
+        # Keep human-written notes outside the generated status region.
+        text = existing.rstrip() + ('\n\n' if existing else '') + report + '\n'
+    write(path, text)

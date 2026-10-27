@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/cltk/sanskrit_text_sacred_texts.git",
+  "status": "blocked",
+  "error": "Cloning into '/home/jason/obsidian/We The Nameless/logos/india-mahabharata/.src-clone-k597k1xm/checkout'...\nfatal: unable to access 'https://github.com/cltk/sanskrit_text_sacred_texts.git/': Could not resolve host: github.com"
+}

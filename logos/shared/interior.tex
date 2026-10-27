@@ -1,0 +1,72 @@
+% Shared interior: the book master supplies title, language, font, and content.
+\documentclass[11pt,twoside,openany]{book}
+\ifdefined\LogosWidth\else\def\LogosWidth{7in}\fi
+\ifdefined\LogosHeight\else\def\LogosHeight{10in}\fi
+\ifdefined\LogosIncludeCover\else\def\LogosIncludeCover{1}\fi
+\ifdefined\LogosPartial\else\def\LogosPartial{0}\fi
+\usepackage[paperwidth=\LogosWidth,paperheight=\LogosHeight,
+  inner=0.95in,outer=0.65in,top=0.7in,bottom=0.75in,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{FreeSerif}
+\ifnum\OriginalCJK=1
+  \usepackage{luatexja-fontspec}
+  \setmainjfont{\OriginalFontName}
+\fi
+\ifnum\OriginalDevanagari=1
+  \newfontfamily\OriginalFont[Renderer=HarfBuzz,Script=Devanagari]{\OriginalFontName}
+\else
+  \newfontfamily\OriginalFont[Renderer=HarfBuzz]{\OriginalFontName}
+\fi
+\usepackage{microtype}
+\usepackage[cmyk]{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{adjustbox}
+\usepackage{fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\input{../../ld-logo.tex}
+\input{../shared/cover-art.tex}
+\definecolor{OriginalInk}{cmyk}{0.62,0.38,0.25,0.43}
+\definecolor{RuleInk}{cmyk}{0.10,0.06,0.00,0.22}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[LO,RE]{\small\nouppercase{\BookTitle}}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45\baselineskip}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Chapter}[1]{\chapter*{\ChapterLabel\ #1}\markboth{\BookTitle}{\ChapterLabel\ #1}}
+\newcommand{\oP}[1]{{\setlength{\parskip}{0pt}\OriginalFont\color{OriginalInk}#1\par}}
+\newcommand{\eP}[1]{#1\par}
+% Keep each original and its English adjacent, while permitting page breaks
+% inside unusually long units. The reference is semantic, not an auto-counter.
+\newcommand{\Verse}[4]{%
+  \par\addvspace{0.7\baselineskip}\noindent
+  {\small\color{OriginalInk}#1}\par\nobreak
+  #2\nopagebreak[2]#3#4\par
+  {\color{RuleInk}\hrule height 0.25pt}\relax}
+\begin{document}
+\hypersetup{pdftitle={\BookTitle},pdfauthor={Logos Demos}}
+\ifnum\LogosIncludeCover=1
+  \thispagestyle{empty}\LogosFrontCover\null\clearpage
+\fi
+\thispagestyle{empty}
+\vspace*{0.18\textheight}
+\begin{center}
+{\Huge\BookTitle\par}\vspace{1em}
+{\Large Logos Demos\par}\vspace{2em}
+Original text and English translation\par
+\ifnum\LogosPartial=1
+\vspace{2em}{\large Incomplete source edition — reading proof}\par
+\fi
+\end{center}
+\clearpage
+\thispagestyle{empty}
+\small\input{edition.tex}\clearpage
+\setcounter{page}{1}
+\input{content.tex}
+% The print interior must have an even page count; the cover is excluded there.
+\clearpage
+\ifodd\value{page}\else\thispagestyle{empty}\null\clearpage\fi
+\end{document}

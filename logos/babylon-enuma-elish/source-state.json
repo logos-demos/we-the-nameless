@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/Communio-Templorum/cuneiform-text-corpus.git",
+  "status": "blocked",
+  "error": "Cloning into '/home/jason/obsidian/We The Nameless/logos/babylon-enuma-elish/.src-clone-mtkbbj1a/checkout'...\nfatal: unable to access 'https://github.com/Communio-Templorum/cuneiform-text-corpus.git/': Could not resolve host: github.com"
+}
