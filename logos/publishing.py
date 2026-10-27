@@ -145,10 +145,11 @@ def monochrome_pdf(source, target, cover=False):
 def interior(book, volume, trim='7x10', monochrome=False, minimum=0):
     directory = HERE / book['id']
     width, height = TRIMS[trim]
-    work = directory / 'build/interiors' / trim / f"volume-{volume['number']:02}"
+    work = directory / 'build/interiors' / trim / ('bw' if monochrome else 'color') / f"volume-{volume['number']:02}"
     prefix = (rf'\def\LogosWidth{{{width}in}}\def\LogosHeight{{{height}in}}\def\LogosIncludeCover{{0}}'
               + r'\def\LogosContentFile{' + volume['content'] + '}'
-              + r'\def\VolumeTitle{' + volume['title'] + '}')
+              + r'\def\VolumeTitle{' + volume['title'] + '}'
+              + rf'\def\LogosMonochrome{{{int(monochrome)}}}')
     if book.get('partial_reading'):
         prefix += r'\def\LogosPartial{1}'
     result = latex(book, 'master.tex', work, prefix)
@@ -225,15 +226,14 @@ def pdf_info(path):
 
 
 def print_profile(action):
-    monochrome = action.endswith('-bw')
-    if monochrome:
+    if action.endswith('-bw'):
         action = action[:-3]
     match = re.fullmatch(r'(kdp|lulu)(?:-(paperback|hardcover))?(?:-(simplecover))?(?:-(original|vectorized))?(?:-(7x10|8\.25x11))?(?:-(build|vectorize|check))?', action)
     if not match:
         raise ValueError('Print target: kdp|lulu[-paperback|-hardcover][-original|-vectorized][-7x10|-8.25x11][-build|-check]')
     provider, binding, _, processing, trim, stage = match.groups()
     return dict(provider=provider, binding=binding or 'paperback', processing=processing or ('vectorized' if provider == 'kdp' else 'original'),
-                trim=trim or '7x10', stage=stage or 'all', monochrome=monochrome)
+                trim=trim or '7x10', stage=stage or 'all', monochrome=binding != 'hardcover')
 
 
 def target_suffixes():
@@ -343,6 +343,8 @@ def print_book(book, action, plan_only=False, allow_partial=False):
     directory = HERE / book['id']
     output = directory / 'pub' / profile['provider']
     output.mkdir(parents=True, exist_ok=True)
+    if profile['stage'] in ('all','build'):
+        archive_incompatible_prints(book,profile['provider'])
     volumes = volume_plan(book)
     manifest = []
     for volume in volumes:
@@ -416,8 +418,20 @@ def print_book(book, action, plan_only=False, allow_partial=False):
         for processing,report in reports:write(output/f'{report_stem}-{processing}-report.json',report)
         manifest.append(reports[-1][1])
         print(f"{book['slug']}: {profile['provider']} {profile['binding']}{variant}, volume {volume['number']}/{len(volumes)}, {pages} pages",flush=True)
-    write(output/f"{book['slug']}-{profile['binding']}-{profile['trim']}{'-bw' if profile.get('monochrome') else ''}-manifest.json",
-          dict(book=book['id'],profile=profile,volumes=manifest))
+    if profile['stage']!='check':
+        write(output/f"{book['slug']}-{profile['binding']}-{profile['trim']}{'-bw' if profile.get('monochrome') else ''}-manifest.json",
+              dict(book=book['id'],profile=profile,volumes=manifest))
+
+
+def archive_incompatible_prints(book, provider):
+    """On an explicit build, retire prior binding/ink variants reversibly."""
+    directory=HERE/book['id']
+    for path in (directory/'pub'/provider).glob('*'):
+        match=re.search(r'-(paperback|hardcover)-(7x10|8\.25x11)(-bw)?-',path.name)
+        if match and path.is_file() and bool(match[3])!=(match[1]=='paperback'):
+            target=directory/'build/superseded'/digest(path)[:12]/path.relative_to(directory)
+            target.parent.mkdir(parents=True,exist_ok=True)
+            path.replace(target)
 
 def xhtml(title, body, language='en'):
     return ('<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n'
@@ -426,13 +440,33 @@ def xhtml(title, body, language='en'):
             '<meta charset="utf-8"/><link rel="stylesheet" href="style.css"/></head><body>' + body + '</body></html>')
 
 
-def epub_files(book, corpus, cover_image=None):
+def html_symbols(text):
+    # Match pipeline.tex's textcircled{R}; FreeSerif lacks U+24C7.
+    return text.replace('Ⓡ','<span class="circled" aria-label="circled R">R</span>')
+
+
+def epub_files(book, corpus, cover_image=None, monochrome=False, commentary=None):
     """EPUB3 content generation; separated from the build for synthetic tests."""
     records = validate(corpus, require_ready=True, allow_partial=True)
     title = book['title'] + ('' if corpus['complete'] else ' — Incomplete source edition')
     identifier = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, 'https://logos-demos.invalid/' + book['id'] + ('' if corpus['complete'] else '/partial')))
     files = {'META-INF/container.xml': '<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="EPUB/package.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'}
-    files['EPUB/style.css'] = 'body{font-family:serif;line-height:1.4;margin:5%;}h1,h2{text-align:center;}section.verse{margin:1.2em 0;border-bottom:1px solid #000;}p.original{font-family:Original,FallbackDeva,FallbackLatin,serif;}p.original,p.translation,p.cuneiform{color:#a00000;}p.cuneiform{font-family:Cuneiform,FallbackLatin,serif;}p.commentary{color:#003a99;}p{orphans:2;widows:2;}small{color:#000;}img{max-width:100%;max-height:95vh;}nav ol{list-style:none;}\n'
+    files['EPUB/style.css'] = '''body{font-family:English,serif;line-height:1.35;margin:5%;color:#000;}
+h1,h2{text-align:center;font-weight:normal;}section.verse{margin:1em 0;}
+.verse-number{text-align:center;border-top:1px solid #000;border-bottom:1px solid #000;padding:.3em 0;margin:0 0 .5em;}
+.parallel{display:table;table-layout:fixed;width:100%;}
+.english,.source{display:table-cell;vertical-align:top;width:50%;}
+.english{padding-right:.75em;border-right:1px solid #000;}.source{padding-left:.75em;}
+p.original{font-family:Original,FallbackDeva,FallbackLatin,serif;font-style:normal;}
+p.original,p.translation,p.cuneiform{color:#000;margin:.1em 0;}
+p.cuneiform{font-family:Cuneiform,FallbackLatin,serif;font-style:normal;overflow-wrap:break-word;}
+.commentary{font-family:English,serif;font-style:normal;color:#820000;margin:.8em 0;}
+.circled{display:inline-block;border:1px solid currentColor;border-radius:50%;width:1em;height:1em;line-height:1em;text-align:center;font-size:.85em;}
+p{orphans:2;widows:2;}img{max-width:100%;max-height:95vh;}nav ol{list-style:none;}
+@media(max-width:32em){.parallel,.english,.source{display:block;width:auto;}.english{border-right:0;padding-right:0;}.source{padding-left:0;margin-top:.65em;}}
+'''
+    if monochrome:
+        files['EPUB/style.css'] += '.translation{font-style:oblique;}.commentary{color:#000;font-style:normal;}\n'
     manifest = ['<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>', '<item id="css" href="style.css" media-type="text/css"/>']
     spine, links, groups = [], [], {}
     for row in records:
@@ -443,23 +477,53 @@ def epub_files(book, corpus, cover_image=None):
         manifest += ['<item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>', '<item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>']
         spine.append('<itemref idref="cover"/>')
     for index, ((division, chapter), rows) in enumerate(sorted(groups.items()), 1):
-        name, heading = f'chapter-{index:04}.xhtml', f"{book['title']} · {division[3:].replace('-', ' ').title()} {chapter}"
+        chapter_ref = str(int(chapter)) if len({key[0] for key in groups}) == 1 else str(int(division[:2]))+'.'+str(int(chapter))
+        heading = ('Prologue' if book.get('slug')=='gilgamesh' and chapter=='00' else
+                   (book.get('chapter_label') or ('Tablet' if book.get('civilization')=='babylon' else
+                    'Book' if book.get('civilization') in ('greece','rome') else 'Chapter'))+' '+chapter_ref)
+        name = f'chapter-{index:04}.xhtml'
         body = '<section epub:type="chapter"><h1>' + html.escape(heading) + '</h1>'
-        for row in sorted(rows, key=lambda r: int(r['unit'].split('-')[0])):
+        for number, row in enumerate(sorted(rows, key=lambda r: int(r['unit'].split('-')[0])), 1):
             original = '<br/>'.join(html.escape(line) for line in row.get('ot_lines', [row['ot']]))
             signs = '<p class="cuneiform" lang="akk-Xsux" xml:lang="akk-Xsux">' + html.escape(row['cuneiform']) + '</p>' if row.get('cuneiform') else ''
-            english = '<br/>'.join(html.escape(line) for line in row.get('nt_lines',[row['nt']]))
-            commentary = '<p class="commentary">' + html.escape(row['commentary']) + '</p>' if row.get('commentary') else ''
-            body += f'<section class="verse" id="v-{row["unit"]}"><small>{html.escape(row.get("label",row["unit"]))}</small>{signs}<p class="original" lang="{book["language"]}" xml:lang="{book["language"]}">{original}</p><p class="translation" lang="en" xml:lang="en">{english}</p>{commentary}</section>'
+            english = '<br/>'.join(html_symbols(html.escape(line)) for line in row.get('nt_lines',[row['nt']]))
+            note = (commentary or {}).get((division, chapter, row['unit']), '')
+            annotation = '<div class="commentary">' + commentary_html(note, f'v-{row["unit"]}-') + '</div>' if note else ''
+            language = row.get('language', book['language'])
+            body += (f'<section class="verse" id="v-{row["unit"]}"><p class="verse-number">{html.escape(chapter_ref)}:{number}</p>'
+                f'<div class="parallel"><div class="english"><p class="translation" lang="en" xml:lang="en">{english}</p></div>'
+                f'<div class="source">{signs}<p class="original" lang="{language}" xml:lang="{language}">{original}</p></div></div>{annotation}</section>')
         files['EPUB/' + name] = xhtml(heading, body + '</section>')
         manifest.append(f'<item id="c{index}" href="{name}" media-type="application/xhtml+xml"/>')
         spine.append(f'<itemref idref="c{index}"/>')
         links.append(f'<li><a href="{name}">{html.escape(heading)}</a></li>')
     files['EPUB/nav.xhtml'] = xhtml(title, '<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>' + ''.join(links) + '</ol></nav>')
     files['EPUB/package.opf'] = ('<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="pub-id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/">'
-        f'<dc:identifier id="pub-id">{identifier}</dc:identifier><dc:title>{html.escape(title)}</dc:title><dc:language>en</dc:language><dc:language>{book["language"]}</dc:language><dc:publisher>Logos Demos</dc:publisher><dc:description>Original text with English scaffolding. {html.escape(book["english"]["translator"])}</dc:description>'
+        f'<dc:identifier id="pub-id">{identifier}</dc:identifier><dc:title>{html.escape(title)}</dc:title><dc:language>en</dc:language><dc:language>{book["language"]}</dc:language><dc:publisher>Logos Demos</dc:publisher><dc:description>English translation: {html.escape(book["english"].get("credit",book["english"]["translator"]))}</dc:description>'
         '<meta property="dcterms:modified">2000-01-01T00:00:00Z</meta></metadata><manifest>' + ''.join(manifest) + '</manifest><spine>' + ''.join(spine) + '</spine></package>')
     return files
+
+
+def commentary_html(value, prefix=''):
+    """Convert the same editable TeX commentary used by the print interior.
+
+    Pandoc handles prose, emphasis, links, quotes and footnotes; refusing an
+    unsupported raw command prevents silently losing an editor's annotation.
+    """
+    if not value.strip():
+        return ''
+    # Color/voice wrappers retain their words in an ebook's commentary style.
+    from verses import group
+    for command in ('aB', 'aC', 'aK', 'cP'):
+        pattern = re.compile(r'\\' + command + r'\b(?:\[[^\]]*\])?\s*')
+        while (match := pattern.search(value)):
+            start, end, after = group(value, match.end())
+            value = value[:match.start()] + value[start:end] + value[after:]
+    result = subprocess.run(['pandoc', '--from=latex', '--to=html5', '--mathml', '--id-prefix='+prefix],
+                            input=value, text=True, capture_output=True, check=True)
+    if result.stderr.strip():
+        raise ValueError('EPUB commentary conversion: ' + result.stderr.strip())
+    return html_symbols(result.stdout)
 
 
 def write_epub(files, output):
@@ -527,7 +591,8 @@ def ebook(book, release=False, allow_partial=False, monochrome=False):
     work = directory / 'build/ebook'
     work.mkdir(parents=True, exist_ok=True)
     run(['pdftocairo', '-jpeg', '-singlefile', '-scale-to', '2560', cover_pdf, work / 'cover'], ROOT)
-    files = epub_files(book, corpus, (work / 'cover.jpg').read_bytes())
+    from verses import comments
+    files = epub_files(book, corpus, (work / 'cover.jpg').read_bytes(), monochrome, comments(directory))
     from fontTools.ttLib import TTFont
     def cmap(spec):
         if spec.get('font_path'):
@@ -542,7 +607,22 @@ def ebook(book, release=False, allow_partial=False, monochrome=False):
         files['EPUB/'+name]=data
         files['EPUB/package.opf']=files['EPUB/package.opf'].replace('</manifest>',f'<item id="font-{family}" href="{name}" media-type="{media}"/></manifest>')
         files['EPUB/style.css']+=f'@font-face{{font-family:{family};src:url("{name}");}}'
-    text=''.join(r['ot'] for r in corpus['records']);chars=set(text);primary=cmap(book)
+    english = (''.join(r['nt'] for r in corpus['records']) + ''.join(comments(directory).values()) + book['title']
+               + ''.join(chr(i) for i in range(32,127)) + '↩')
+    english=english.replace('Ⓡ','R')
+    coverage = cmap({'font':'FreeSerif'})
+    add_font('English', {'font':'FreeSerif'}, ''.join(c for c in set(english) if ord(c) in coverage))
+    leftovers = {c for c in english if not c.isspace() and ord(c) not in coverage}
+    if leftovers:
+        if not all(ord(c) in cmap(book) for c in leftovers):
+            # Circled R is supported by the same symbol fallback as print.
+            symbols = {'font':'DejaVu Sans'}
+            supported = {c for c in leftovers if ord(c) in cmap(symbols)}
+            if supported:add_font('EnglishSymbols',symbols,''.join(supported));leftovers-=supported
+        unsupported = {c for c in leftovers if ord(c) not in cmap(book)}
+        if unsupported:raise ValueError('English/commentary font coverage missing: '+repr(sorted(unsupported)))
+        files['EPUB/style.css'] += 'body,.commentary{font-family:English,EnglishSymbols,Original,serif;}'
+    text=''.join(r['ot'] for r in corpus['records'])+''.join(leftovers);chars=set(text);primary=cmap(book)
     add_font('Original',book,''.join(chars & {chr(c) for c in primary}))
     missing={c for c in chars if not c.isspace() and ord(c) not in primary}
     for family,name in [('FallbackDeva','Noto Serif Devanagari'),('FallbackLatin','FreeSerif')]:
@@ -556,7 +636,6 @@ def ebook(book, release=False, allow_partial=False, monochrome=False):
         add_font('Cuneiform',spec,''.join(used))
         leftovers={c for c in signs if not c.isspace() and ord(c) not in coverage}
         if leftovers:add_font('FallbackLatin',{'font':'FreeSerif'},''.join(leftovers))
-    if monochrome:files['EPUB/style.css']+='p.original,p.translation,p.cuneiform,p.commentary{color:#000;}'
     temp = work / (book['slug'] + ('-bw' if monochrome else '') + '.epub')
     write_epub(files, temp)
     check_epub(temp)
@@ -581,20 +660,20 @@ def suite(book):
                 destination.parent.mkdir(parents=True,exist_ok=True)
                 path.replace(destination)
     failures=[]
+    jobs=[]
     for monochrome in (False,True):
         suffix='-bw' if monochrome else ''
-        jobs=[('pdf'+suffix,lambda:pdf(book,monochrome=monochrome)),
-              ('ebook'+suffix,lambda:ebook(book,monochrome=monochrome))]
-        for profile in ('kdp','lulu','kdp-hardcover','lulu-hardcover'):
-            action=profile+suffix
-            jobs.append((action,lambda action=action:print_book(book,action)))
-        for name,job in jobs:
-            print(book['id']+': '+name,flush=True)
-            try:
-                job();report['stages'][name]={'status':'passed'}
-            except (ValueError,OSError,subprocess.SubprocessError) as error:
-                report['stages'][name]={'status':'failed','error':str(error)};failures.append(name+': '+str(error))
-            write(directory/'build-report.json',report);readme(book)
+        jobs += [('pdf'+suffix,lambda monochrome=monochrome:pdf(book,monochrome=monochrome)),
+                 ('ebook'+suffix,lambda monochrome=monochrome:ebook(book,monochrome=monochrome))]
+    for action in ('kdp','lulu','kdp-hardcover','lulu-hardcover'):
+        jobs.append((action,lambda action=action:print_book(book,action)))
+    for name,job in jobs:
+        print(book['id']+': '+name,flush=True)
+        try:
+            job();report['stages'][name]={'status':'passed'}
+        except (ValueError,OSError,subprocess.SubprocessError) as error:
+            report['stages'][name]={'status':'failed','error':str(error)};failures.append(name+': '+str(error))
+        write(directory/'build-report.json',report);readme(book)
     report['artifacts']={str(p.relative_to(directory)):{'bytes':p.stat().st_size,'sha256':digest(p)}
                          for pattern in ('*.pdf','pdf/*.pdf','ebook/*.epub','pub/*/*.pdf') for p in directory.glob(pattern)}
     write(directory/'build-report.json',report);readme(book)

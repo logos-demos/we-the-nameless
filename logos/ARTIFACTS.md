@@ -1,5 +1,7 @@
 # Built draft editions
 
+> Historical inventory: these files precede the 2026-10-27 text and typography revision. They have not been rebuilt for the current sources. Current verification is recorded in `source-review.json`.
+
 Every edition passed its twelve color/monochrome PDF, EPUB, KDP and Lulu paperback/hardcover targets. File hashes, source/edition identity, print volume counts and page-derived wrap dimensions were checked. EPUB builds ran EPUBCheck; publication builds checked embedded/outlined fonts and PDF structure.
 
 These are complete captured-source draft editions. OCR, inferred passage boundaries, and final publisher-template/visual proofing remain editorial work. Each book README records its exceptions.

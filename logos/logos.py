@@ -23,7 +23,7 @@ def scaffold():
             'cover.tex': '% Standalone front cover; print wraps use the same artwork.\n\\input{../shared/front.tex}\n',
             'content.tex': '% No chapters with verified bilingual alignment yet.\n',
         }
-        chapter_label = 'Tablet' if book['civilization'] == 'babylon' else 'Book' if book['civilization'] in ('greece', 'rome') else 'Chapter'
+        chapter_label = book.get('chapter_label') or ('Tablet' if book['civilization'] == 'babylon' else 'Book' if book['civilization'] in ('greece', 'rome') else 'Chapter')
         files['book.tex'] = ('% Book-specific semantic settings.\n\\def\\BookTitle{' + tex(book['title']) + '}\n'
             '\\def\\OriginalFontName{' + book['font'] + '}\n\\def\\OriginalLanguage{' + book['language'] + '}\n'
             '\\def\\ChapterLabel{' + chapter_label + '}\n'
@@ -32,18 +32,7 @@ def scaffold():
             '\\def\\OriginalBrahmi{' + str(int(book['language'] == 'sa-Brah')) + '}\n'
             '\\ifdefined\\CoverTrimWidth\\else\\def\\CoverTrimWidth{7}\\fi\n'
             '\\ifdefined\\CoverTrimHeight\\else\\def\\CoverTrimHeight{10}\\fi\n')
-        files['edition.tex'] = (tex(book['title']) + '. Original text and English scaffolding.\\par\n'
-            'English: ' + tex(book['english']['translator']) + '.\\par\n'
-            'Logos Demos draft edition. Translation, OCR, and passage boundaries await editorial proofing.\\par\n'
-            'Source repository: \\url{https://github.com/' + book['repo'] + '}.\\par\n'
-            'Preserved source and normalization provenance: \\texttt{sources/}, \\texttt{corpus.json}.\\par\n'
-            'Editorial review and translation attribution remain pending.\\par\n')
-        if book['civilization'] == 'india':
-            files['edition.tex'] += 'Brahmi is a modern transliteration of the Sanskrit source, not a facsimile of an ancient manuscript.\\par\n'
-        if book['slug'] in ('ramayana','mahabharata'):
-            files['edition.tex'] += 'Chapter and passage labels follow the ordered source edition; they are not newly assigned canonical verse numbers.\\par\n'
-        if book['civilization'] == 'babylon':
-            files['edition.tex'] += 'Cuneiform renders an identified manuscript alongside the composite Akkadian. Unreadable or unencoded signs use x; textual gaps remain visible.\\par\n'
+        files['edition.tex'] = 'English translation: ' + tex(book['english'].get('credit',book['english']['translator'])) + '.\\par\n'
         for name, content in files.items():
             if name in ('book.tex', 'edition.tex') or not (directory / name).exists():
                 write(directory / name, content)
@@ -63,7 +52,7 @@ No default build. Text and infrastructure commands:
 
 Explicit artifact builds (only run when requested):
   make gilgamesh / babylon / babylon-gilgamesh
-  make gilgamesh-suite       All PDF/EPUB and print variants, including B&W
+  make gilgamesh-suite       Both PDF/EPUB styles; B&W paperbacks, color hardcovers
   make gilgamesh-bw / gilgamesh-ebook-bw / gilgamesh-kdp-bw
   make bhagavad-gita-cover
   make bhagavad-gita-kdp / bhagavad-gita-lulu
@@ -91,7 +80,7 @@ def route(target):
 
 def doctor(book):
     import subprocess
-    requirements = ('git', 'lualatex', 'fc-match', 'pdfinfo', 'pdffonts', 'pdftocairo', 'qpdf', 'gs', 'epubcheck')
+    requirements = ('git', 'lualatex', 'fc-match', 'pdfinfo', 'pdffonts', 'pdftocairo', 'qpdf', 'gs', 'epubcheck', 'pandoc')
     result = {name: shutil.which(name) for name in requirements}
     for family in dict.fromkeys(('FreeSerif','Noto Serif Devanagari','DejaVu Sans',book['font'])):
         if family == book['font'] and book.get('font_path'):
@@ -135,6 +124,9 @@ def perform(action, book, args):
     elif action in ('import', 'normalize'):
         with locked(directory):
             corpus = read_json(Path(args.corpus)) if args.corpus else (acquire_local(book) if action == 'import' else read_json(directory / 'corpus.json', {}))
+            if action == 'import' and not args.corpus:
+                from editorial import refine
+                corpus = refine(book, corpus)
             if corpus.get('book') != book['id'] or corpus.get('schema') != 1:
                 raise ValueError('corpus.json must have schema=1 and the matching book ID')
             export(book, corpus)
@@ -181,7 +173,7 @@ def main(argv=None):
     parser.add_argument('book', nargs='?', default='all')
     parser.add_argument('--plan', action='store_true')
     parser.add_argument('--allow-partial', action='store_true')
-    parser.add_argument('--monochrome', action='store_true', help='Black text and rules; grayscale cover')
+    parser.add_argument('--monochrome', action='store_true', help='Slanted black English, upright black commentary; grayscale cover. Print ink follows binding.')
     parser.add_argument('--corpus', help='Reviewed schema=1 corpus to import; never infers alignment')
     args = parser.parse_args(argv)
     if args.action == 'scaffold':

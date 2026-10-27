@@ -7,46 +7,53 @@
         "division": "01-aeneid",
         "chapter": "01",
         "path": "tex/01-aeneid/01.tex",
-        "characters": 80682,
-        "units": 39
+        "characters": 80270,
+        "units": 245,
+        "estimated_lines": 2352
       },
       {
         "division": "01-aeneid",
         "chapter": "02",
         "path": "tex/01-aeneid/02.tex",
-        "characters": 84258,
-        "units": 33
+        "characters": 83802,
+        "units": 261,
+        "estimated_lines": 2505
       },
       {
         "division": "01-aeneid",
         "chapter": "03",
         "path": "tex/01-aeneid/03.tex",
-        "characters": 73225,
-        "units": 30
+        "characters": 72847,
+        "units": 219,
+        "estimated_lines": 2167
       },
       {
         "division": "01-aeneid",
         "chapter": "04",
         "path": "tex/01-aeneid/04.tex",
-        "characters": 76132,
-        "units": 28
+        "characters": 75702,
+        "units": 243,
+        "estimated_lines": 2250
       },
       {
         "division": "01-aeneid",
         "chapter": "05",
         "path": "tex/01-aeneid/05.tex",
-        "characters": 89487,
-        "units": 34
+        "characters": 89011,
+        "units": 272,
+        "estimated_lines": 2592
       },
       {
         "division": "01-aeneid",
         "chapter": "06",
         "path": "tex/01-aeneid/06.tex",
-        "characters": 96044,
-        "units": 33
+        "characters": 95526,
+        "units": 292,
+        "estimated_lines": 2833
       }
     ],
-    "title": "Volume 1"
+    "title": "Volume 1",
+    "estimated_pages": 327
   },
   {
     "number": 2,
@@ -56,45 +63,52 @@
         "division": "01-aeneid",
         "chapter": "07",
         "path": "tex/01-aeneid/07.tex",
-        "characters": 85175,
-        "units": 39
+        "characters": 84731,
+        "units": 261,
+        "estimated_lines": 2523
       },
       {
         "division": "01-aeneid",
         "chapter": "08",
         "path": "tex/01-aeneid/08.tex",
-        "characters": 75741,
-        "units": 28
+        "characters": 75333,
+        "units": 232,
+        "estimated_lines": 2229
       },
       {
         "division": "01-aeneid",
         "chapter": "09",
         "path": "tex/01-aeneid/09.tex",
-        "characters": 85567,
-        "units": 28
+        "characters": 85089,
+        "units": 267,
+        "estimated_lines": 2566
       },
       {
         "division": "01-aeneid",
         "chapter": "10",
         "path": "tex/01-aeneid/10.tex",
-        "characters": 98935,
-        "units": 36
+        "characters": 98379,
+        "units": 314,
+        "estimated_lines": 2981
       },
       {
         "division": "01-aeneid",
         "chapter": "11",
         "path": "tex/01-aeneid/11.tex",
-        "characters": 99327,
-        "units": 32
+        "characters": 98757,
+        "units": 317,
+        "estimated_lines": 2971
       },
       {
         "division": "01-aeneid",
         "chapter": "12",
         "path": "tex/01-aeneid/12.tex",
-        "characters": 104035,
-        "units": 36
+        "characters": 103441,
+        "units": 333,
+        "estimated_lines": 3106
       }
     ],
-    "title": "Volume 2"
+    "title": "Volume 2",
+    "estimated_pages": 364
   }
 ]

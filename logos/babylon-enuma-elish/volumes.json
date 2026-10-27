@@ -7,52 +7,60 @@
         "division": "01-enuma-elish",
         "chapter": "01",
         "path": "tex/01-enuma-elish/01.tex",
-        "characters": 15795,
-        "units": 162
+        "characters": 16032,
+        "units": 54,
+        "estimated_lines": 590
       },
       {
         "division": "01-enuma-elish",
         "chapter": "02",
         "path": "tex/01-enuma-elish/02.tex",
-        "characters": 16085,
-        "units": 162
+        "characters": 16297,
+        "units": 57,
+        "estimated_lines": 607
       },
       {
         "division": "01-enuma-elish",
         "chapter": "03",
         "path": "tex/01-enuma-elish/03.tex",
-        "characters": 14110,
-        "units": 138
+        "characters": 14176,
+        "units": 47,
+        "estimated_lines": 516
       },
       {
         "division": "01-enuma-elish",
         "chapter": "04",
         "path": "tex/01-enuma-elish/04.tex",
-        "characters": 15139,
-        "units": 146
+        "characters": 15314,
+        "units": 53,
+        "estimated_lines": 570
       },
       {
         "division": "01-enuma-elish",
         "chapter": "05",
         "path": "tex/01-enuma-elish/05.tex",
-        "characters": 14488,
-        "units": 158
+        "characters": 14339,
+        "units": 52,
+        "estimated_lines": 538
       },
       {
         "division": "01-enuma-elish",
         "chapter": "06",
         "path": "tex/01-enuma-elish/06.tex",
-        "characters": 17549,
-        "units": 166
+        "characters": 17794,
+        "units": 63,
+        "estimated_lines": 669
       },
       {
         "division": "01-enuma-elish",
         "chapter": "07",
         "path": "tex/01-enuma-elish/07.tex",
-        "characters": 19299,
-        "units": 166
+        "characters": 19373,
+        "units": 68,
+        "estimated_lines": 711
       }
     ],
-    "title": ""
+    "title": "",
+    "estimated_pages": 94
   }
 ]

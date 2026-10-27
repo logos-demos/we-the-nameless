@@ -7,16 +7,18 @@
     "repo": "lurnake/world-myth-archive",
     "language": "akk",
     "font": "FreeSerif",
-    "structure": "12 tablets; manuscript witnesses and line numbering vary",
+    "structure": "prologue and 7 chapters in the supplied eog.pdf; composite Akkadian and Sumerian witnesses",
     "notes": [
-      "The eBL standard Babylonian reconstruction and Andrew R. George English supply all twelve surviving tablet editions. Lacunae and missing English are explicit.",
-      "Cuneiform is a normalized rendering of one identified manuscript per line, displayed alongside the composite Akkadian; unreadable or unencoded signs use x."
+      "English follows the supplied eog.pdf, preserving its narrative order. The title page spells the translator Sanders; bibliographic attribution is N. K. Sandars.",
+      "Source passages are a draft concordance to identified Standard/Old Babylonian eBL and Sumerian ETCSL witnesses; Sandars is a composite prose retelling, not a twelve-tablet edition."
     ],
     "english": {
-      "translator": "Andrew R. George and eBL collaborators; see source chapter credits",
-      "url": "https://www.ebl.lmu.de/corpus/L/1/4"
+      "translator": "N. K. Sandars",
+      "url": "sources/sandars-eog.pdf",
+      "credit": "N. K. Sandars"
     },
-    "blockers": []
+    "blockers": [],
+    "chapter_label": "Chapter"
   },
   {
     "id": "babylon-enuma-elish",
@@ -33,7 +35,8 @@
     ],
     "english": {
       "translator": "Benjamin R. Foster (eBL edition)",
-      "url": "https://www.ebl.lmu.de/corpus/L/1/2"
+      "url": "https://www.ebl.lmu.de/corpus/L/1/2",
+      "credit": "Benjamin R. Foster"
     },
     "blockers": []
   },
@@ -52,7 +55,8 @@
     ],
     "english": {
       "translator": "James Legge (1882)",
-      "url": "https://tianmu.org/good-work-library/confucian/general-texts/the-i-ching-james-legge"
+      "url": "https://tianmu.org/good-work-library/confucian/general-texts/the-i-ching-james-legge",
+      "credit": "James Legge"
     },
     "blockers": [],
     "font_path": "../fonts/NotoSerifCJKtc-Regular.otf"
@@ -72,7 +76,8 @@
     ],
     "english": {
       "translator": "Lionel Giles",
-      "url": "https://www.gutenberg.org/ebooks/132"
+      "url": "https://www.gutenberg.org/ebooks/132",
+      "credit": "Lionel Giles"
     },
     "blockers": [],
     "font_path": "../fonts/NotoSerifCJKtc-Regular.otf"
@@ -88,11 +93,12 @@
     "structure": "120 chapters in the received edition; first 80 have distinct authorship history",
     "notes": [
       "All 120 received Chinese chapters. English changes from Joly to Bonsall at chapter 57.",
-      "Chapters 57–120 are OCR from archived HKU Bonsall scans. Paragraph matching is a draft multilingual concordance."
+      "The source review removes Gutenberg errata from the novel, applies explicit corrections, reattaches scan-boundary overlaps, and records conservative OCR repairs. Chapter identity is explicit; new clause boundaries remain draft concordances."
     ],
     "english": {
       "translator": "H. Bencraft Joly (1–56); Bramwell Seaton Bonsall (57–120; OCR)",
-      "url": "https://www.gutenberg.org/ebooks/9603"
+      "url": "https://www.gutenberg.org/ebooks/9603",
+      "credit": "H. Bencraft Joly (1–56); B. S. Bonsall (57–120)"
     },
     "blockers": [],
     "font_path": "../fonts/NotoSerifCJKtc-Regular.otf"
@@ -107,12 +113,13 @@
     "font": "Noto Sans Brahmi",
     "structure": "18 chapters, 701 source verse positions including the additional Arjuna question at 13.1",
     "notes": [
-      "640 paired ranges cover 701 source positions, including the additional Arjuna question at 13.1; separately captured evidence repairs 2.17.",
+      "640 upstream paired ranges cover 701 source positions, including the additional Arjuna question at 13.1; separately captured evidence repairs 2.17.",
       "Brahmi is a modern mechanical transliteration. Upstream Devanagari and unmapped source marks are preserved."
     ],
     "english": {
       "translator": "Swami Sivananda (sampled wording matches; full attribution review pending)",
-      "url": "https://bhagavadgita.com/"
+      "url": "https://bhagavadgita.com/",
+      "credit": "Swami Sivananda"
     },
     "blockers": [],
     "font_path": "../fonts/NotoSansBrahmi-Regular.ttf"
@@ -132,7 +139,8 @@
     ],
     "english": {
       "translator": "Manmatha Nath Dutt; ordered Itihāsa parallel corpus (OCR and alignment unreviewed)",
-      "url": "https://github.com/rahular/itihasa/tree/gh-pages/res"
+      "url": "https://github.com/rahular/itihasa/tree/gh-pages/res",
+      "credit": "Manmatha Nath Dutt"
     },
     "blockers": [],
     "font_path": "../fonts/NotoSansBrahmi-Regular.ttf"
@@ -152,7 +160,8 @@
     ],
     "english": {
       "translator": "Manmatha Nath Dutt; ordered Itihāsa parallel corpus (OCR and alignment unreviewed)",
-      "url": "https://github.com/rahular/itihasa/tree/gh-pages/res"
+      "url": "https://github.com/rahular/itihasa/tree/gh-pages/res",
+      "credit": "Manmatha Nath Dutt"
     },
     "blockers": [],
     "font_path": "../fonts/NotoSansBrahmi-Regular.ttf"
@@ -172,7 +181,8 @@
     ],
     "english": {
       "translator": "A. T. Murray (Perseus eng3; TEI header verified)",
-      "url": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0012/tlg001"
+      "url": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0012/tlg001",
+      "credit": "A. T. Murray"
     },
     "blockers": []
   },
@@ -191,7 +201,8 @@
     ],
     "english": {
       "translator": "A. T. Murray (Perseus eng3; TEI header verified)",
-      "url": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0012/tlg002"
+      "url": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0012/tlg002",
+      "credit": "A. T. Murray"
     },
     "blockers": []
   },
@@ -206,11 +217,12 @@
     "structure": "12 books, numbered Latin lines; Dryden uses a different English line count",
     "notes": [
       "Numbered Perseus Latin and Dryden English use an anchored Williams translation as a semantic bridge. Draft boundaries preserve all text.",
-      "Greenough editorial deletions, including the Helen episode, are retained in brackets. Dryden arguments appear in blue."
+      "Greenough editorial deletions, including the Helen episode, are retained in brackets. Dryden arguments remain in the source apparatus; editorial commentary is empty."
     ],
     "english": {
       "translator": "John Dryden",
-      "url": "https://www.gutenberg.org/ebooks/228"
+      "url": "https://www.gutenberg.org/ebooks/228",
+      "credit": "John Dryden"
     },
     "blockers": []
   },
@@ -229,7 +241,8 @@
     ],
     "english": {
       "translator": "J. Lesslie Hall (1892)",
-      "url": "https://www.gutenberg.org/ebooks/16328"
+      "url": "https://www.gutenberg.org/ebooks/16328",
+      "credit": "J. Lesslie Hall"
     },
     "blockers": []
   }

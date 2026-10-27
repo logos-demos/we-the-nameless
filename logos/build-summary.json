@@ -241,5 +241,7 @@
       }
     }
   ],
-  "verified": true
+  "verified": false,
+  "current_revision_built": false,
+  "current_revision_note": "2026-10-27 typography/source revision; retained artifact inventory is historical. No actual edition builds run."
 }

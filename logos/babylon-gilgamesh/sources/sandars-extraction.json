@@ -1,0 +1,5 @@
+{
+  "pdf_sha256": "81a4bf89d2a4c934a516cae765c3a52b33806ec18dd24fce1b2040beea522837",
+  "text_sha256": "97067af39d5b558feefa0c72fc27ffbb8729e8f61ad0dd662a3cfaaef5e5174f",
+  "method": "pdftotext -layout; no OCR"
+}

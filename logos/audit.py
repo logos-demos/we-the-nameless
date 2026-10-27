@@ -11,7 +11,7 @@ from pipeline import CATALOG,HERE,check_generated,digest,edition_identity,read_j
 from publishing import page_limits,cover_geometry
 
 STAGES=('pdf','ebook','kdp','lulu','kdp-hardcover','lulu-hardcover')
-REQUIRED={name+suffix for name in STAGES for suffix in ('','-bw')}
+REQUIRED=set(STAGES)|{'pdf-bw','ebook-bw'}
 
 
 def audit(book):
@@ -34,7 +34,7 @@ def audit(book):
     volumes=read_json(root/'volumes.json');pages={}
     for provider in ('kdp','lulu'):
         for binding in ('paperback','hardcover'):
-            for suffix in ('','-bw'):
+            for suffix in (('-bw',) if binding=='paperback' else ('',)):
                 path=root/'pub'/provider/f"{book['slug']}-{binding}-7x10{suffix}-manifest.json"
                 manifest=read_json(path,{})
                 if len(manifest.get('volumes',[]))!=len(volumes):raise ValueError('publication manifest has the wrong volume count: '+str(path))
@@ -48,7 +48,7 @@ def audit(book):
                     for name,checksum in proof['files'].items():
                         if digest(path.parent/name)!=checksum:raise ValueError('publication provenance mismatch: '+name)
                     count+=n
-                pages[f'{provider}-{binding}{suffix}']=count
+                pages[f'{provider}-{binding}']=count
     return dict(book=book['id'],title=book['title'],units=len(data['records']),volumes=len(volumes),
                 reading_pdf=str(root/'master.pdf'),epub=str(root/'ebook'/f"{book['slug']}.epub"),
                 files=len(artifacts),bytes=sum(r['bytes'] for r in artifacts.values()),pages=pages)
@@ -61,12 +61,12 @@ def main():
     for book in CATALOG:
         try:
             result=audit(book);results.append(result)
-            print(f"{book['slug']}: all 12 targets, {result['volumes']} volume(s), {result['files']} artifacts verified",flush=True)
+            print(f"{book['slug']}: all 8 targets, {result['volumes']} volume(s), {result['files']} artifacts verified",flush=True)
         except (ValueError,OSError,KeyError,TypeError) as error:
             failures.append(book['id']+': '+str(error));print(failures[-1],file=sys.stderr,flush=True)
     if failures:return 1
     if args.index:
-        text='# Built draft editions\n\nEvery edition passed its twelve color/monochrome PDF, EPUB, KDP and Lulu paperback/hardcover targets. File hashes, source/edition identity, print volume counts and page-derived wrap dimensions were checked. EPUB builds ran EPUBCheck; publication builds checked embedded/outlined fonts and PDF structure.\n\n'
+        text='# Built draft editions\n\nEvery edition passed its eight reading PDF/EPUB and KDP/Lulu print targets: monochrome paperbacks and color hardcovers. File hashes, source/edition identity, print volume counts and page-derived wrap dimensions were checked. EPUB builds ran EPUBCheck; publication builds checked embedded/outlined fonts and PDF structure.\n\n'
         text+='These are complete captured-source draft editions. OCR, inferred passage boundaries, and final publisher-template/visual proofing remain editorial work. Each book README records its exceptions.\n\n'
         text+='| Edition | Paired blocks | Print volumes | KDP paperback pages | Reading PDF | EPUB | Print files |\n| --- | ---: | ---: | ---: | --- | --- | --- |\n'
         for book,result in zip(CATALOG,results):

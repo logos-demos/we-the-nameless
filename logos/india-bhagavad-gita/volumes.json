@@ -7,129 +7,148 @@
         "division": "01-bhagavad-gita",
         "chapter": "01",
         "path": "tex/01-bhagavad-gita/01.tex",
-        "characters": 10847,
-        "units": 35
+        "characters": 10851,
+        "units": 33,
+        "estimated_lines": 320
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "02",
         "path": "tex/01-bhagavad-gita/02.tex",
-        "characters": 17498,
-        "units": 71
+        "characters": 17508,
+        "units": 66,
+        "estimated_lines": 570
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "03",
         "path": "tex/01-bhagavad-gita/03.tex",
-        "characters": 10137,
-        "units": 41
+        "characters": 10141,
+        "units": 39,
+        "estimated_lines": 337
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "04",
         "path": "tex/01-bhagavad-gita/04.tex",
-        "characters": 10216,
-        "units": 41
+        "characters": 10218,
+        "units": 40,
+        "estimated_lines": 342
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "05",
         "path": "tex/01-bhagavad-gita/05.tex",
         "characters": 7329,
-        "units": 27
+        "units": 27,
+        "estimated_lines": 240
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "06",
         "path": "tex/01-bhagavad-gita/06.tex",
         "characters": 11272,
-        "units": 44
+        "units": 44,
+        "estimated_lines": 381
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "07",
         "path": "tex/01-bhagavad-gita/07.tex",
-        "characters": 6857,
-        "units": 30
+        "characters": 6865,
+        "units": 26,
+        "estimated_lines": 228
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "08",
         "path": "tex/01-bhagavad-gita/08.tex",
         "characters": 7284,
-        "units": 23
+        "units": 23,
+        "estimated_lines": 224
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "09",
         "path": "tex/01-bhagavad-gita/09.tex",
-        "characters": 8145,
-        "units": 32
+        "characters": 8153,
+        "units": 28,
+        "estimated_lines": 257
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "10",
         "path": "tex/01-bhagavad-gita/10.tex",
-        "characters": 9895,
-        "units": 39
+        "characters": 9899,
+        "units": 37,
+        "estimated_lines": 324
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "11",
         "path": "tex/01-bhagavad-gita/11.tex",
         "characters": 15379,
-        "units": 50
+        "units": 50,
+        "estimated_lines": 462
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "12",
         "path": "tex/01-bhagavad-gita/12.tex",
-        "characters": 4604,
-        "units": 16
+        "characters": 4606,
+        "units": 15,
+        "estimated_lines": 142
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "13",
         "path": "tex/01-bhagavad-gita/13.tex",
-        "characters": 8087,
-        "units": 31
+        "characters": 8091,
+        "units": 29,
+        "estimated_lines": 261
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "14",
         "path": "tex/01-bhagavad-gita/14.tex",
-        "characters": 6135,
-        "units": 21
+        "characters": 6141,
+        "units": 18,
+        "estimated_lines": 180
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "15",
         "path": "tex/01-bhagavad-gita/15.tex",
-        "characters": 5028,
-        "units": 19
+        "characters": 5030,
+        "units": 18,
+        "estimated_lines": 163
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "16",
         "path": "tex/01-bhagavad-gita/16.tex",
         "characters": 5613,
-        "units": 19
+        "units": 19,
+        "estimated_lines": 178
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "17",
         "path": "tex/01-bhagavad-gita/17.tex",
-        "characters": 6698,
-        "units": 26
+        "characters": 6702,
+        "units": 24,
+        "estimated_lines": 216
       },
       {
         "division": "01-bhagavad-gita",
         "chapter": "18",
         "path": "tex/01-bhagavad-gita/18.tex",
-        "characters": 18496,
-        "units": 75
+        "characters": 18506,
+        "units": 70,
+        "estimated_lines": 602
       }
     ],
-    "title": ""
+    "title": "",
+    "estimated_pages": 121
   }
 ]

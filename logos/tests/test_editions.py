@@ -162,11 +162,15 @@ class DraftEditionTests(unittest.TestCase):
             ops=result.pages[0].get_contents().operations
             self.assertEqual([list(v) for v,op in ops if op==b'g'],[[0],[1]])
 
-    def test_monochrome_print_alias_is_a_real_profile(self):
+    def test_binding_selects_print_ink_even_for_legacy_aliases(self):
         profile=pub.print_profile('kdp-hardcover-bw')
-        self.assertTrue(profile['monochrome'])
+        self.assertFalse(profile['monochrome'])
         self.assertEqual(profile['trim'],'7x10')
-        self.assertLess(pub.cover_geometry(profile,200,7,10)['spine'],pub.cover_geometry(pub.print_profile('kdp-hardcover'),200,7,10)['spine'])
+        for provider in ('kdp','lulu'):
+            self.assertTrue(pub.print_profile(provider)['monochrome'])
+            self.assertTrue(pub.print_profile(provider+'-paperback')['monochrome'])
+            self.assertFalse(pub.print_profile(provider+'-hardcover')['monochrome'])
+            self.assertFalse(pub.print_profile(provider+'-hardcover-bw')['monochrome'])
 
 
 if __name__=='__main__':unittest.main()

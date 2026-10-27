@@ -7,60 +7,69 @@
         "division": "01-iliad",
         "chapter": "01",
         "path": "tex/01-iliad/01.tex",
-        "characters": 62376,
-        "units": 123
+        "characters": 62170,
+        "units": 226,
+        "estimated_lines": 1900
       },
       {
         "division": "01-iliad",
         "chapter": "02",
         "path": "tex/01-iliad/02.tex",
-        "characters": 89589,
-        "units": 174
+        "characters": 89321,
+        "units": 308,
+        "estimated_lines": 2688
       },
       {
         "division": "01-iliad",
         "chapter": "03",
         "path": "tex/01-iliad/03.tex",
-        "characters": 47539,
-        "units": 93
+        "characters": 47391,
+        "units": 167,
+        "estimated_lines": 1437
       },
       {
         "division": "01-iliad",
         "chapter": "04",
         "path": "tex/01-iliad/04.tex",
-        "characters": 56493,
-        "units": 109
+        "characters": 56305,
+        "units": 203,
+        "estimated_lines": 1735
       },
       {
         "division": "01-iliad",
         "chapter": "05",
         "path": "tex/01-iliad/05.tex",
-        "characters": 93597,
-        "units": 181
+        "characters": 93293,
+        "units": 333,
+        "estimated_lines": 2858
       },
       {
         "division": "01-iliad",
         "chapter": "06",
         "path": "tex/01-iliad/06.tex",
-        "characters": 53961,
-        "units": 106
+        "characters": 53789,
+        "units": 192,
+        "estimated_lines": 1645
       },
       {
         "division": "01-iliad",
         "chapter": "07",
         "path": "tex/01-iliad/07.tex",
-        "characters": 49534,
-        "units": 97
+        "characters": 49374,
+        "units": 177,
+        "estimated_lines": 1513
       },
       {
         "division": "01-iliad",
         "chapter": "08",
         "path": "tex/01-iliad/08.tex",
-        "characters": 58414,
-        "units": 114
+        "characters": 58216,
+        "units": 213,
+        "estimated_lines": 1816
       }
     ],
-    "title": "Volume 1"
+    "title": "Volume 1",
+    "estimated_pages": 347
   },
   {
     "number": 2,
@@ -70,60 +79,69 @@
         "division": "01-iliad",
         "chapter": "09",
         "path": "tex/01-iliad/09.tex",
-        "characters": 73700,
-        "units": 142
+        "characters": 73462,
+        "units": 261,
+        "estimated_lines": 2246
       },
       {
         "division": "01-iliad",
         "chapter": "10",
         "path": "tex/01-iliad/10.tex",
-        "characters": 59621,
-        "units": 116
+        "characters": 59419,
+        "units": 217,
+        "estimated_lines": 1839
       },
       {
         "division": "01-iliad",
         "chapter": "11",
         "path": "tex/01-iliad/11.tex",
-        "characters": 88199,
-        "units": 169
+        "characters": 87905,
+        "units": 316,
+        "estimated_lines": 2685
       },
       {
         "division": "01-iliad",
         "chapter": "12",
         "path": "tex/01-iliad/12.tex",
-        "characters": 48466,
-        "units": 94
+        "characters": 48306,
+        "units": 174,
+        "estimated_lines": 1484
       },
       {
         "division": "01-iliad",
         "chapter": "13",
         "path": "tex/01-iliad/13.tex",
-        "characters": 88460,
-        "units": 165
+        "characters": 88146,
+        "units": 322,
+        "estimated_lines": 2739
       },
       {
         "division": "01-iliad",
         "chapter": "14",
         "path": "tex/01-iliad/14.tex",
-        "characters": 54459,
-        "units": 104
+        "characters": 54269,
+        "units": 199,
+        "estimated_lines": 1689
       },
       {
         "division": "01-iliad",
         "chapter": "15",
         "path": "tex/01-iliad/15.tex",
-        "characters": 78382,
-        "units": 150
+        "characters": 78108,
+        "units": 287,
+        "estimated_lines": 2439
       },
       {
         "division": "01-iliad",
         "chapter": "16",
         "path": "tex/01-iliad/16.tex",
-        "characters": 91332,
-        "units": 174
+        "characters": 91024,
+        "units": 328,
+        "estimated_lines": 2814
       }
     ],
-    "title": "Volume 2"
+    "title": "Volume 2",
+    "estimated_pages": 399
   },
   {
     "number": 3,
@@ -133,59 +151,68 @@
         "division": "01-iliad",
         "chapter": "17",
         "path": "tex/01-iliad/17.tex",
-        "characters": 79972,
-        "units": 153
+        "characters": 79700,
+        "units": 289,
+        "estimated_lines": 2475
       },
       {
         "division": "01-iliad",
         "chapter": "18",
         "path": "tex/01-iliad/18.tex",
-        "characters": 64424,
-        "units": 122
+        "characters": 64210,
+        "units": 229,
+        "estimated_lines": 1968
       },
       {
         "division": "01-iliad",
         "chapter": "19",
         "path": "tex/01-iliad/19.tex",
-        "characters": 44033,
-        "units": 85
+        "characters": 43883,
+        "units": 160,
+        "estimated_lines": 1353
       },
       {
         "division": "01-iliad",
         "chapter": "20",
         "path": "tex/01-iliad/20.tex",
-        "characters": 52649,
-        "units": 100
+        "characters": 52481,
+        "units": 184,
+        "estimated_lines": 1603
       },
       {
         "division": "01-iliad",
         "chapter": "21",
         "path": "tex/01-iliad/21.tex",
-        "characters": 64107,
-        "units": 123
+        "characters": 63891,
+        "units": 231,
+        "estimated_lines": 1979
       },
       {
         "division": "01-iliad",
         "chapter": "22",
         "path": "tex/01-iliad/22.tex",
-        "characters": 54039,
-        "units": 104
+        "characters": 53855,
+        "units": 196,
+        "estimated_lines": 1663
       },
       {
         "division": "01-iliad",
         "chapter": "23",
         "path": "tex/01-iliad/23.tex",
-        "characters": 93930,
-        "units": 179
+        "characters": 93616,
+        "units": 336,
+        "estimated_lines": 2877
       },
       {
         "division": "01-iliad",
         "chapter": "24",
         "path": "tex/01-iliad/24.tex",
-        "characters": 84663,
-        "units": 161
+        "characters": 84357,
+        "units": 314,
+        "estimated_lines": 2652
       }
     ],
-    "title": "Volume 3"
+    "title": "Volume 3",
+    "estimated_pages": 369
   }
 ]

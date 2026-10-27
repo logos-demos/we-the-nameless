@@ -65,6 +65,8 @@ def edition_identity(book):
     directory = HERE/book['id']
     inputs = [directory/name for name in ('corpus.json','generated.json','book.tex','edition.tex','master.tex','cover.tex')]
     inputs += sorted((HERE/'shared').glob('*.tex')) + sorted((HERE/'fonts').glob('*tf'))
+    inputs += sorted((directory/'tex').rglob('*.tex'))
+    inputs += [HERE/name for name in ('pipeline.py','publishing.py','verses.py')]
     inputs += [ROOT/'ld-logo.tex',ROOT/'bin/kdp_cover_geometry.py',ROOT/'bin/lulu_cover_geometry.py']
     return hashlib.sha256((json.dumps(book,sort_keys=True,ensure_ascii=False)+''.join(digest(p) for p in inputs if p.is_file())).encode()).hexdigest()
 
@@ -76,8 +78,13 @@ def check_generated(book):
     if not marker.exists() or marker.read_text().strip() != digest(directory / 'corpus.json'):
         raise ValueError('corpus.json changed after normalization; run make normalize')
     generated = read_json(directory / 'generated.json', {})
-    if not generated or any(not (directory / path).exists() or digest(directory / path) != checksum
-                            for path, checksum in generated.items()):
+    from verses import body_hash
+    editable = read_json(directory / 'editable-tex.json', {})
+    def matches(path, checksum):
+        file = directory / path
+        return file.exists() and (digest(file) == checksum or
+            path in editable and body_hash(file.read_text()) == editable[path]['body_sha256'])
+    if not generated or any(not matches(path, checksum) for path, checksum in generated.items()):
         raise ValueError('Generated text is absent or changed; run make normalize before building')
     for source in corpus.get('sources', []):
         path = directory / source['path']
@@ -124,6 +131,27 @@ def brahmi_tex(value):
             family = 'DevanagariFallback' if 0x0900 <= ord(c) <= 0x097f else 'LatinFallback'
             parts.append('{\\' + family + ' ' + tex(c) + '}')
     return r'\brahmi{' + ''.join(parts) + '}'
+
+
+def cuneiform_tex(value):
+    # A manuscript word can contain more signs than fit a narrow verse column.
+    # Offer sign-boundary breaks in long words, without adding printed hyphens.
+    def word(match):
+        text=match[0]
+        return r'\allowbreak{}'.join(tex(text[i:i+6]) for i in range(0,len(text),6))
+    return re.sub(r'[\U00012000-\U0001254f]{10,}',word,tex(value))
+
+
+def reference_label(row):
+    labels=[]
+    for ref in row.get('source_references',[]):
+        if ref.get('family'):
+            labels.append(str(ref['family'])+' '+str(ref.get('tablet',''))+':'+str(ref.get('line',ref.get('section',''))))
+        elif ref.get('original_clauses'):
+            labels.append('source clauses '+'-'.join(map(str,ref['original_clauses'])))
+        else:
+            labels.append(str(ref.get('label',ref.get('source_line',ref.get('unit',row['unit'])))))
+    return '; '.join(dict.fromkeys(labels)) or str(row.get('label',row['unit']))
 
 
 def clone(book):
@@ -651,11 +679,15 @@ def export(book, corpus):
         corpus = brahmi(corpus)
     records = validate(corpus)
     directory = HERE / book['id']
+    from verses import body_hash, comments
+    authored = comments(directory)
+    editable = {}
     groups = {}
     for row in records:
         groups.setdefault((row['division'], row['chapter']), []).append(row)
     for row in corpus.get('english', []):
         groups.setdefault((row['division'], row['chapter']), [])
+    division_count = len({r['division'] for r in records})
     with tempfile.TemporaryDirectory(prefix='.export-', dir=directory) as staging:
         staging = Path(staging)
         for layer in ('ot', 'nt', 'tex', 'ot-devanagari', 'volumes'):
@@ -675,20 +707,28 @@ def export(book, corpus):
                     write(staging / layer / division / (chapter + '.md'), text)
             # Only a whole explicitly aligned chapter becomes TeX.
             if rows and all(r.get('nt') and r.get('alignment') for r in rows):
-                text = '% Generated from corpus.json; edit data there, then make normalize.\n'
-                chapter_ref = chapter if len({r['division'] for r in records}) == 1 else division[:2] + '.' + chapter
+                text = '% Original/English generated from corpus.json. Edit commentary here; make normalize preserves it.\n'
+                chapter_ref = str(int(chapter)) if division_count == 1 else str(int(division[:2])) + '.' + str(int(chapter))
+                if book.get('slug') == 'gilgamesh' and chapter == '00':
+                    chapter_ref = 'Prologue'
                 text += f'\\Chapter{{{tex(chapter_ref)}}}\n\n'
                 for row in rows:
                     face = brahmi_tex if book.get('language') == 'sa-Brah' else tex
-                    original = '\n'.join('\\oP{' + face(line) + '}' for line in row.get('ot_lines', [row['ot']]))
+                    original = '\n'.join('    \\hP{' + face(line) + '}' for line in row.get('ot_lines', [row['ot']]))
                     if row.get('cuneiform'):
-                        original = '\\oP{\\cuneiform{' + tex(row['cuneiform']) + '}}\n' + original
-                    english = '\n'.join('\\eP{' + tex(line) + '}' for line in row.get('nt_lines', [row['nt']]))
-                    note = '\\cP{' + tex(row['commentary']) + '}' if row.get('commentary') else ''
-                    text += '\\Verse{' + tex(row.get('label', row['unit'])) + '}\n{' + original + '}\n{' + english + '}\n{' + note + '}\n\n'
+                        original = '    \\hP{\\cuneiform{' + cuneiform_tex(row['cuneiform']) + '}}\n' + original
+                    english = '\n'.join('    \\eP{' + tex(line) + '}' for line in row.get('nt_lines', [row['nt']]))
+                    note = authored.pop((division, chapter, row['unit']), '\n\n')
+                    text += '% Source reference: ' + clean(reference_label(row)) + '\n'
+                    text += '\\Verse\n{\n' + original + '\n}\n{\n' + english + '\n}\n{' + note + '}\n\n'
                 write(staging / 'tex' / division / (chapter + '.tex'), text)
+                editable[f'tex/{division}/{chapter}.tex'] = dict(body_sha256=body_hash(text),
+                    units=[[division, chapter, row['unit']] for row in rows])
                 chapters.append(dict(division=division, chapter=chapter, path=f'tex/{division}/{chapter}.tex',
-                    characters=sum(len(r['ot']) + len(r['nt']) + len(r.get('cuneiform', '')) for r in rows), units=len(rows)))
+                    characters=sum(len(r['ot']) + len(r['nt']) + len(r.get('cuneiform', '')) for r in rows), units=len(rows),
+                    estimated_lines=5+sum(4+max(math.ceil(len(r['nt'])/40),
+                        math.ceil(len(r['ot'])/(17 if book.get('language','').startswith('zh') else 35))+
+                        math.ceil(len(r.get('cuneiform',''))/18)) for r in rows)))
             devanagari = ''.join(f"{label}:{r['unit']}\t{r['ot_devanagari']}\n" for r in rows if r.get('ot_devanagari'))
             if devanagari:
                 write(staging / 'ot-devanagari' / division / (chapter + '.md'), devanagari)
@@ -699,14 +739,18 @@ def export(book, corpus):
         # budget keeps plans deterministic; actual page limits are checked again
         # after typesetting. All providers use the identical volume content.
         total = sum(c['characters'] for c in chapters)
-        count = min(len(chapters), max(1,math.ceil(total/book.get('volume_characters',700000))))
+        character_count = max(1,math.ceil(total/book.get('volume_characters',700000)))
+        layout_count = max(1,math.ceil(sum(c['estimated_lines'] for c in chapters)/(45*book.get('volume_page_budget',430))))
+        count = min(len(chapters), max(character_count,layout_count))
+        weights = [c['estimated_lines'] if layout_count>character_count else c['characters'] for c in chapters]
+        weight_total = sum(weights)
         cumulative = [0]
-        for chapter in chapters:
-            cumulative.append(cumulative[-1]+chapter['characters'])
+        for weight in weights:
+            cumulative.append(cumulative[-1]+weight)
         cuts = [0]
         for number in range(1,count):
             choices = range(cuts[-1]+1,len(chapters)-(count-number)+1)
-            cuts.append(min(choices,key=lambda i:abs(cumulative[i]-total*number/count)))
+            cuts.append(min(choices,key=lambda i:abs(cumulative[i]-weight_total*number/count)))
         cuts.append(len(chapters))
         volumes = [chapters[a:b] for a,b in zip(cuts,cuts[1:]) if a<b]
         volume_plan = []
@@ -714,24 +758,31 @@ def export(book, corpus):
             path = f'volumes/{number:02}.tex'
             write(staging / path, ''.join('\\input{' + c['path'] + '}\n' for c in contents))
             volume_plan.append(dict(number=number, content=path, chapters=contents,
-                title=('Volume ' + str(number)) if len(volumes) > 1 else ''))
+                title=('Volume ' + str(number)) if len(volumes) > 1 else '',
+                estimated_pages=math.ceil(sum(c['estimated_lines'] for c in contents)/45)))
         write(staging / 'volumes.json', volume_plan)
+        if authored:
+            raise ValueError('Regrouping would orphan authored commentary; reconcile its source units before normalizing')
+        write(staging / 'editable-tex.json', editable)
         import io
         review = io.StringIO()
-        fields = ('division','chapter','unit','label','alignment','alignment_score','source_segments','translation_segments','original_excerpt','english_excerpt','review_notes')
-        table = csv.DictWriter(review,fieldnames=fields)
+        fields = ('division','chapter','unit','label','alignment','alignment_score','source_segments','translation_segments','source_references','source_subspan','original_excerpt','english_excerpt','review_notes')
+        table = csv.DictWriter(review,fieldnames=fields,lineterminator='\n')
         table.writeheader()
         for row in records:
             if row.get('boundary_review') or 'English translation absent at this source line' in (row.get('nt') or ''):
                 entry = {key:row.get(key,'') for key in fields}
+                entry = {key:json.dumps(value,ensure_ascii=False,separators=(',',':')) if isinstance(value,(list,dict)) else value for key,value in entry.items()}
                 entry.update(original_excerpt=row['ot'][:180],english_excerpt=(row.get('nt') or '')[:220])
                 table.writerow(entry)
         write(staging / 'alignment-review.csv', review.getvalue())
         # Check the expected layout before any changes. Do not overwrite hand edits.
         previous = read_json(directory / 'generated.json', {})
+        allowed_edits = read_json(directory / 'editable-tex.json', {})
         for relative, checksum in previous.items():
             path = directory / relative
-            if path.exists() and digest(path) != checksum:
+            allowed = allowed_edits.get(relative)
+            if path.exists() and digest(path) != checksum and not (allowed and body_hash(path.read_text()) == allowed['body_sha256']):
                 raise ValueError(f'Generated file was edited: {relative}; move its edits into corpus.json before normalizing')
         new = {}
         for path in staging.rglob('*'):
@@ -828,7 +879,7 @@ def readme(book):
             text += (f"- 🟢 Additional source: `{repo['path']}`, commit `{repo['commit']}`.\n" if repo.get('status','cloned')=='cloned'
                      else f"- 🔴 Additional source: `{repo['path']}`: {clean(repo.get('error','not acquired'))}. Retry `make fetch`.\n")
     text += '- 🟢 Structure: ' + book['structure'] + '.\n'
-    text += f"- {'🟢' if summary['units'] else '⚪'} Text: {summary['units']:,} source units, {summary['paired']:,} paired units, {summary['chapters']:,} chapters/sections.\n"
+    text += f"- {'🟢' if summary['units'] else '⚪'} Text: {summary['units']:,} editorial passages, {summary['paired']:,} paired passages, {summary['chapters']:,} chapters/sections.\n"
     if corpus.get('note'):text += '- 🟢 Import: ' + corpus['note'] + '\n'
     if corpus.get('script_note'):text += '- 🟢 Script: ' + corpus['script_note'] + ' Unmapped source marks retain a Devanagari fallback glyph.\n'
     volumes=read_json(directory/'volumes.json',[])
@@ -836,13 +887,19 @@ def readme(book):
     report=read_json(directory/'build-report.json',{})
     current=bool(report and (directory/'corpus.json').exists() and report.get('edition_sha256')==edition_identity(book))
     stages=report.get('stages',{}) if current else {}
-    for names,description in [(['pdf','pdf-bw'],'Reading PDFs'),(['ebook','ebook-bw'],'EPUBs (EPUBCheck)'),(['kdp','kdp-hardcover','kdp-bw','kdp-hardcover-bw'],'KDP paperback and hardcover, color and monochrome'),(['lulu','lulu-hardcover','lulu-bw','lulu-hardcover-bw'],'Lulu paperback and hardcover, color and monochrome')]:
+    for names,description in [(['pdf','pdf-bw'],'Reading PDFs'),(['ebook','ebook-bw'],'EPUBs (EPUBCheck)'),(['kdp','kdp-hardcover'],'KDP monochrome paperback and color hardcover'),(['lulu','lulu-hardcover'],'Lulu monochrome paperback and color hardcover')]:
         passed=[name for name in names if stages.get(name,{}).get('status')=='passed']
         failed=[name for name in names if stages.get(name,{}).get('status')=='failed']
         mark='🟢' if len(passed)==len(names) else '🔴' if failed else '⚪'
         text += f"- {mark} {description}: {len(passed)}/{len(names)} validated build targets.\n"
         for name in failed:text += '- 🔴 `' + name + '`: ' + clean(stages[name]['error']) + ' Retry after correcting the reported input or layout issue.\n'
-    if not current and report:text += '- ⚪ Earlier artifacts exist; source normalization changed, so rebuild before using them.\n'
+    if not current and report:text += '- ⚪ Earlier artifacts belong to the previous text/layout. Current sources have not been rebuilt; run an explicit artifact target when a build is wanted.\n'
+    editorial=corpus.get('editorial') or corpus.get('editorial_review')
+    if editorial:
+        stats=editorial.get('after',{})
+        text += f"- 🟢 Passage review: mean {stats.get('mean_words','?')} English words; original source references retained separately from automatic chapter-local verse numbers.\n"
+    text += '- 🟢 Shared We-style verse columns: English left, original right; black text with red commentary. Monochrome uses slanted English and upright black commentary.\n'
+    text += '- 🟢 The final TeX argument is editable commentary; normalization preserves it and EPUB reads it. Empty slots contain two newlines.\n'
     draft=sum(bool(r.get('boundary_review')) for r in corpus.get('records',[]))
     if draft:text += f"- ⚪ Editorial review: {draft:,} draft passage boundaries. Similarity scores are diagnostics, not measured accuracy. See `alignment-review.csv`.\n"
     if book['slug'] in ('ramayana','mahabharata','dream-of-the-red-chamber'):text += '- ⚪ OCR and the upstream passage alignment need human proofreading; draft status does not omit the work.\n'
@@ -853,7 +910,7 @@ def readme(book):
         if missing:text += f'- ⚪ {missing} source lines have no English in eBL; they carry an explicit gap notice. No translation was invented.\n'
     text += '- ⚪ Final visual proof, translation/boundary corrections, and comparison with the publisher’s current cover template remain editorial release work. Local build validation does not upload anything.\n\n'
     text += 'English: [' + book['english']['translator'] + '](' + book['english']['url'] + ').\n\n'
-    text += 'From this directory: `make suite` builds the whole draft package; `make pdf`, `make ebook`, `make kdp`, `make lulu`, `make kdp-hardcover`, and `make lulu-hardcover` build individual formats. Append `-bw` for monochrome. `make` alone shows help. See [the shared guide](../README.md).\n'
+    text += 'From this directory: `make suite` builds the package; `make pdf`, `make ebook`, `make kdp`, `make lulu`, `make kdp-hardcover`, and `make lulu-hardcover` build individual formats. Reading PDF/EPUB accept `-bw`; paperbacks always use monochrome and hardcovers always use color. Legacy print `-bw` aliases follow the binding. `make` alone shows help. See [the shared guide](../README.md).\n'
     begin, end = '<!-- logos:status:start -->', '<!-- logos:status:end -->'
     report = begin + '\n' + text.rstrip() + '\n' + end
     path = directory / 'README.md'

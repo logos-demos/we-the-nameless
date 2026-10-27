@@ -379,11 +379,13 @@ def available(book):
 
 def acquire(book):
     cache=HERE/book['id']/'sources/draft-corpus.json'
-    recipe=':'.join(digest(Path(__file__).with_name(name)) for name in ('editions.py','alignment.py','pipeline.py'))
+    recipe=':'.join(digest(Path(__file__).with_name(name)) for name in ('editions.py','alignment.py','pipeline.py','sandars.py','dream_review.py','editorial.py'))
     if cache.exists():
         captured=read_json(cache)
         data={k:v for k,v in captured.items() if k!='_cache_recipe'}
         if captured.get('_cache_recipe')==recipe and all((HERE/book['id']/s['path']).is_file() and digest(HERE/book['id']/s['path'])==s['sha256'] for s in data['sources']):return data
     slug=book['slug']
-    fn=itihasa if slug in ('ramayana','mahabharata') else ebl if slug in ('gilgamesh','enuma-elish') else {'art-of-war':art,'i-ching':iching,'beowulf':beowulf,'dream-of-the-red-chamber':dream,'aeneid':aeneid}[slug]
+    from sandars import acquire as sandars
+    from dream_review import acquire as reviewed_dream
+    fn=itihasa if slug in ('ramayana','mahabharata') else sandars if slug=='gilgamesh' else ebl if slug=='enuma-elish' else {'art-of-war':art,'i-ching':iching,'beowulf':beowulf,'dream-of-the-red-chamber':reviewed_dream,'aeneid':aeneid}[slug]
     data=fn(book);write(cache,dict(_cache_recipe=recipe,**data));return data

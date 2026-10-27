@@ -7,94 +7,108 @@
         "division": "01-art-of-war",
         "chapter": "01",
         "path": "tex/01-art-of-war/01.tex",
-        "characters": 3942,
-        "units": 3
+        "characters": 3978,
+        "units": 20,
+        "estimated_lines": 182
       },
       {
         "division": "01-art-of-war",
         "chapter": "02",
         "path": "tex/01-art-of-war/02.tex",
-        "characters": 3757,
-        "units": 4
+        "characters": 3790,
+        "units": 19,
+        "estimated_lines": 174
       },
       {
         "division": "01-art-of-war",
         "chapter": "03",
         "path": "tex/01-art-of-war/03.tex",
-        "characters": 4236,
-        "units": 4
+        "characters": 4279,
+        "units": 21,
+        "estimated_lines": 190
       },
       {
         "division": "01-art-of-war",
         "chapter": "04",
         "path": "tex/01-art-of-war/04.tex",
-        "characters": 3051,
-        "units": 3
+        "characters": 3088,
+        "units": 14,
+        "estimated_lines": 133
       },
       {
         "division": "01-art-of-war",
         "chapter": "05",
         "path": "tex/01-art-of-war/05.tex",
-        "characters": 5458,
-        "units": 4
+        "characters": 5492,
+        "units": 25,
+        "estimated_lines": 244
       },
       {
         "division": "01-art-of-war",
         "chapter": "06",
         "path": "tex/01-art-of-war/06.tex",
-        "characters": 6841,
-        "units": 6
+        "characters": 6888,
+        "units": 33,
+        "estimated_lines": 304
       },
       {
         "division": "01-art-of-war",
         "chapter": "07",
         "path": "tex/01-art-of-war/07.tex",
-        "characters": 5608,
-        "units": 5
+        "characters": 5653,
+        "units": 28,
+        "estimated_lines": 255
       },
       {
         "division": "01-art-of-war",
         "chapter": "08",
         "path": "tex/01-art-of-war/08.tex",
-        "characters": 3074,
-        "units": 3
+        "characters": 3096,
+        "units": 13,
+        "estimated_lines": 134
       },
       {
         "division": "01-art-of-war",
         "chapter": "09",
         "path": "tex/01-art-of-war/09.tex",
-        "characters": 7602,
-        "units": 5
+        "characters": 7669,
+        "units": 37,
+        "estimated_lines": 342
       },
       {
         "division": "01-art-of-war",
         "chapter": "10",
         "path": "tex/01-art-of-war/10.tex",
-        "characters": 9207,
-        "units": 5
+        "characters": 9246,
+        "units": 43,
+        "estimated_lines": 408
       },
       {
         "division": "01-art-of-war",
         "chapter": "11",
         "path": "tex/01-art-of-war/11.tex",
-        "characters": 20298,
-        "units": 10
+        "characters": 20330,
+        "units": 100,
+        "estimated_lines": 929
       },
       {
         "division": "01-art-of-war",
         "chapter": "12",
         "path": "tex/01-art-of-war/12.tex",
-        "characters": 6345,
-        "units": 3
+        "characters": 6346,
+        "units": 30,
+        "estimated_lines": 293
       },
       {
         "division": "01-art-of-war",
         "chapter": "13",
         "path": "tex/01-art-of-war/13.tex",
-        "characters": 6793,
-        "units": 5
+        "characters": 6821,
+        "units": 32,
+        "estimated_lines": 303
       }
     ],
-    "title": ""
+    "title": "",
+    "estimated_pages": 87
   }
 ]
