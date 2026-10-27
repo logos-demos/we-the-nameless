@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 
+lordhavemercy ()
+{
+    lord --effort xhigh "$@"
+}
+
 lordhavemercy --verbose << "EOF"
 For each of the following girhub repos...
 
