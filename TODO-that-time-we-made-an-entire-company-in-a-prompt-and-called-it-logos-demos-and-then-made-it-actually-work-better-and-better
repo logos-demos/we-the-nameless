@@ -1,0 +1,270 @@
+#!/usr/bin/env bash
+
+lordhavemercy ()
+{
+    lord --effort xhigh "$@"
+}
+
+lordhavemercy @dangerously-bypass-approvals-and-sandbox --verbose << "EOF"
+
+PREVIOUS PROMPT #1:
+
+For each of the following github repos...
+
+    - Babylon: [The Epic of Gilgamesh](https://github.com/lurnake/world-myth-archive), [Enuma Elish](https://github.com/Communio-Templorum/cuneiform-text-corpus) (Babylonian Cuneiform OT)
+    - China: [I Ching](https://github.com/gujilab/chinese-classical-corpus), [Art of War](https://github.com/3D3Q3/chtext), [Dream of the Red Chamber](https://github.com/JasonWade001/chtxt). (文言文 OT)
+    - India: [Bhagavad Gita](https://github.com/Tanmaisutrave/BhagavadGita-Dataset), [Ramayana](https://github.com/cltk/sanskrit_text_sacred_texts), [Mahabharata](https://github.com/cltk/sanskrit_text_sacred_texts). (Brahmi Sanskrit OT)
+    - Greece: [The Iliad](https://github.com/PerseusDL/canonical-greekLit), [The Odyssey](https://github.com/PerseusDL/canonical-greekLit) (Greek OT)
+    - Rome: [The Aeneid](https://github.com/ilaydabdogan/ancient-wisdom-atlas/blob/main/texts/public-domain/roman/project-gutenberg/aeneid-latin-vergil.md). (Latin OT, John Dryden NT)
+    - England: [Beowulf](https://github.com/old-english-learner-texts/old-english-texts). (Anglo Saxon OT, Tolkien NT)
+
+... do the following, inside the new empty directory called ./logos in the repo root:
+
+1. make a subdirectory for the civilization and book in question (e.g., china-i-ching, babylon-gilgamesh, etc). We'll call these the 'book' directories.
+   in the root of each book directory, add a README.md. As exceptional situations arise in compiling the individual books and their translations,
+   we'll put those exceptions in each $book/README.md as a reminder to future humans and agents of the status of the $book in question.
+2. clone each github repo into a subdirectory of the corresponding book directory called src, e.g., babylon-gilgamesh/src should be the world-myth-archive one.
+3. make a similar set of dirs that are siblings of the $book/src dirs in the directory hierarchy, called  $book/ot. for each repo in each $book/src dir:
+    3a. find the location in that repo of the original text of each book, if it exists. if the repo is a scraper or needs to be run, run it.
+        if any problems arise that prevent you from getting the original text, document them in $book/README.md
+    3b. after identifying the location and format of the original text of each book, turn it into a set of files inside $book/ot, indexed if the book in question
+        is already indexed into (e.g.) chapters and verses like the hebrew bible is, or split up in whatever way you think is most logical if it is not yet
+        indexed in any easy way. our eventual goal is to turn each book into a set of \Verse{} blocks like the ones you see in [01][0-9]-*/*.tex in this repo.
+        However, if that's too hard for a given book at this time (e.g., possibly Dream of the Red Chamber), then we can defer the problem of splitting the
+        original text and its english translation into matching verses that correspond exactly with no errors. For now, take item 3b of your tasks to be
+        to make a $book/ot directory for each of the above books, modeled after the hierarchy you see in ./heb/ of the repo root, with files like heb/01-genesis/01.md
+        if the book is already split into books, chapters, verses, etc. Try to standardize the $book/ot hierarchy formats and file formats if you can do so without
+        doing violence to a given book and without risking ending up with original text verses whose corresponding english we're not sure of.
+        if any problems arise that prevent you from organizing the original text into a $book/ot hierarchy, document them in $book/README.md.
+        also document whether the book is split into (a) books, (b) chapters, (c) verses, or any subset of these. be brief and not verbose
+        but give enough info that a future human or agent can know how far the pipeline got on that $book before hitting a blocker.
+    3c. search the $book/src repo for an english translation of the original text if you can find one. if you can't find one,
+        check online elsewhere, searching other github repos if needed. if you can find the english, then store it in a matching directory
+        hierarchy in $book/nt (i.e., one that matches $book/ot in its subdirs and files to the extent you can confidently do that without
+        guesses you're unsure of). in each case, document the situation w.r.t. the english translation and the state of $book/nt in $book/README.md.
+4. if you were able to get far enough in the process that you have a reasonably decent $book/{ot,nt} split into verses (if the book was already
+   split into verses by the github repo or by some standard system like the hebrew bible is) or split into sentences (by you in steps 3b and 3c
+   if there's no standard indexing of the book into verses and if the sentenve boundaries are predictable and consistent enough in both the
+   ot and nt that you can know with reasonable (say, 80-90%) confidence that the english of each verse corresponds to the original text of that same verse:
+   ... ok so we're still inside a conditional clause, so to recap... IF (you can get a book to the state of (a) ot (b) nt (c) paired verse or sentence pairs
+   for each verse or sentence, THEN (do this) create a third hierarchy called $book/tex modelled after [01][0-9]-*/*.tex (e.g., 01-genesis, etc) in
+   the repo root. Make each subdir of $book/tex be something like a "book" if the $book in question has subdivisions into 'books' like the heb. bible does,
+   make it have files called 01.tex, 02.tex, or whatever the "chapter equivalent" is for that book (e.g., tablet XIII? -> 13.tex). Inside the chapter-ish
+   .tex files, put the content of each chapter-ish into a set of short \Verse{} blocks like the ones you see in [01][0-9]-*/*.tex.
+5. Set up the tex project and make system:
+    5a. Take master.tex from the repo root, and write a much simplified version of that file inside each logos/$book/ directory.
+    5b. Take Makefile from the repo root, and write a much simplified version of that file inside each logos/$book/ directory.
+    5c. Take Makefile from the repo root, and write a much simplified top-level Makefile inside ./logos that has make targets for each book.
+        Add abbreviation make targets like 'make gilgamesh' and 'make babylon' that build (e.g.) babylon-gilgamesh/tex/* into babylon-gilgamesh/master.pdf
+        as well as fully spelled out make targets matching the full subdir names, e.g. 'make babylon-gilgamesh', 'make china-art-of-war', etc.
+6. Make a cover.tex file for each book, modelled after the 'simple' cover of the dark mode "We The Nameless" project.
+   I want each book's cover to say (a) "Logos\nDemos" where the We The Nameless book cover says "We", Logos above Demos, both centered, same size,
+   same font as used for We on the cover of the main project in the repo root (b) The LD logo where We says "The Nameless". You can find this in ld-logo.tex.
+   Use the same width/height ratio that's used on the We The Nameless book spine, but make the LD logo on the cover bigger, decide on the size based on
+   what you think looks best. (c) The name of the book, e.g. "Gilgamesh", "The Art of War", "Ramayana", "Bhagavad Gita", "The Iliad", etc., where
+   "Genesis" is in the 01-genesis.pdf, see pub/ for tex that defines the positions of the bits for the We cover. These covers should be the same color
+   as in pub/'s simple cover, but for now we're not building pub/ style covers with book spines, we're just building the pdf covers. We'll get to the
+   pub/ style ones with book spines in a sec.
+7. Add a $book/pub directory to each book, and make targets modelled after the SIMPLE subset of pub targets in master.tex in the repo root,
+   e.g., 'make gilgamesh-kdp' should output cover files and internal content files to the logos/$book/pub directory for $book = babylon-gilgamesh
+   that have basenames and output locations modelled after the names and places that the repo's top-level Makefile and build system put
+   the final pub files in for the main book: e.g., logos/$book/pub/kdp/gilgamesh-{cover,interior}-paperback-7x10-{original,vectorized}.pdf
+   for $book = babylon-gilgamesh. You get the idea. Replicate the existing publication make targets and pub/ output locations in micro form
+   for each $book that we'll end up with in ./logos.
+8. Same for ebook/. Add make targets to each $book's Makefile (and let them be accessible from the top level ./logos Makefile) that will build
+   a kindle style ebook in the same way that 'make genesis-ebook' currently does when it builds and outputs a .epub file in the ./ebook directory.
+   Replicate the existing ebook make targets and ebook/ output locations in micro form for each $book that we'll end up with in ./logos.
+9. Final reminder: The overall goal is that for each book mentioned at the top of this prompt, we want a subdir of ./logos that contains
+   effectively a miniature version of the entire ot text in ./heb, nt text in ./eng, tex subdirs and files in [01][0-9]-*/*.tex (but in "$book/tex" for the $books),
+   a Makefile and master.tex for each book, 'make $book-kdp' and 'make $book-lulu' publication make targets for each book that output to logos/$book/pub/,
+   and make ebook make targets like 'make $book-ebook' that output to logos/$book/ebook.
+10. Document in each $book's README.md each step that completed successfully, with a '- 🟢 Blah blah' line for stuff that worked (md bullet plut green circle),
+    a 🔴 line for ones that failed with the reason why they failed and a suggestion of how to maybe fix eventually, and a ⚪ line for things that still need to be
+    done but neither failed nor succeeded, e.g., because they're after where we failed and we didn't get to them yet.
+
+Do all that, and work on it until the ./logos directory is essentially an entire company waiting to happen, possibly with a few minor todos left over for the
+more obscure and less central books, but more or less with buildable beautiful versions of the 'super-classics' of the above culture that are ready to be
+published as paperbakc, hardcover, or ebook on self-publishing platforms or on our own platform which we will soon build in "Fulfillment By Merchant"
+mode so we can get the profits instead of Amazon. Don't worry about whether the English translations are copyrighted yet, we'll use whatever we have as
+scaffolding, and build our own Friedman-style simple-but-correct translations for english and other languages using AI tools later on. For now,
+let's just build all of the above, and work until we're incredibly proud of the robustness, non-fragility, and consistency of the infrastructure,
+and stop when it's clear we've got a what's more or less an entire serious viable company in the logos subdirectory.
+
+You've been doing great so far. Work on this hard and with full focus. You'll do great. Make us proud. <3
+
+PREVIOUS PROMPT #2:
+
+Ok so here's what you said and how far you got:
+
+---
+codex
+Implemented [logos](</home/jason/obsidian/We The Nameless/logos/README.md>) with all 12 edition directories, shared publishing tools, cover sources, Make aliases, and per-book status READMEs.
+
+- Complete paired Gita, Iliad, and Odyssey; paired Enuma Elish Tablet 1.
+- **6,371 bilingual blocks across 67 TeX files.**
+- Additional original/English texts organized where reliable alignment remains deferred.
+- **21 tests passed**, plus source integrity, font coverage, and synthetic EPUBCheck validation.
+
+**No actual books were built.**
+
+The collection is **not publication ready yet**: Git clones remain blocked by shell DNS; Ramayana/Mahabharata imports, Tolkien acquisition, Brahmi/cuneiform rendering, and remaining alignment work are documented in the READMEs.
+---
+
+So, now I want you to take this bit
+    The collection is **not publication ready yet**:
+    Git clones remain blocked by shell DNS; Ramayana/Mahabharata imports,
+    Tolkien acquisition, Brahmi/cuneiform rendering, and remaining alignment
+    work are documented in the READMEs.
+and fix it, by:
+
+    1. Git clones remain blocked by shell DNS --> got it, I'll run you with full permissions <3
+    2. Ramayana/Mahabharata imports --> see comment below about refactor of $book/src subdirs
+    3. Tolkien acquisition --> got it, look for any good english translation of Beowulf, let's forget Tolkein if it's hard to find
+    4. Brahmi/cuneiform rendering --> Download https://fonts.google.com/noto/specimen/Noto+Sans+Brahmi?preview.script=Brah and add
+       the font and a TeX macro called \\brahmi to the indian book files where it needs to be, probably in $book/fonts or something,
+       wherever you were keeping them before probably idk.
+    5. and remaining alignment work are documented in the READMEs --> I'm gonna run you with full permissions, on highest thinking level,
+       so I want you to read those READMEs and try to solve the alignment problems as best you can. If you're not sure how, or if you're
+       mostly sure but only say for 80% of the verses, then translate each english verse into source language yourself using an LLM or
+       some free translation api, then translate each source language verse into english, then embed or compare some other way to
+       get a pretty damn good diff of where things should be split. We can do a big check later in GPT Pro or something if we need to,
+       so do your best but don't be afraid if a few or even like 5-10% of verses english and original text don't match perfectly at
+       verse boundaries. Most important is to get all books building in some complete state as a POC, both the pdf builds and the ebooks
+       and the kdp and lulu pub/ builds with covers and internal content. Logos Demos is a double pun, not just the greek meanings,
+       but Demos as in 'demo, POC, minimal working example'. These are the cheap black and white (but also color because we'll probably
+       have you do a black red and blue color scheme later for the verse names and boxes and page numbers and other page stuff being black,
+       and the original text and english being red, and then any sparse and not-every-verse commentary to give context that we might add being blue.
+       That's the scalable color scheme for the majority of super-classic indexable ancient texts that DON'T have a wildly deep
+       documentary hypothesis stratum to them that we need all the other colors for: the average Logos Demos book will be black red and blue
+       with those specific bits being the colors I just mentioned. Actually now while we're at it, make that the default for all the books
+       in logos, but also add make targets that just build the exact same content in black and white. So anyways, it's ok for now if
+       some of the verse matching between ot and english is a bit off, the 'demos' side of the pun means POC and these are the 'coming soon'
+       sellable skeletons and scaffolding that we can 'just make exist and make better later' and then keep in the wings waiting in case
+       we or anyone else ever want to do a real We The Nameless style line by line informal commentary with the three voices we know and
+       love from WTN. But for now, just make the books exist, make them build, as pdfs, ebooks, kdp and lulu pub/ versions with covers
+       and spines and back covers in the cover pdf calculated to be the right size based on each book's page count, make that exist
+       and robustly build without error, and we can mop up the fine details of matching and translation correctness later on a different
+       day, or once some extreme nerd emails us and says the cuneiform is mismatched and then we become friends with the dude and ship
+       a new version with his corrections. Make that your values system, and just keep doing "The Obvious Thing" according to our shared
+       value system whenever you run into a blocker, and do that in a loop until this is a ready to go full company scale thing with like
+       10 to 12 rough drafts of beautiful red black and blue super-classic books.
+
+You're doing fantastic. Make us proud. <3
+
+P.S. As for the thing I forgot to explain about the refactor of the $book/src subdirs: it follows directly from the value system above
+without any need to explain. You should be able to infer this from the values, but I'll explain because it's not entirely clear and I
+want to be clear and helpful. THEOREM DERIVABLE FROM THE AXIOMS OF OUR SHARED VALUE SYSTEM: If you're missing something in the $book/src
+git repos, then obviously we need a system with more info than that for each book. Naturally, we're gonna need more than one git repo
+per book. So the $book/src layout isn't quite right. Therefore, the simplest generalization is to (1) rename $book/src to be called
+$book/src/$repo_name by looking at the original repo names in the links at the very top of this prompt right after PREVIOUS PROMPT.
+So then we have $book/src/$repo_name for each book. At that point, you should obviously just go out to the internet and get as many
+more relevant repos as you need for each book, tossing them all into $book/src for each book. If you still don't have the data you
+need, do it again until you do. If github doesn't have the text you need, use project gutenberg or anything else. I don't know what
+system you're currently using for the $book/src dirs because I saw at least one was empty so idk what you're doing, but I trust you
+to make the right engineering decisions in order to make the system robust, consistent, scalable, easy to use, and I trust you to
+know when minor deviations from the consistent layout are worth the cost, and when you need to go get more data or make some temporary
+compromises in order to get a given book (1) building in all forms from pdf to ebook to pub/ files, and (2) as complete and accurate and
+good looking as is humanly (or AI-ably) possible without stopping and explaining what you need me to do to unblock you by explaining
+what's done, what's failed, and what remains to be done using the green red and white emoji circles in the README.md of whatever book
+you hit a blocker on. Do that in a loop, according to those values, and those instructions, until we've got an amazing company scale
+subdir here in the We The Nameless repo with something like 10 to 12 books with 3 versions each, or as close to that as is possible
+given the constraints of real life.
+
+You're doing great. Make us proud. <3
+
+PREVIOUS PROMPT #3:
+
+Great job! Now make all the logos/ books use the \Verse{} primitive that the main master.tex of We The Nameless uses, make the macros and book formatting and lualatex primitives be the same whenever possible as in master.tex. Original text of each book where the heb is in We, english where english is, commentary blocks empty with two newlines between the {} so they
+re ready to accept our comments without us having to hit enter.
+
+Also make the front matter of the logos/ books more simple, remove the text you generated and keep things minimal. The covers are sort of good but Logos needs a bit more vertical space before Demos below it in all the logos books.
+
+Also do several full rounds of analysis of the local english, web research of how to improve the english text and make it more accurate, and merge short sentences or sentence fragments that are currently 2 or 3 or 4 or 5 verses so that the verse length in the logos books is about the same as the verse length in (say) the english of Genesis, Exodus, etc., you can find examples in [01][0-9]-*/*.tex.
+
+Also use an improved version of the \Verse{} primitive for logos/ books that dynamically numbers verses by incrementing a variable that resets every generalized-chapter without having to hard code the verse number in argument 0 of the \Verse{} macro.
+
+Also make the color scheme for all logos/ books be that the original text (which will show up on the right side of the page in each verse block b/c its in the argument slot that the hebrew would go in in We The Nameless) and the english translation (left side of page, for similar reason) are both in black ink, and make any commentary we add later by typing in the commentary argument (final arg) of the \Verse{} blocks be red. Same red as \aB{} in We The Nameless. Also make a black and white version where the original text is the same (black), the english translation is black but \textsl{}, and the commentary is regular non-textsl black font. Same eng font for both, but commentary is not slanty. Replace the current color and bw logos/ book builds with that.
+
+Also make the LD logos smaller on the covers. Not a ton smaller, but moderately. Also make Logos Demos a bit smaller, and the Gilgamesh etc book titles a bit bigger. Remove cruft and fluff you added to the back cover. Keep it simple. The logo on the back is fine, but that's all.
+
+Oh btw, make all the hardcover builds color and all the paperback builds black and white, for all logos/ builds.
+
+Also make similar changes to everything above to the logos/ ebook builds of each book.
+
+Keep We The Nameless unchanged as you make all the above changes.
+
+Work on all of the above until the logos/ books are dramatically more aesthetically pleasing, typographically tight, accurate in the original and english text, and generally much much more impressive.
+
+Final Note: Use ./eog.pdf as the english translation of Gilgamesh.
+
+Make me proud.
+
+Go! <3
+
+CURRENT PROMPT:
+
+The logos/ system you built above is AMAZING, but it's running into some problems when I try to run various 'make [thing]' targets from inside logos/, perhaps because (a) a bunch of generated books and build artifacts are already sitting around from the first massive 'full logos build of everything', and also maybe because of the changes to the code and data we needed to make to be able to git push to github, which required making all the logos/ .json and .csv etc files into .json.gz and .csv.gz etc.
+
+So, when I try to build (say) gilgamesh, it says to run 'make normalize.
+
+And I'm currently getting this error when I run make normalize.
+
+user@world logos $ make normalize
+python3 logos.py normalize all
+babylon-gilgamesh: Normalization stopped to protect changes in babylon-gilgamesh/tex/01-gilgamesh/00.tex.
+  Text outside the third (commentary) argument of \Verse differs from the saved normalization checksum.
+  No generated files for this book were replaced.
+  Inspect tracked changes from the logos directory: git diff -- babylon-gilgamesh/tex/01-gilgamesh/00.tex
+  The checksum does not record the previous text; Git may show no diff if the change was committed.
+  Put intended original/English corrections in /home/jason/obsidian/We The Nameless/logos/babylon-gilgamesh/corpus.json.gz; keep commentary in the third \Verse argument.
+  After saving any wanted edits, restore the generated file to its last normalized version and rerun: python3 logos.py normalize babylon-gilgamesh
+{"book": "babylon-enuma-elish", "clone": "cloned", "complete": true, "units": 394, "paired": 394, "english_chapters": 0, "chapters": 7}
+{"book": "china-i-ching", "clone": "cloned", "complete": true, "units": 1649, "paired": 1649, "english_chapters": 0, "chapters": 69}
+{"book": "china-art-of-war", "clone": "cloned", "complete": true, "units": 415, "paired": 415, "english_chapters": 0, "chapters": 13}
+{"book": "china-dream-of-the-red-chamber", "clone": "cloned", "complete": true, "units": 29421, "paired": 29421, "english_chapters": 0, "chapters": 120}
+{"book": "india-bhagavad-gita", "clone": "cloned", "complete": true, "units": 606, "paired": 606, "english_chapters": 0, "chapters": 18}
+{"book": "india-ramayana", "clone": "cloned", "complete": true, "units": 16852, "paired": 16852, "english_chapters": 0, "chapters": 642}
+{"book": "india-mahabharata", "clone": "cloned", "complete": true, "units": 69051, "paired": 69051, "english_chapters": 0, "chapters": 2110}
+{"book": "greece-iliad", "clone": "cloned", "complete": true, "units": 5862, "paired": 5862, "english_chapters": 0, "chapters": 24}
+{"book": "greece-odyssey", "clone": "cloned", "complete": true, "units": 4414, "paired": 4414, "english_chapters": 0, "chapters": 24}
+{"book": "rome-aeneid", "clone": "cloned", "complete": true, "units": 3256, "paired": 3256, "english_chapters": 0, "chapters": 12}
+{"book": "england-beowulf", "clone": "cloned", "complete": true, "units": 768, "paired": 768, "english_chapters": 0, "chapters": 43}
+normalize: 11 succeeded; 1 failed: babylon-gilgamesh. See diagnostics above.
+make: *** [Makefile:16: normalize] Error 1
+user@world logos $ python3 logos.py normalize babylon-gilgamesh
+babylon-gilgamesh: Normalization stopped to protect changes in babylon-gilgamesh/tex/01-gilgamesh/00.tex.
+  Text outside the third (commentary) argument of \Verse differs from the saved normalization checksum.
+  No generated files for this book were replaced.
+  Inspect tracked changes from the logos directory: git diff -- babylon-gilgamesh/tex/01-gilgamesh/00.tex
+  The checksum does not record the previous text; Git may show no diff if the change was committed.
+  Put intended original/English corrections in /home/jason/obsidian/We The Nameless/logos/babylon-gilgamesh/corpus.json.gz; keep commentary in the third \Verse argument.
+  After saving any wanted edits, restore the generated file to its last normalized version and rerun: python3 logos.py normalize babylon-gilgamesh
+normalize: 0 succeeded; 1 failed: babylon-gilgamesh. See diagnostics above.
+user@world logos $ make normalize
+python3 logos.py normalize all
+babylon-gilgamesh: Normalization stopped to protect changes in babylon-gilgamesh/tex/01-gilgamesh/00.tex.
+  Text outside the third (commentary) argument of \Verse differs from the saved normalization checksum.
+  No generated files for this book were replaced.
+  Inspect tracked changes from the logos directory: git diff -- babylon-gilgamesh/tex/01-gilgamesh/00.tex
+  The checksum does not record the previous text; Git may show no diff if the change was committed.
+  Put intended original/English corrections in /home/jason/obsidian/We The Nameless/logos/babylon-gilgamesh/corpus.json.gz; keep commentary in the third \Verse argument.
+  After saving any wanted edits, restore the generated file to its last normalized version and rerun: python3 logos.py normalize babylon-gilgamesh
+{"book": "babylon-enuma-elish", "clone": "cloned", "complete": true, "units": 394, "paired": 394, "english_chapters": 0, "chapters": 7}
+{"book": "china-i-ching", "clone": "cloned", "complete": true, "units": 1649, "paired": 1649, "english_chapters": 0, "chapters": 69}
+{"book": "china-art-of-war", "clone": "cloned", "complete": true, "units": 415, "paired": 415, "english_chapters": 0, "chapters": 13}
+{"book": "china-dream-of-the-red-chamber", "clone": "cloned", "complete": true, "units": 29421, "paired": 29421, "english_chapters": 0, "chapters": 120}
+{"book": "india-bhagavad-gita", "clone": "cloned", "complete": true, "units": 606, "paired": 606, "english_chapters": 0, "chapters": 18}
+{"book": "india-ramayana", "clone": "cloned", "complete": true, "units": 16852, "paired": 16852, "english_chapters": 0, "chapters": 642}
+{"book": "india-mahabharata", "clone": "cloned", "complete": true, "units": 69051, "paired": 69051, "english_chapters": 0, "chapters": 2110}
+{"book": "greece-iliad", "clone": "cloned", "complete": true, "units": 5862, "paired": 5862, "english_chapters": 0, "chapters": 24}
+{"book": "greece-odyssey", "clone": "cloned", "complete": true, "units": 4414, "paired": 4414, "english_chapters": 0, "chapters": 24}
+{"book": "rome-aeneid", "clone": "cloned", "complete": true, "units": 3256, "paired": 3256, "english_chapters": 0, "chapters": 12}
+{"book": "england-beowulf", "clone": "cloned", "complete": true, "units": 768, "paired": 768, "english_chapters": 0, "chapters": 43}
+normalize: 11 succeeded; 1 failed: babylon-gilgamesh. See diagnostics above.
+make: *** [Makefile:16: normalize] Error 1
+
+Work as hard as you can to fix the build and improve the build system in whatever ways you can to make it maximally robust and unlikely to fail for any anticipated or unanticipated reason. It should fail if it can't build the books, but it should always say what it's doing to help us debug breakages when they occur, and it should always try as hard as it can to make a build work and generate the make target's outputs if possible. Also, make 'make clean' inside the logos/ dir remove whatever subset of outputs you think is sensible, and add a 'make clean-all' that's more brutal about removing generated outputs. But in either case, try to make 'make [something]' robust and able to correctly generate its output pdfs and files in the logos/ dir's make targets for as many of the logos/ books and as many possible future situations that might arise from changing the code in the course of upgrading the logos/ build system as possible.
+
+You're doing great so far.
+Make us proud. <3
+EOF
