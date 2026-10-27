@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-lord --verbose << "EOF"
+lordhavemercy --verbose << "EOF"
 For each of the following girhub repos...
 
     - Babylon: [The Epic of Gilgamesh](https://github.com/lurnake/world-myth-archive), [Enuma Elish](https://github.com/Communio-Templorum/cuneiform-text-corpus) (Babylonian Cuneiform OT)
