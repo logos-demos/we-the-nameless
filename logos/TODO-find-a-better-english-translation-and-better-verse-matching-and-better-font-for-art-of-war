@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+lord --verbose << "EOF"
+Search the internet for a cleaner english translation of the art of war, ideally one that has a more reliable segmentation of the chinese original into english verses, and then replace the current english (nt) translation (and chinese ot) with that one. Avoid english translation like the current one that have ’ and ] and random yammering from the translator that are not from sunzi interspersed with the english translation. Look for new github repos or publicly available datasets and translations and original texts if you can find them. Also look for a chinese font that resembles the version of not-exactly-but-sotr-of seal script described here:
+
+    The earliest surviving physical copy of The Art of War comes from the Yinqueshan bamboo slips, discovered in 1972, dating to approximately the second century BCE.
+
+    These are written in an early clerical or transitional script, not seal script. 
+    suntzu-artofwar.org+1
+
+
+    For a historically plausible reconstruction of the original book, I'd recommend:
+    - Writing medium: Bamboo slips, brush and ink.
+    - Script: Eastern Zhou regional script, ideally modeled on Wu-state writing if adopting the traditional Sun Wu attribution.
+    - Alternative: Warring States script if adopting a later composition date.
+    - Avoid: Qin small seal script if your objective is historical authenticity rather than a visually attractive ancient Chinese aesthetic.
+    In other words, a pre-Qin regional script would be more historically defensible than standardized seal script, although we cannot identify the actual original handwriting.
+
+If the original was written in something that was pre-the-modern-"traditional"-characters, then I want us to use a font that most closely reflects that original.
+
+Also make the chinese text (in whatever font you use) a bit bigger so it takes up an amount of space that's a bit more close to the amount of space the english takes up.
+
+Then update the china-art-of-war book here in the logos directory and make sure the changes get reflected in the pub/ and ebook versions on rebuilds of those too.
+EOF
