@@ -68,6 +68,7 @@ class SunziTests(unittest.TestCase):
         root=pipeline.HERE/self.book['id']
         with TTFont(root/self.book['font_path']) as font:
             required={ord(c) for r in self.corpus['records'] for c in r['ot']}
+            required.add(ord('—'))  # LuaTeX uses the CJK font for translation em dashes.
             self.assertFalse(required-set(font.getBestCmap()))
             self.assertEqual(font['name'].getDebugName(1),self.book['font'])
         settings=read_text(root/'book.tex')

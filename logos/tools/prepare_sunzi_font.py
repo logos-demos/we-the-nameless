@@ -27,7 +27,8 @@ def prepare(primary, fallback):
     first=TTFont(spec[0],fontNumber=int(spec[1]) & 0xffff,recalcTimestamp=False)
     second=TTFont(fallback,recalcTimestamp=False)
     text=''.join(row['ot'] for row in art(books('art-of-war')[0])['records'])
-    characters={ord(c) for c in text if not c.isspace()} | set(range(32,127)) | set(map(ord,'，。；：！？、（）「」'))
+    # LuaTeX also routes em dashes in the English translation to the CJK font.
+    characters={ord(c) for c in text if not c.isspace()} | set(range(32,127)) | set(map(ord,'，。；：！？、（）「」—'))
     missing=characters-set(first.getBestCmap())
     if missing-set(second.getBestCmap()):raise ValueError('Font sources lack required characters')
     license=second['name'].getDebugName(13)

@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+
+lord --verbose << "EOF"
+Fix this build error:
+
+user@world logos $ make art-of-war
+python3 logos.py route art-of-war
+[1/1] china-art-of-war: pdf starting
+china-art-of-war: TeX render cache is stale; rebuilding /home/jason/obsidian/We The Nameless/logos/china-art-of-war/build/front
+china-art-of-war: LuaLaTeX pass 1 (minimum 2, limit 4); log: /home/jason/obsidian/We The Nameless/logos/china-art-of-war/build/front/engine.txt.gz
+run (/home/jason/obsidian/We The Nameless/logos/china-art-of-war): lualatex -interaction=nonstopmode -halt-on-error -file-line-error -recorder '-output-directory=/home/jason/obsidian/We The Nameless/logos/china-art-of-war/build/front' -jobname=output '\input{cover.tex}'
+lualatex: finished in 0.6s
+china-art-of-war: LuaLaTeX pass 2 (minimum 2, limit 4); log: /home/jason/obsidian/We The Nameless/logos/china-art-of-war/build/front/engine.txt.gz
+run (/home/jason/obsidian/We The Nameless/logos/china-art-of-war): lualatex -interaction=nonstopmode -halt-on-error -file-line-error -recorder '-output-directory=/home/jason/obsidian/We The Nameless/logos/china-art-of-war/build/front' -jobname=output '\input{cover.tex}'
+lualatex: finished in 0.6s
+china-art-of-war: LuaLaTeX pass 3 (minimum 2, limit 4); log: /home/jason/obsidian/We The Nameless/logos/china-art-of-war/build/front/engine.txt.gz
+run (/home/jason/obsidian/We The Nameless/logos/china-art-of-war): lualatex -interaction=nonstopmode -halt-on-error -file-line-error -recorder '-output-directory=/home/jason/obsidian/We The Nameless/logos/china-art-of-war/build/front' -jobname=output '\input{cover.tex}'
+lualatex: finished in 0.6s
+run (/home/jason/obsidian/We The Nameless): qpdf --check '/home/jason/obsidian/We The Nameless/logos/china-art-of-war/build/front/output.pdf'
+checking /home/jason/obsidian/We The Nameless/logos/china-art-of-war/build/front/output.pdf
+PDF Version: 1.7
+File is not encrypted
+File is not linearized
+No syntax or stream encoding errors found; the file may still contain
+errors that qpdf cannot detect
+qpdf: finished in 0.0s
+china-art-of-war: wrote /home/jason/obsidian/We The Nameless/logos/china-art-of-war/cover.pdf
+china-art-of-war: TeX render cache is stale; rebuilding /home/jason/obsidian/We The Nameless/logos/china-art-of-war/build/interiors/7x10/color/volume-01
+china-art-of-war: LuaLaTeX pass 1 (minimum 1, limit 4); log: /home/jason/obsidian/We The Nameless/logos/china-art-of-war/build/interiors/7x10/color/volume-01/engine.txt.gz
+run (/home/jason/obsidian/We The Nameless/logos/china-art-of-war): lualatex -interaction=nonstopmode -halt-on-error -file-line-error -recorder '-output-directory=/home/jason/obsidian/We The Nameless/logos/china-art-of-war/build/interiors/7x10/color/volume-01' -jobname=output '\def\LogosWidth{7in}\def\LogosHeight{10in}\def\LogosIncludeCover{0}\def\LogosContentFile{volumes/01.tex}\def\VolumeTitle{}\def\LogosMonochrome{0}\input{master.tex}'
+lualatex: finished in 3.5s
+china-art-of-war: LuaLaTeX pass 2 (minimum 1, limit 4); log: /home/jason/obsidian/We The Nameless/logos/china-art-of-war/build/interiors/7x10/color/volume-01/engine.txt.gz
+run (/home/jason/obsidian/We The Nameless/logos/china-art-of-war): lualatex -interaction=nonstopmode -halt-on-error -file-line-error -recorder '-output-directory=/home/jason/obsidian/We The Nameless/logos/china-art-of-war/build/interiors/7x10/color/volume-01' -jobname=output '\def\LogosWidth{7in}\def\LogosHeight{10in}\def\LogosIncludeCover{0}\def\LogosContentFile{volumes/01.tex}\def\VolumeTitle{}\def\LogosMonochrome{0}\input{master.tex}'
+lualatex: finished in 3.4s
+china-art-of-war: pdf FAILED after 8.6s: Missing glyphs or overfull boxes in /home/jason/obsidian/We The Nameless/logos/china-art-of-war/build/interiors/7x10/color/volume-01/output.log.gz
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font [../fonts/LogosSunziBrush-Re
+Missing character: There is no — (U+2014) in font
+pdf: 0 succeeded; 1 failed: china-art-of-war. See diagnostics above.
+make: *** [Makefile:19: art-of-war] Error 1
+EOF
