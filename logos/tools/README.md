@@ -8,6 +8,7 @@ python3 logos/tools/fetch_ebl.py     # recover full raw eBL display snapshots
 python3 logos/tools/project_ebl.py   # retain reconstruction, English, source labels and a manuscript
 python3 logos/tools/render_cuneiform.py
 python3 logos/tools/fetch_bonsall.py # archived HKU chapters 57–120; local English OCR
+python3 logos/tools/prepare_sunzi_font.py --fallback /path/to/BabelStoneHan.ttf
 ```
 
 Import the changed captures with the book’s `make import`, inspect `corpus.json.gz` and `alignment-review.csv.gz`, then explicitly request artifact builds. Raw eBL snapshots, scan PDFs and network caches are ignored by Git. The smaller eBL projection, cuneiform conversion results, OCR text and provenance are retained as inputs. Source changes invalidate existing edition evidence.
@@ -19,6 +20,8 @@ The revised Dream adapter, `dream_review.py`, first reconstructs chapter boundar
 Gilgamesh now follows the user-supplied `eog.pdf`, captured unchanged as `babylon-gilgamesh/sources/sandars-eog.pdf`. `sandars.py` extracts its embedded text with `pdftotext -layout`, checks the capture hash, and builds a draft passage concordance to the retained eBL Standard Babylonian, additional Old Babylonian II/III/IM/VA+BM, and Oxford ETCSL death-poem captures. Sandars is a composite prose retelling, so source windows may overlap or repeat. The glossary remains in the PDF capture. Original/English verse numbering is editorial; witness references remain separate.
 
 `editorial.py` groups short pairs and subdivides oversized draft spans without discarding either language. It verifies normalized character streams, retains source references, and records capture corrections separately. Its pinned embedding model is needed only for new concordances. Publication reads `corpus.json.gz` and the generated TeX; it never runs the model or a translation API.
+
+Sunzi is an exception to automatic passage editing: the captured Standard Ebooks English and Wikisource Chinese already have published bilingual paragraph boundaries. `editions.art` reconciles their list/paragraph differences explicitly and marks the corpus to preserve those boundaries. Re-import uses only the captured files. `prepare_sunzi_font.py` prepares the bundled modern brush fallback from installed AR PL UKai TW and a supplied BabelStone Han 16.0.3 file, preserving the original Arphic license and naming the derivative separately. It does not build a PDF or EPUB, download fonts, or claim an ancient-script reconstruction.
 
 The eBL scripts preserve chapter credits and reconstruction damage. Sign rendering uses the public eBL converter on an identified manuscript transcription. Commentarial protocols are avoided when selecting a witness; remaining unsupported readings keep a visible `x` or omit the optional sign rendering while retaining the Akkadian. Converter URLs and original ATF remain in the input JSON.
 

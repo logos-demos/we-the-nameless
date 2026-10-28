@@ -15,7 +15,11 @@
 \ifnum\OriginalCJK=1
   \usepackage{luatexja-fontspec}
   \ltjsetparameter{jacharrange={-2,-3}}
-  \setmainjfont[Path=../fonts/,BoldFont=NotoSerifCJKtc-Regular.otf]{NotoSerifCJKtc-Regular.otf}
+  \ifdefined\OriginalFontFile
+    \setmainjfont[Path=\OriginalFontDirectory,BoldFont=\OriginalFontFile]{\OriginalFontFile}
+  \else
+    \setmainjfont[Path=../fonts/,BoldFont=NotoSerifCJKtc-Regular.otf]{NotoSerifCJKtc-Regular.otf}
+  \fi
 \fi
 \newfontfamily\BrahmiFont[Renderer=HarfBuzz,Script=Brahmi,Path=../fonts/]{NotoSansBrahmi-Regular.ttf}
 \newfontfamily\CuneiformFont[Renderer=HarfBuzz,Path=../fonts/]{NotoSansCuneiform-Regular.ttf}
@@ -30,7 +34,11 @@
 \else\ifnum\OriginalDevanagari=1
   \newfontfamily\OriginalFont[Renderer=HarfBuzz,Script=Devanagari]{\OriginalFontName}
 \else
-  \newfontfamily\OriginalFont[Renderer=HarfBuzz]{\OriginalFontName}
+  \ifdefined\OriginalFontFile
+    \newfontfamily\OriginalFont[Renderer=HarfBuzz,Path=\OriginalFontDirectory]{\OriginalFontFile}
+  \else
+    \newfontfamily\OriginalFont[Renderer=HarfBuzz]{\OriginalFontName}
+  \fi
 \fi
 \fi
 \usepackage{microtype}
@@ -70,7 +78,11 @@
   \pdfbookmark[0]{\ChapterLabel\ #1}{chapter-#1}%
   \markboth{\BookTitle\ #1}{\BookTitle\ #1}}
 \def\englishsize{\normalsize}
-\def\hebrewsize{\normalsize}
+\ifdefined\OriginalTextSize
+  \def\hebrewsize{\fontsize{\OriginalTextSize}{\OriginalLineHeight}\selectfont}
+\else
+  \def\hebrewsize{\normalsize}
+\fi
 \newcommand{\nl}{\ifhmode\unskip\newline\fi}
 \newcommand{\hP}[1]{{\OriginalFont\upshape\color{TextColor}#1\par}}
 \let\oP\hP

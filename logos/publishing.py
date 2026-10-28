@@ -565,7 +565,12 @@ p{orphans:2;widows:2;}img{max-width:100%;max-height:95vh;}nav ol{list-style:none
 '''
     if monochrome:
         files['EPUB/style.css'] += '.translation{font-style:oblique;}.commentary{color:#000;font-style:normal;}\n'
+    if book.get('original_scale'):
+        files['EPUB/style.css'] += f"p.original{{font-size:{book['original_scale']:g}em;line-height:1.4;}}\n"
     manifest = ['<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>', '<item id="css" href="style.css" media-type="text/css"/>']
+    if book.get('font_license'):
+        files['EPUB/font-license.txt']=read_bytes(HERE/book['id']/book['font_license'])
+        manifest.append('<item id="font-license" href="font-license.txt" media-type="text/plain"/>')
     spine, links, groups = [], [], {}
     for row in records:
         groups.setdefault((row['division'], row['chapter']), []).append(row)

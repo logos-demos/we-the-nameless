@@ -9,7 +9,7 @@ These are **captured-source draft editions**. Existing PDFs/EPUBs may belong to 
 | [Gilgamesh](babylon-gilgamesh/README.md) | `gilgamesh` | 570 | 1 | N. K. Sandars |
 | [Enuma Elish](babylon-enuma-elish/README.md) | `enuma-elish` | 394 | 1 | Benjamin R. Foster (eBL edition) |
 | [I Ching](china-i-ching/README.md) | `i-ching` | 1,649 | 1 | James Legge (1882) |
-| [The Art of War](china-art-of-war/README.md) | `art-of-war` | 415 | 1 | Lionel Giles |
+| [The Art of War](china-art-of-war/README.md) | `art-of-war` | 376 | 1 | Lionel Giles, corrected Standard Ebooks edition |
 | [Dream of the Red Chamber](china-dream-of-the-red-chamber/README.md) | `dream-of-the-red-chamber` | 29,421 | 14 | H. Bencraft Joly (1–56); Bramwell Seaton Bonsall (57–120; OCR) |
 | [Bhagavad Gita](india-bhagavad-gita/README.md) | `bhagavad-gita` | 606 | 1 | Swami Sivananda (sampled wording matches; full attribution review pending) |
 | [Ramayana](india-ramayana/README.md) | `ramayana` | 16,852 | 9 | Manmatha Nath Dutt; ordered Itihāsa parallel corpus (OCR and alignment unreviewed) |

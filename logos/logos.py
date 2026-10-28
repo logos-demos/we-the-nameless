@@ -34,6 +34,13 @@ def scaffold():
             '\\def\\OriginalBrahmi{' + str(int(book['language'] == 'sa-Brah')) + '}\n'
             '\\ifdefined\\CoverTrimWidth\\else\\def\\CoverTrimWidth{7}\\fi\n'
             '\\ifdefined\\CoverTrimHeight\\else\\def\\CoverTrimHeight{10}\\fi\n')
+        if book.get('font_path'):
+            font=Path(book['font_path'])
+            files['book.tex'] += '\\def\\OriginalFontDirectory{' + font.parent.as_posix() + '/}\n'
+            files['book.tex'] += '\\def\\OriginalFontFile{' + font.name + '}\n'
+        if book.get('original_scale'):
+            scale=book['original_scale']
+            files['book.tex'] += f'\\def\\OriginalTextSize{{{11*scale:g}pt}}\n\\def\\OriginalLineHeight{{{15*scale:g}pt}}\n'
         files['edition.tex'] = 'English translation: ' + tex(book['english'].get('credit',book['english']['translator'])) + '.\\par\n'
         for name, content in files.items():
             if name in ('book.tex', 'edition.tex') or not (directory / name).exists():
@@ -91,9 +98,9 @@ def doctor(book):
             path = (HERE/book['id']/book['font_path']).resolve()
             if not path.is_file():raise ValueError('Missing bundled font: '+str(path))
             result['font:'+family] = str(path)
-            if book['language'].startswith('zh'):
-                # LuaTeX-ja uses the bundled static face; fontspec also resolves
-                # the named CJK family for Latin punctuation in original runs.
+            if book['language'].startswith('zh') and r'\def\OriginalFontFile' not in (HERE/book['id']/'book.tex').read_text():
+                # Older book settings still resolve original punctuation by
+                # host family name; file-based settings need no installation.
                 actual = subprocess.check_output(['fc-match','-f','%{family}',family],text=True)
                 if family.casefold() not in actual.casefold():
                     raise ValueError('Required host CJK family is missing: '+family)

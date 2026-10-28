@@ -102,17 +102,65 @@ def aligned_rows(book,ot,nt,division,chapter,method='multilingual-monotonic-draf
 
 
 def art(book):
-    from pipeline import independent_chapters
-    root=HERE/book['id'];paths=[root/'sources/art-of-war-chinese.txt',root/'sources/art-of-war-giles.txt']
-    old=independent_chapters(book,*paths);records=[]
-    for a,b in zip(old['records'],old['english']):
-        # Giles marks commentary in square brackets. Retain the entire capture
-        # in sources; publish the translation proper, without its apparatus.
-        english=re.sub(r'\[[\s\S]*?\]','',b['text'])
-        english=re.sub(r'(?<!\w)\d+\.\s*','',english)
-        english=clean(english)
-        records+=aligned_rows(book,a['ot'],english,a['division'],a['chapter'])
-    return envelope(book,records,paths,'All 13 chapters, Giles translation proper. Bracketed historical commentary remains in the captured source. Passage boundaries use a monotonic multilingual embedding concordance within each explicit chapter and need review; no sentences are dropped.')
+    from bs4 import BeautifulSoup
+    root=HERE/book['id'];paths=[];records=[]
+    chinese_pattern=r'^\s+(?:\d+\.\s+)+([\u3400-\u9fff\U00020000-\U000323af]+)\s*$'
+    counts=(26,20,18,20,23,34,37,14,45,31,68,22,27)
+    # These are printed paragraph/list differences between two editions of
+    # Giles, not inferred translation boundaries. Never subdivide them by size.
+    chinese_groups={1:{5:2},2:{13:2},3:{12:4},12:{6:5}}
+    english_groups={3:{12:2,15:3},8:{12:2}}
+    punctuation=str.maketrans({'’':"'",'‘':"'",'“':'"','”':'"','\u2060':'','\u00ad':''})
+    for chapter in range(1,14):
+        english_path=root/f'sources/standardebooks/{chapter:02}.xhtml'
+        paths.append(english_path)
+        soup=BeautifulSoup(read_text(english_path),'xml')
+        section=soup.find('section',id=f'chapter-{chapter}')
+        if section is None:raise ValueError(f'Missing Sunzi English chapter {chapter}')
+        for note in section.find_all('a',attrs={'epub:type':'noteref'}):note.decompose()
+        blocks=section.find_all(['p','ol','ul'],recursive=False)
+        english=[clean(block.get_text(' ',strip=True)).translate(punctuation) for block in blocks]
+        if chapter==5:
+            original=[]
+            for page in (89,90,91,92,93,95,96,97):
+                path=root/f'sources/wikisource/page-{page}.txt';paths.append(path)
+                original.extend(re.findall(chinese_pattern,read_text(path),re.M))
+            # The transclusion and scan-page 94 could not be retrieved. Retain
+            # these three received-text passages from the earlier full capture;
+            # do not invent a transcription of the unavailable printed page.
+            path=root/'sources/art-of-war-chinese.txt';paths.append(path)
+            received=read_text(path).split('兵勢第五',1)[1].split('虛實第六',1)[0]
+            received=re.sub(r'[^\u3400-\u9fff]','',received)
+            match=re.search(r'(是故善戰者其勢險其節短)(勢如張弩節如發機)(紛紛紜紜鬥亂而不可亂也渾渾沌沌形圓而不可敗也)',received)
+            if match is None:raise ValueError('Missing received Sunzi V.14–16')
+            original[13:13]=list(match.groups())
+        else:
+            path=root/f'sources/wikisource/{chapter:02}.txt';paths.append(path)
+            original=re.findall(chinese_pattern,read_text(path),re.M)
+        if len(original)!=counts[chapter-1]:
+            raise ValueError(f'Sunzi {chapter}: expected {counts[chapter-1]} Chinese paragraphs; found {len(original)}')
+        def grouped(values,groups,separator):
+            result=[];position=1
+            while position<=len(values):
+                end=position+groups.get(position,1)-1
+                if end>len(values):raise ValueError('Sunzi paragraph group exceeds source')
+                result.append((position,end,separator.join(values[position-1:end])))
+                position=end+1
+            return result
+        ot=grouped(original,chinese_groups.get(chapter,{}),'')
+        nt=grouped(english,english_groups.get(chapter,{}),' ')
+        if len(ot)!=len(nt):raise ValueError(f'Sunzi {chapter}: bilingual paragraph counts differ')
+        for unit,((a,b,chinese),(c,d,translation)) in enumerate(zip(ot,nt),1):
+            if not translation or re.search(r'[\[\]_]|endnotes\.xhtml',translation):
+                raise ValueError(f'Unexpected apparatus in Sunzi {chapter}:{unit}')
+            label=str(a) if a==b else f'{a}-{b}'
+            records.append(dict(division='01-art-of-war',chapter=f'{chapter:02}',unit=str(unit),
+                ot=chinese,nt=translation,alignment='giles-published-bilingual-paragraphs',
+                reference_kind='edition-passage-with-printed-paragraph-reference',
+                source_references=[dict(label=f'Giles {chapter}.{label}',chinese_paragraphs=[a,b],english_blocks=[c,d])]))
+    return envelope(book,records,paths,
+        'All thirteen chapters: corrected Standard Ebooks Giles English, with endnote links excluded; Chinese from the printed bilingual Giles edition transcribed at Wikisource. Published paragraph/list boundaries are reconciled explicitly, without embeddings or length-based resegmentation. V.14–16 use the retained received Chinese capture because the scan transcription was unavailable. English quotation marks and apostrophes use plain punctuation.',
+        preserve_source_boundaries=True)
 
 
 def beowulf(book):

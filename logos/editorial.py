@@ -225,6 +225,10 @@ def normalized_stream(rows, field):
 
 
 def refine(book, corpus):
+    # Published bilingual paragraphs already carry their correspondence.
+    # Splitting or merging them by length would discard that evidence.
+    if corpus.get('preserve_source_boundaries'):
+        return corpus
     if corpus.get('editorial',{}).get('recipe') == RECIPE:
         return corpus
     if not corpus.get('records'):
