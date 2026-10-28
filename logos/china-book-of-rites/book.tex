@@ -12,3 +12,9 @@
 \def\OriginalFontFile{LogosRitesSerif-Regular.ttf}
 \def\OriginalTextSize{16.5pt}
 \def\OriginalLineHeight{22.5pt}
+% Tou Hu's drum notation uses geometric signs rather than Han characters.
+% Offer breaks between signs without adding characters to the source text.
+\catcode`○=\active
+\protected\def○{\char"25CB\allowbreak{}}
+\catcode`□=\active
+\protected\def□{\char"25A1\allowbreak{}}

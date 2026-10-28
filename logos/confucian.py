@@ -2,7 +2,8 @@
 
 Readers and Git checkouts are acquisition sources only. Import uses the hashed
 captures in sources/inputs.json.gz, so normalization and publishing stay offline.
-The source's sayings, dialogues, stanzas and paragraph pairs are hard boundaries.
+The source's sayings, dialogues, stanzas and paragraph pairs anchor a frozen
+concordance of smaller verses. Import never runs an alignment model.
 """
 from __future__ import annotations
 
@@ -70,8 +71,17 @@ def reader_rows(text, slug, part, url):
                 division = '13-zuo-school-continuation'
         else:
             raise ValueError('Unknown Confucian reader: ' + slug)
-        result.append(record(division, chapter, unit, ot, nt, label, url + '#' + label,
-                             'published-bilingual-passage'))
+        row = record(division, chapter, unit, ot, nt, label, url + '#' + label,
+                     'published-bilingual-passage')
+        if slug == 'great-learning' and chapter == 3:
+            # This capture joins Legge's older ordering to Zhu Xi's Chinese
+            # ordering. Rotate the two intact English blocks to match the
+            # received chapter; retain exact capture offsets and every word.
+            pivot = row['nt'].index('In the Book of Poetry, it is said, "The royal domain')
+            row['capture_english_order'] = [[pivot, len(row['nt'])], [0, pivot]]
+            row['nt'] = clean(row['nt'][pivot:] + ' ' + row['nt'][:pivot])
+            row['capture_correction'] = 'Great Learning III: put the resting-place passages before the Qi poem and former kings, following the captured Chinese order.'
+        result.append(row)
         labels.append(label)
     if not result or len(labels) != len(set(labels)):
         raise ValueError('Reader has no passages or repeats a source label: ' + url)
@@ -185,7 +195,63 @@ def notes_pairs(text):
     return pairs, apparatus
 
 
-def acquire(book):
+def correct(records, repairs, directory):
+    """Apply only exact, independently evidenced capture corrections."""
+    for repair in repairs:
+        matches = [r for r in records if all(r[k] == repair[k] for k in ('division', 'chapter', 'unit'))]
+        if len(matches) != 1 or matches[0][repair['field']].count(repair['before']) != 1:
+            raise ValueError('Translation correction no longer matches its source')
+        if repair['after'] not in clean(read_text(directory / repair['source_capture'])):
+            raise ValueError('Translation correction lacks captured evidence')
+        row = matches[0]
+        row[repair['field']] = row[repair['field']].replace(repair['before'], repair['after'])
+
+
+def yao_pairs(pairs, text):
+    """Replace scan-page fragments with complete Canon of Yao paragraphs."""
+    original = clean(' '.join(a for a, _ in pairs))
+    original = re.sub(r'(?<=[\u3400-\u9fff])\s+(?=[\u3400-\u9fff])', '', original)
+    soup = BeautifulSoup(text, 'lxml')
+    heading = soup.find(id='the-canon-of-yo')
+    english, started = [], False
+    for node in heading.next_siblings:
+        if not getattr(node, 'name', None):
+            continue
+        if node.name.startswith('h'):
+            break
+        value = clean(node.get_text(' ', strip=True))
+        if value.startswith('Examining into antiquity,'):
+            started = True
+        if started and node.name == 'p':
+            english.append(value)
+    translation = clean(' '.join(english).replace('[paragraph continues]', ''))
+    anchors = [
+        ('格于上下。', '(earth) beneath.'),
+        ('黎民於變時雍。', 'The result was (universal) concord.'),
+        ('敬授人時。', 'seasons to be observed by the people.'),
+        ('鳥獸孳尾。', "birds and beasts breed and copulate.'"),
+        ('鳥獸希革。', "and change their coats.'"),
+        ('鳥獸毛毨。', "their coats in good condition.'"),
+        ('鳥獸氄毛。', "downy and thick.'"),
+        ('庶績咸熙。」', "will be fully performed.'"),
+        ('嚚訟可乎？」', "can he do?'"),
+        ('象恭滔天。」', "the floods assail the heavens!'"),
+        ('九載，績用弗成。', 'but the work was unaccomplished.'),
+        ('否德忝帝位。」', "I should disgrace your place.'"),
+    ]
+    result, a, b = [], 0, 0
+    for ot, nt in anchors:
+        end_a = original.index(ot, a) + len(ot)
+        end_b = translation.index(nt, b) + len(nt)
+        result.append((clean(original[a:end_a]), clean(translation[b:end_b])))
+        a, b = end_a, end_b
+    result.append((clean(original[a:]), clean(translation[b:])))
+    if not result[-1][0].endswith('欽哉！」') or not result[-1][1].endswith("'Be reverent!'"):
+        raise ValueError('Canon of Yao capture does not end at the received chapter boundary')
+    return result
+
+
+def acquire(book, *, verses=True):
     directory = HERE / book['id']
     manifest_path = directory / 'sources/inputs.json'
     inputs = read_json(manifest_path)
@@ -193,6 +259,8 @@ def acquire(book):
         raise ValueError('Missing frozen Confucian source manifest: ' + str(manifest_path))
     supplements = [row for source in inputs if source['kind'] == 'supplement-pairs'
                    for row in read_json(directory / source['path'])]
+    repairs = [row for source in inputs if source['kind'] == 'translation-corrections'
+               for row in read_json(directory / source['path'])]
     records, apparatus, sources = [], [], []
     captured = []
     for source in inputs:
@@ -223,6 +291,11 @@ def acquire(book):
                     raise ValueError('Paragraph supplement no longer matches its evidence: ' + source['path'])
                 text = text.replace(repair['ot'], repair['ot'] + '\n\n' + repair['nt'])
             pairs, notes = notes_pairs(text)
+            if slug == 'book-of-documents' and number == 1:
+                pairs = yao_pairs(pairs, read_text(directory/'sources/shu-king-legge.html'))
+                apparatus.append(dict(kind='replaced-scan-page-translation',path=source['path'],
+                    replacement='sources/shu-king-legge.html#the-canon-of-yo',
+                    reason='Retain the Chinese stream; use complete paragraphs of the cleaner captured Legge transcription instead of broken scan pages and OCR.'))
             apparatus.extend(dict(path=source['path'], text=note) for note in notes)
             if slug == 'book-of-rites':
                 division, chapter = '01-book-of-rites', number
@@ -235,10 +308,13 @@ def acquire(book):
                 row = record(division, chapter, i, ot, nt, f'{Path(source["path"]).stem}, paragraph {i}',
                              source['url'], 'published-bilingual-paragraph')
                 if slug == 'book-of-documents' and number == 1:
-                    row['boundary_review'] = 'Source follows scan-page breaks; first chapter has OCR errors.'
+                    row['alignment'] = 'reviewed-captured-paragraph-concordance'
+                    row['source_references'][0]['label'] = 'shangshu001, Chinese chapter with scan-page breaks rejoined'
+                    row['source_references'].append(dict(label=f'Canon of Yao, paragraph {i}',
+                        url='https://tianmu.org/good-work-library/confucian/general-texts/the-shu-king-james-legge#the-canon-of-yo'))
                 records.append(row)
             captured.append(number)
-        elif kind not in ('witness', 'index', 'supplement', 'supplement-pairs'):
+        elif kind not in ('witness', 'index', 'supplement', 'supplement-pairs', 'translation-corrections'):
             raise ValueError('Unknown Confucian source kind: ' + kind)
     slug = book['slug']
     expected = ([str(i) for i in range(1, 21)] if slug == 'analects' else
@@ -249,13 +325,17 @@ def acquire(book):
                 [n for n in range(1, 61) if n not in (2, 8)] if slug == 'book-of-documents' else ['1'])
     if captured != expected:
         raise ValueError('Source chapter coverage differs for ' + slug + ': ' + str(captured))
+    correct(records, repairs, directory)
     sources.append(dict(path='sources/inputs.json', sha256=digest(manifest_path)))
     counts = Counter((r['division'], r['chapter']) for r in records)
     result = dict(schema=1, book=book['id'], complete=True, records=records, sources=sources,
                   preserve_source_boundaries=True, source_apparatus=apparatus,
-                  capture_corrections=supplements,
+                  capture_corrections=supplements + repairs,
                   note=f'Complete received edition: {len(records):,} published bilingual passages in {len(counts)} sections. '
                        'Source boundaries and references retained; no generated translation or sentence-count matching. '
                        'Detailed source scope and exceptions are recorded below this status block.')
     validate(result, require_ready=True)
+    if verses:
+        from classic_verses import apply
+        result = apply(book, result)
     return result

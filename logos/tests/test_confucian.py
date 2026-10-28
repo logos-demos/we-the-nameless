@@ -1,4 +1,4 @@
-"""The new classics preserve received divisions and explicit bilingual pairs.
+"""The classics preserve received divisions and subdivide explicit bilingual pairs.
 
 Inspect captured text, generated TeX and Make dry runs; never build a book.
 """
@@ -25,19 +25,21 @@ class ConfucianTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.books = [b for b in p.CATALOG if b.get('source_adapter') == 'confucian']
+        cls.sources = {b['slug']: confucian.acquire(b, verses=False) for b in cls.books}
         cls.corpora = {b['slug']: p.acquire_local(b) for b in cls.books}
 
     def test_all_eight_received_works_have_complete_frozen_bilingual_text(self):
         expected = {'great-learning': (11, 11), 'doctrine-of-the-mean': (33, 33),
                     'analects': (499, 20), 'mencius': (260, 14), 'classic-of-poetry': (1125, 305),
-                    'book-of-documents': (371, 58), 'book-of-rites': (1884, 49),
+                    'book-of-documents': (368, 58), 'book-of-rites': (1884, 49),
                     'spring-and-autumn-annals': (1877, 245)}
         self.assertEqual(set(self.corpora), set(expected))
         for book in self.books:
             with self.subTest(book=book['id']):
                 corpus = self.corpora[book['slug']]
-                rows = p.validate(corpus, require_ready=True)
+                rows = p.validate(self.sources[book['slug']], require_ready=True)
                 self.assertEqual((len(rows), len({(r['division'], r['chapter']) for r in rows})), expected[book['slug']])
+                self.assertGreaterEqual(len(corpus['records']), len(rows))
                 p.check_sources(book, corpus)
                 with patch.object(editorial, 'Embeddings', side_effect=AssertionError('Published pairs need no alignment model')):
                     self.assertIs(editorial.refine(book, corpus), corpus)
@@ -56,7 +58,7 @@ class ConfucianTests(unittest.TestCase):
             confucian.reader_rows(str(soup), 'analects', '1', 'https://example.invalid')
 
     def test_annals_ends_at_the_unicorn_and_retains_later_entries_separately(self):
-        rows = self.corpora['spring-and-autumn-annals']['records']
+        rows = self.sources['spring-and-autumn-annals']['records']
         main = [r for r in rows if r['division'] != '13-zuo-school-continuation']
         appendix = [r for r in rows if r['division'] == '13-zuo-school-continuation']
         self.assertEqual(len(main), 1851)
@@ -75,7 +77,7 @@ class ConfucianTests(unittest.TestCase):
         self.assertEqual(len([a for a in corpus['source_apparatus'] if a['kind'] == 'lost-ode-title']), 3)
 
     def test_documents_preserves_translated_prefaces_and_repairs_the_missing_paragraph(self):
-        corpus = self.corpora['book-of-documents']
+        corpus = self.sources['book-of-documents']
         rows = corpus['records']
         self.assertEqual(Counter(r['division'] for r in rows).keys(), {'01-yu', '02-xia', '03-shang', '04-zhou'})
         self.assertEqual([a['path'] for a in corpus['source_apparatus'] if a.get('kind') == 'noncanonical-source-addition'],
@@ -84,6 +86,12 @@ class ConfucianTests(unittest.TestCase):
         self.assertIn('secure the lasting happiness', final['nt'])
         self.assertTrue(any('太保乃作《旅獒》' in r['ot'] and 'Grand-Guardian' in r['nt'] for r in rows))
         self.assertFalse(any('[p.' in r['nt'] or 'English translation:' in r['nt'] for r in rows))
+        first = [r for r in rows if r['division'] == '01-yu' and r['chapter'] == '01']
+        old, _ = confucian.notes_pairs(p.read_text(p.HERE / 'china-book-of-documents/sources/shangshu/shangshu001.txt'))
+        self.assertEqual(editorial.normalized_stream(first, 'ot'),
+                         editorial.normalized_stream([dict(ot=ot) for ot, _ in old], 'ot'))
+        self.assertFalse(any('inteUigent' in r['nt'] or '共 工' in r['ot'] for r in first))
+        self.assertTrue(first[-1]['nt'].endswith("'Be reverent!'"))
 
     def test_unpaired_chinese_or_english_is_rejected(self):
         with self.assertRaisesRegex(ValueError, 'lacks English'):

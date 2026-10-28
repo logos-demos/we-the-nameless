@@ -1,6 +1,6 @@
 # Logos Demos
 
-Twenty bilingual draft editions with captured sources, paired text, TeX, and shared targets for reflowable EPUBs, front covers, and KDP/Lulu publication packages. Interiors follow We The Nameless: English left, original right, both black; commentary underneath in We’s `\aB` red (RGB 130/0/0). Monochrome uses slanted English and upright black commentary in the same FreeSerif family. The eight new Confucian editions have normalized text and publishing configuration; their PDF/EPUB artifacts have not been built.
+Twenty bilingual draft editions with captured sources, paired text, TeX, and shared targets for reflowable EPUBs, front covers, and KDP/Lulu publication packages. Interiors follow We The Nameless: English left, original right, both black; commentary underneath in We’s `\aB` red (RGB 130/0/0). Monochrome uses slanted English and upright black commentary in the same FreeSerif family. The Four Books and Five Classics use shorter bilingual verses, with received chapter divisions and exact source spans retained. See the [verse concordance guide](VERSE_CONCORDANCE.md).
 
 These are **captured-source draft editions**. Existing PDFs/EPUBs may belong to a previous edition; explicit build targets refresh the requested artifacts, and per-book status records current suite validation. OCR, inferred passage boundaries, and final visual/platform-template proofing remain editorial work. Each edition README records its exceptions with 🟢 / 🔴 / ⚪. [ARTIFACTS.md](ARTIFACTS.md) preserves the historical output inventory; [source-review.json.gz](source-review.json.gz) records the three review rounds and current source checks.
 
@@ -8,7 +8,7 @@ These are **captured-source draft editions**. Existing PDFs/EPUBs may belong to 
 | --- | --- | ---: | ---: | --- |
 | [Gilgamesh](babylon-gilgamesh/README.md) | `gilgamesh` | 570 | 1 | N. K. Sandars |
 | [Enuma Elish](babylon-enuma-elish/README.md) | `enuma-elish` | 394 | 1 | Benjamin R. Foster (eBL edition) |
-| [I Ching](china-i-ching/README.md) | `i-ching` | 1,649 | 1 | James Legge (1882) |
+| [I Ching](china-i-ching/README.md) | `i-ching` | 1,842 | 1 | James Legge (1882) |
 | [The Art of War](china-art-of-war/README.md) | `art-of-war` | 376 | 1 | Lionel Giles, corrected Standard Ebooks edition |
 | [Dream of the Red Chamber](china-dream-of-the-red-chamber/README.md) | `dream-of-the-red-chamber` | 29,421 | 14 | H. Bencraft Joly (1–56); Bramwell Seaton Bonsall (57–120; OCR) |
 | [Bhagavad Gita](india-bhagavad-gita/README.md) | `bhagavad-gita` | 606 | 1 | Swami Sivananda (sampled wording matches; full attribution review pending) |
@@ -18,14 +18,14 @@ These are **captured-source draft editions**. Existing PDFs/EPUBs may belong to 
 | [The Odyssey](greece-odyssey/README.md) | `odyssey` | 4,414 | 2 | A. T. Murray (Perseus eng3; TEI header verified) |
 | [The Aeneid](rome-aeneid/README.md) | `aeneid` | 3,256 | 2 | John Dryden |
 | [Beowulf](england-beowulf/README.md) | `beowulf` | 768 | 1 | J. Lesslie Hall (1892) |
-| [The Great Learning](china-great-learning/README.md) | `great-learning` | 11 | 1 | James Legge |
-| [The Doctrine of the Mean](china-doctrine-of-the-mean/README.md) | `doctrine-of-the-mean` | 33 | 1 | James Legge |
-| [The Analects](china-analects/README.md) | `analects` | 499 | 1 | James Legge |
-| [Mencius](china-mencius/README.md) | `mencius` | 260 | 1 | James Legge |
-| [Classic of Poetry](china-classic-of-poetry/README.md) | `classic-of-poetry` | 1,125 | 1 | James Legge; bilingual stanza transcription |
-| [Book of Documents](china-book-of-documents/README.md) | `book-of-documents` | 371 | 1 | James Legge; first chapter includes OCR |
-| [Book of Rites](china-book-of-rites/README.md) | `book-of-rites` | 1,884 | 2 | James Legge |
-| [Spring and Autumn Annals](china-spring-and-autumn-annals/README.md) | `spring-and-autumn-annals` | 1,877 | 1 | James Legge; 26 continuation entries separately indexed |
+| [The Great Learning](china-great-learning/README.md) | `great-learning` | 109 | 1 | James Legge |
+| [The Doctrine of the Mean](china-doctrine-of-the-mean/README.md) | `doctrine-of-the-mean` | 235 | 1 | James Legge |
+| [The Analects](china-analects/README.md) | `analects` | 1,036 | 1 | James Legge |
+| [Mencius](china-mencius/README.md) | `mencius` | 2,034 | 1 | James Legge |
+| [Classic of Poetry](china-classic-of-poetry/README.md) | `classic-of-poetry` | 1,853 | 1 | James Legge; bilingual stanza transcription |
+| [Book of Documents](china-book-of-documents/README.md) | `book-of-documents` | 1,445 | 1 | James Legge; Canon of Yao recollated from the captured translation |
+| [Book of Rites](china-book-of-rites/README.md) | `book-of-rites` | 6,078 | 3 | James Legge |
+| [Spring and Autumn Annals](china-spring-and-autumn-annals/README.md) | `spring-and-autumn-annals` | 1,897 | 1 | James Legge; 26 continuation entries separately indexed |
 
 `make` alone shows help. Artifact targets are explicit; the parent We The Nameless book is never built by this system.
 
@@ -121,9 +121,9 @@ The source choices are deliberate:
 
 The [Four Books and Five Classics](https://en.wikipedia.org/wiki/Four_Books_and_Five_Classics) are all represented: the existing I Ching plus eight new editions. `confucian.py` imports their frozen bilingual captures without a translation API or alignment model. The Four Books and Annals use the [Ruism digital library](https://ruism.org/sources); Poetry uses the [Xinxingren bilingual Legge transcription](https://xinxingren.gen.nz/classics/詩經_Book_of_Odes.html); Documents and Rites use the [Chinese Notes repository](https://github.com/alexamies/chinesenotes.com). Each also has a sparse checkout and frozen Chinese witness from [gujilab](https://github.com/gujilab/chinese-classical-corpus). The gujilab witness is supplemental: its Documents file has 57 sections and its Zuo file contains commentary, so neither is silently treated as the complete requested work.
 
-These imports preserve published sayings, dialogues, stanzas and paragraph pairs. Great Learning and Doctrine of the Mean retain whole received chapters where finer bilingual boundaries are not explicit. The Annals ends its main text at Duke Ai 14.1 and indexes the source's later entries separately under `13-zuo-school-continuation`. Documents retains all 58 received chapters, sets aside two additional pieces, and restores one missing English paragraph from a second captured Legge transcription. Original source labels survive in the corpus and TeX comments; displayed verse numbers remain chapter-local. The per-book READMEs record OCR, textual variants and proofreading work.
+The published sayings, dialogues, stanzas and paragraph pairs anchor frozen concordances of shorter bilingual verses. All received chapters remain intact. The nine classics now contain 16,529 verses, averaging 28.3 English words (median 27); no verse exceeds 100 words. The Annals ends its main text at Duke Ai 14.1 and indexes the source's later entries separately under `13-zuo-school-continuation`. Documents retains all 58 received chapters, sets aside two additional pieces, and restores one missing English paragraph from a second captured Legge transcription. Original source labels survive in the corpus and TeX comments; displayed verse numbers remain chapter-local. The per-book READMEs record OCR, textual variants and proofreading work.
 
-All existing target suffixes work for the new aliases, for example `make analects`, `make analects-bw`, `make analects-ebook`, `make analects-kdp`, `make analects-kdp-hardcover`, and `make analects-lulu`. `make china` now includes all eleven Chinese editions. Use `make analects-plan` to inspect a print plan without compiling. No new book was built during this addition; print volume counts for these editions are estimates until an explicit build validates their finished page counts.
+All existing target suffixes work for the new aliases, for example `make analects`, `make analects-bw`, `make analects-ebook`, `make analects-kdp`, `make analects-kdp-hardcover`, and `make analects-lulu`. `make china` now includes all eleven Chinese editions. Use `make analects-plan` to inspect a print plan without compiling. Each edition’s `build-report.json.gz` records its current PDF, EPUBCheck and publication-package checks. Rites uses three volumes, divided only between received chapters.
 
 Print defaults are 7×10 inches for both bindings. Longer works are balanced into volumes using text size and estimated verse-layout space; actual page limits are checked after an explicit build. KDP produces embedded-font originals and outlined PDFs; Lulu defaults to originals. Short KDP hardcovers receive ruled notes pages to meet the binding minimum. Every wrap includes front, spine and back, calculated from its finished interior. Monochrome is typeset with slanted English, retains searchable text, and uses a grayscale cover.
 

@@ -307,7 +307,7 @@ def numbered_parts(blocks):
 def iching(book):
     from pipeline import iching_complete
     root=HERE/book['id'];paths=[root/'sources/i-ching-chinese.txt',root/'sources/legge-full.html',root/'sources/legge-core.json']
-    old,_,_=iching_complete(paths[0]);soup,nodes=html_blocks(paths[1]);records=[]
+    old,_,_=iching_complete(paths[0]);soup,nodes=html_blocks(paths[1]);records=[];apparatus=[]
     indexed=read_json(paths[2])['readings']
     if [r['number'] for r in indexed]!=list(range(1,65)):
         raise ValueError('Legge indexed judgments are not 1–64')
@@ -321,7 +321,7 @@ def iching(book):
     hexheads=[h for h in soup.find_all('h4') if re.match(r'^[IVXLC]+\. THE .* HEXAGRAM$',h.get_text(' ',strip=True))]
     if len(hexheads)!=64:raise ValueError('Legge: expected all 64 hexagrams')
     def roman_sections(ident,next_ident):
-        result={};current=None;in_notes=False
+        result={};current=None;in_notes=False;continued_note=False
         for node in section(ident,next_ident):
             t=clean(node.get_text(' ',strip=True))
             if t.casefold()=='footnotes':
@@ -333,7 +333,15 @@ def iching(book):
             if in_notes or node.name!='p':continue
             m=re.match(r'^([IVXLC]+)(?:\.|\s)\s*',t)
             if m:
-                current=roman_number(m[1]);result[current]=[]
+                current=roman_number(m[1]);result[current]=[];continued_note=False
+            # The captured page loses its footnote heading at this one page
+            # continuation. Preserve Legge's discussion and metrical paraphrase
+            # as apparatus, outside the original/translation correspondence.
+            if ident=='appendix-i' and current==42 and t.startswith('the first lines in each changing places.'):
+                continued_note=True
+            if continued_note:
+                apparatus.append(dict(label='Appendix I, XLII: continued editorial note',text=t))
+                continue
             if current:result[current].append(t)
         if set(result)!=set(range(1,65)):raise ValueError(f'Legge {ident}: incomplete hexagram comments')
         return result
@@ -376,7 +384,8 @@ def iching(book):
             units.append(dict(ot=otext,nt=ntext,label='Xiang' if len(xiang_original)==1 else 'Xiang '+str(i),alignment='explicit-hexagram-commentary'))
         if layers['wenyan']:
             if n not in (1,2):raise ValueError('Unexpected Wenyan location')
-            units+=aligned_rows(book,clean(' '.join(layers['wenyan'])),clean(' '.join(wen[n-1])),'01-hexagrams',f'{n:02}')
+            units.append(dict(ot=clean(' '.join(layers['wenyan'])),nt=clean(' '.join(wen[n-1])),
+                              label='Wenyan',alignment='explicit-hexagram-commentary'))
         for i,row in enumerate(units,1):row.update(division='01-hexagrams',chapter=f'{n:02}',unit=str(i))
         records+=units
     # The five remaining appendices match Xici I/II, Shuogua, Xugua, Zagua.
@@ -394,12 +403,14 @@ def iching(book):
         for node in section(ident,nxt):
             t=clean(node.get_text(' ',strip=True))
             if t.casefold() in ('footnotes','transliteration of oriental alphabets','errata','colophon'):break
-            if re.match(r'^(?:Chapter [IVXLC]+\.\s*)?\d+(?:,\s*\d+)?\.',t):started=True
+            if re.match(r'^(?:Chapter [IVXLC]+[.,]\s*)?\d+(?:[-,]\s*\d+)?\.',t):started=True
             if node.name=='p' and started:part.append(t)
         extras.append(clean(' '.join(part)))
     if len(extras)!=5:raise ValueError('Legge: five appendix matches required')
-    for n,(a,b) in enumerate(zip(old[64:],extras),1):records+=aligned_rows(book,a['ot'],b,'02-appendices',f'{n:02}')
-    return envelope(book,records,paths,'All 64 hexagrams and Ten Wings. Judgment and six-line matches are explicit; Tuan, Xiang and Wenyan stay with their hexagrams. The five independent appendix sections use monotonic draft passage concordances. Base lines and commentaries are grouped by layer; the interleaved small Xiang is matched once per comment. Legge’s modern editorial apparatus remains in the source capture.')
+    for n,(a,b) in enumerate(zip(old[64:],extras),1):
+        records.append(dict(division='02-appendices',chapter=f'{n:02}',unit='1',ot=a['ot'],nt=b,
+                            label=a['heading'],alignment='explicit-appendix-section'))
+    return envelope(book,records,paths,'All 64 hexagrams and Ten Wings. Judgment and six-line matches are explicit; Tuan, Xiang and Wenyan stay with their hexagrams. The five independent appendix sections retain their Chinese and English subchapter anchors, including both halves of the Orderly Sequence. Legge’s modern editorial apparatus remains in the source capture.', source_apparatus=apparatus)
 
 
 def dream(book):
@@ -429,6 +440,9 @@ def available(book):
 
 
 def acquire(book):
+    if book['slug'] == 'i-ching':
+        from classic_verses import apply, iching_source
+        return apply(book, iching_source(book))
     cache=HERE/book['id']/'sources/draft-corpus.json'
     recipe=':'.join(digest(Path(__file__).with_name(name)) for name in ('editions.py','alignment.py','pipeline.py','sandars.py','dream_review.py','editorial.py'))
     if data_exists(cache):
