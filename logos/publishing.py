@@ -71,9 +71,10 @@ def run(args, cwd, env=None, stdout=None):
 
 def latex_base(book, legacy=False):
     directory=HERE/book['id']
-    names=['book.tex','edition.tex','master.tex','cover.tex']
+    names=['book.tex','edition.tex','master.tex','cover.tex','preface.tex']
     if legacy:names=['generated.json','corpus.json']+names
     inputs=[directory/name for name in names]
+    inputs += sorted(path for path in (directory/'preface').rglob('*') if path.is_file())
     if not legacy:
         inputs += [directory/name for name in sorted(read_json(directory/'generated.json',{})) if name.endswith('.tex')]
     inputs += sorted((HERE/'shared').glob('*.tex'))+sorted((HERE/'fonts').glob('*tf'))+[ROOT/'ld-logo.tex']

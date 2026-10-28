@@ -196,6 +196,11 @@
 \vfill{\small\input{edition.tex}\par}\clearpage
 \setcounter{page}{1}
 \hypersetup{pageanchor=true}
+\IfFileExists{preface.tex}{%
+  \frontmatter
+  \input{preface.tex}%
+  \mainmatter
+}{}
 \input{\LogosContentFile}
 % The print interior must have an even page count; the cover is excluded there.
 \clearpage

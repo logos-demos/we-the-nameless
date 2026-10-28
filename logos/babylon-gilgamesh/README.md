@@ -25,6 +25,10 @@ English: [N. K. Sandars](sources/sandars-eog.pdf).
 From this directory: `make suite` builds the package; `make pdf`, `make ebook`, `make kdp`, `make lulu`, `make kdp-hardcover`, and `make lulu-hardcover` build individual formats. Reading PDF/EPUB accept `-bw`; paperbacks always use monochrome and hardcovers always use color. Legacy print `-bw` aliases follow the binding. `make` alone shows help. See [the shared guide](../README.md).
 <!-- logos:status:end -->
 
+## Preface
+
+`preface.tex` typesets the root `Hello World.md` as PDF/print front matter before the Prologue. “The Book” and “Hello World” are unnumbered chapter headings on Roman-numbered pages; the Prologue still begins on page 1. The manuscript’s wording, paragraph and line breaks, and all 28 illustrations remain in order, with unchanged images bundled in `preface/images/`. The TeX is editable and survives normalization and scaffolding; the Markdown source remains intact.
+
 ## Source review
 
 The reviewed concordance preserves every word of the existing English in its existing order. It corrects 337 of the former 570 source windows and joins adjacent English fragments that share an ancient line. The resulting 487 passages include 480 cuneiform renderings. The full comparison is retained in `alignment-review.csv.gz`: English, source translation, original text, ancient references, previous verse numbers, correspondence status and review notes. The authored commentary in Prologue 3 is preserved.

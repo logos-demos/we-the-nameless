@@ -149,6 +149,27 @@ class RecoveryTests(unittest.TestCase):
 
 
 class CacheTests(unittest.TestCase):
+    def test_preface_text_and_images_invalidate_render_and_publication_identity(self):
+        with tempfile.TemporaryDirectory() as td, patch.object(pub, 'HERE', Path(td)), patch.object(p, 'HERE', Path(td)):
+            root = Path(td) / 'fixture'
+            root.mkdir()
+            book = dict(id='fixture')
+            def identities():
+                return pub.latex_base(book), p.edition_identity(book)
+            previous = identities()
+            preface = root / 'preface.tex'
+            image = root / 'preface/images/map.png'
+            image.parent.mkdir(parents=True)
+            for path, content in ((preface, 'First preface'), (preface, 'Revised preface'),
+                                  (image, 'First image'), (image, 'Revised image')):
+                path.write_text(content)
+                current = identities()
+                self.assertTrue(all(a != b for a, b in zip(previous, current)))
+                previous = current
+            preface.unlink()
+            current = identities()
+            self.assertTrue(all(a != b for a, b in zip(previous, current)))
+
     def test_render_cache_detects_nested_inputs_corrupt_pdfs_and_corrupt_metadata(self):
         from pypdf import PdfWriter
         with tempfile.TemporaryDirectory() as td, patch.object(pub, 'HERE', Path(td)):

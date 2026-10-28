@@ -1,4 +1,42 @@
-## The Book
+% Preface typeset from ../../Hello World.md; wording and image order preserved.
+% Authored front matter: normalization and scaffolding leave this file intact.
+\begingroup
+\normalfont\normalsize\color{TextColor}
+\linespread{1.08}\selectfont
+\raggedright\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55\baselineskip plus 0.1\baselineskip minus 0.1\baselineskip}
+\clubpenalty=10000
+\widowpenalty=10000
+
+% Introduction-level headings, with their own running heads and PDF navigation.
+\newcommand{\PrefaceHeading}[2]{%
+  \chapter*{\textcolor{CommentaryInk}{#2}}%
+  \pdfbookmark[0]{#2}{preface-#1}%
+  \markboth{#2}{#2}}
+\newcommand{\PrefaceAside}[1]{%
+  {\small\emph{#1}\par}}
+\newcommand{\PrefaceBreak}{%
+  \par\addvspace{\baselineskip}%
+  {\centering\color{CommentaryInk}\rule{3em}{0.3pt}\par}}
+\newenvironment{PrefaceQuote}{%
+  \par\Needspace{5\baselineskip}%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{2em}\setlength{\rightmargin}{2em}%
+    \setlength{\topsep}{0.4\baselineskip}%
+    \setlength{\parsep}{0pt}}%
+  \item\relax\itshape
+}{\end{list}}
+% In-place illustrations preserve the setup/reveal order. Both size limits
+% only shrink images, keeping their proportions and screenshot text readable.
+\newcommand{\PrefaceImage}[2][0.9\linewidth]{%
+  \par\addvspace{0.7\baselineskip}%
+  \noindent\hbox to\linewidth{\hfil
+    \adjustbox{max width=#1,max totalheight=0.65\textheight}{%
+      \includegraphics{preface/images/#2}}%
+    \hfil}\par\nobreak\addvspace{0.7\baselineskip}}
+
+\PrefaceHeading{the-book}{The Book}
 
 The first book ever was this thing called The Epic of Gilgamesh.
 
@@ -12,17 +50,17 @@ It was written on these artificial rocks that people used to make out of wet dir
 
 The first book was first found sitting there in the ground back around 1850, when some guys went digging and dug up a whole library at a place called---
 
-. . . No, nevermind. I don’t want to start the book like that.
+\ldots{} No, nevermind. I don’t want to start the book like that.
 
-_(The Authors think for a moment.)_
+\PrefaceAside{(The Authors think for a moment.)}
 
 Alright, I think I’ve got it. Sorry about that.
 
-_(Ahem.)_
+\PrefaceAside{(Ahem.)}
 
----
+\PrefaceBreak
 
-## Hello World
+\PrefaceHeading{hello-world}{Hello World}
 
 Hi there,
 
@@ -34,17 +72,17 @@ There's lots of interesting things here on Earth.
 
 But definitely the most interesting thing is humans.
 
-![[sumer-map-1.png]]
+\PrefaceImage{sumer-map-1.png}
 
 This is Sumer.
 
 The first time we made cities, we made them here.
 
-![[sumer-cities-ur.png]]
+\PrefaceImage[0.6\linewidth]{sumer-cities-ur.png}
 
 The first one was somewhere near those three dots that say Ur.
 
-![[sumer-map-2.jpg]]
+\PrefaceImage{sumer-map-2.jpg}
 
 We didn't start being humans in Sumer.
 
@@ -56,7 +94,7 @@ It's in between two rivers, called the Tigris and Euphrates.
 
 You may have heard those words while you were half asleep, long ago, inside something called a school. I heard them there too.
 
-I remember thinking back then "Sumer is boring."
+I remember thinking back then ``Sumer is boring.''
 
 I was wrong.
 
@@ -66,15 +104,15 @@ Sumer is funny.
 
 Here are a few words, written in the oldest version of the Sumerian writing system.
 
-![[old-sumerian-1.jpg]]
+\PrefaceImage[0.65\linewidth]{old-sumerian-1.jpg}
 
-That's the oldest version
-of the oldest writing system
+That's the oldest version\newline
+of the oldest writing system\newline
 of the oldest culture on Earth.
 
 So right out of the gate, humans were funny.
 
-Back in 3000 BC. That's 5000 years ago!
+Back in 3000~BC. That's 5000 years ago!
 
 Humans were hilarious, even back then.
 
@@ -88,11 +126,11 @@ Life got more serious and less funny, for people like me and you.
 
 It happened slowly.
 
-By 2800 BC, life was still funny, but you had to turn your head sideways to see it.
+By 2800~BC, life was still funny, but you had to turn your head sideways to see it.
 
-![[old-sumerian-2.jpg]]
+\PrefaceImage[0.65\linewidth]{old-sumerian-2.jpg}
 
-By 2500 BC, the funny parts of life got harder and harder to see and hear.
+By 2500~BC, the funny parts of life got harder and harder to see and hear.
 
 Life itself was still funny.
 
@@ -100,18 +138,22 @@ But the Serious Adult Things of civilization made the funny bits harder to hear 
 
 These days, the old things are almost impossible to hear, until we learn to listen closely.
 
-> _A dog walks into a bar._
+\begin{PrefaceQuote}
+A dog walks into a bar.
+\end{PrefaceQuote}
 
 That's how the first joke in human history (at least the first one we have a record of) begins.
 
-It's from almost 4000 years ago, around 1700 BC. In Sumer (you know Sumer). During the Old Babylonian Empire.
+It's from almost 4000 years ago, around 1700~BC. In Sumer (you know Sumer). During the Old Babylonian Empire.
 
 And it's a bar joke.
 
 Here's the joke.
 
-> _A dog entered a tavern and said:_
-> _"I can't see a thing. I'll open this one!"_
+\begin{PrefaceQuote}
+A dog entered a tavern and said:\\*
+``I can't see a thing. I'll open this one!''
+\end{PrefaceQuote}
 
 That's it.
 
@@ -123,7 +165,7 @@ Apparently the joke was all the rage back when it was written.
 
 About 4000 years after that, just a few years ago, the old Sumerian Dog Joke got popular again.
 
-![[we/include/sumerian-dog-joke/sumerian-dog-joke-01.png]]
+\PrefaceImage{sumerian-dog-joke-01.png}
 
 No one understands it.
 
@@ -133,23 +175,17 @@ But we humans love trying to make sense of things.
 
 So naturally, humans came up with lots of theories about the joke.
 
-
-![[we/include/sumerian-dog-joke/sumerian-dog-joke-19.jpg]]
-
+\PrefaceImage{sumerian-dog-joke-19.jpg}
 
 None of the theories were very satisfying.
 
-
-![[we/include/sumerian-dog-joke/sumerian-dog-joke-24.jpg]]
-
+\PrefaceImage{sumerian-dog-joke-24.jpg}
 
 Not one of the theories had the real ring of truth.
 
-Some humans even hypothesized a lost "physical gesture" that was supposed to be performed alongside the joke.
+Some humans even hypothesized a lost ``physical gesture'' that was supposed to be performed alongside the joke.
 
-
-![[we/include/sumerian-dog-joke/sumerian-dog-joke-13.jpg]]
-
+\PrefaceImage{sumerian-dog-joke-13.jpg}
 
 No one really understood the joke.
 
@@ -157,9 +193,7 @@ But that which is mysterious is revered.
 
 So we humans made many tributes to the joke.
 
-
-![[sumerian-dog-joke-04.jpg]]
-
+\PrefaceImage{sumerian-dog-joke-04.jpg}
 
 Mostly they did this to pass the time,
 
@@ -169,23 +203,17 @@ that someone would come along
 
 and tell them what this odd joke was about.
 
-
-![[we/include/sumerian-dog-joke/sumerian-dog-joke-10.jpg]]
-
+\PrefaceImage{sumerian-dog-joke-10.jpg}
 
 The joke took on a life of its own.
 
+\PrefaceImage{sumerian-dog-joke-22.png}
 
-![[we/include/sumerian-dog-joke/sumerian-dog-joke-22.png]]
-
-
-Some thought the joke had "gone stale,"
+Some thought the joke had ``gone stale,''
 
 Or that maybe humor had just changed a lot since back then.
 
-
-![[we/include/sumerian-dog-joke/sumerian-dog-joke-03.png]]
-
+\PrefaceImage{sumerian-dog-joke-03.png}
 
 This was surely not so.
 
@@ -193,25 +221,25 @@ Humans have always been funny.
 
 And humor (and humans) have always been the same.
 
-Because 1300 years _before_ the Sumerian dog joke,
+Because 1300 years \emph{before} the Sumerian dog joke,
 
-When humans first invented writing, 
+When humans first invented writing,
 
-and had to explain this new idea of "writing"
+and had to explain this new idea of ``writing''
 
-to people who'd never heard of writing before...
+to people who'd never heard of writing before\ldots{}
 
 When they were asked by their friends
 
-_"What is this new writing thing?"_
+\emph{``What is this new writing thing?''}
 
 and
 
-_"How does it work?"_
+\emph{``How does it work?''}
 
 and
 
-_"Can you explain it simply?"_
+\emph{``Can you explain it simply?''}
 
 The inventors of writing smiled,
 
@@ -219,17 +247,15 @@ and nodded,
 
 and wrote this.
 
+\PrefaceImage[0.55\linewidth]{old-sumerian-3.jpg}
 
-![[old-sumerian-3.jpg]]
-
-
-We can't know much about the ancient past. 
+We can't know much about the ancient past.
 
 But I'd bet my life the ancient readers laughed.
 
 The Sumerians had sophisticated visual arts.
 
-They could depict entire human beings,
+They could depict entire human beings,\newline
 not just disembodied parts.
 
 And a stick figure of a human female would hardly be more complex or less clear,
@@ -238,7 +264,7 @@ For the early writers to write,
 
 Or for the early readers to understand and hear.
 
-Why not use a stick figure?
+Why not use a stick figure?\newline
 One with arms, legs, a head, and dignity!
 
 They didn't choose the stick figure.
@@ -247,40 +273,36 @@ They were humans.
 
 They chose this.
 
-Because
-it was simple,
-it was elegant,
-it was obscene, &
+Because\newline
+it was simple,\newline
+it was elegant,\newline
+it was obscene, \&\newline
 it was true.
 
 But most important:
 
 Because it was funny.
 
-As funny to them
-five thousand years ago
+As funny to them\newline
+five thousand years ago\newline
 as it is to me and you.
 
-And that was 1300 years
+And that was 1300 years\newline
 before the Sumerian Dog Joke
 
-So no. We can not explain the Sumerian dog joke away by waving our hands and saying "humor has changed since then."
+So no. We can not explain the Sumerian dog joke away by waving our hands and saying ``humor has changed since then.''
 
 But where could we possibly find anything timeless in a joke like this, let alone something funny?
 
 What was the joke again?
 
+\PrefaceImage{sumerian-dog-joke-29.jpg}
 
-![[sumerian-dog-joke-29.jpg]]
+Curiously, one thing that many humans agreed on was that the joke was ``probably something about sex.''
 
+\PrefaceImage{sumerian-dog-joke-09.jpg}
 
-Curiously, one thing that many humans agreed on was that the joke was "probably something about sex."
-
-
-![[we/include/sumerian-dog-joke/sumerian-dog-joke-09.jpg]]
-
-
-They didn't know how or why it would be "something about sex."
+They didn't know how or why it would be ``something about sex.''
 
 They just agreed it probably was.
 
@@ -292,8 +314,7 @@ I mean, we humans even put this picture in the Louvre. Probably the best museum 
 
 This.
 
-
-![[ishtar-vase-in-the-louvre.jpg]]
+\PrefaceImage[0.55\linewidth]{ishtar-vase-in-the-louvre.jpg}
 
 That's in the Louvre!
 
@@ -301,25 +322,24 @@ Right there in Paris, under the same roof as Mona Lisa and Venus de Milo.
 
 Why?
 
-Because despite it being
-little more than a crude
-doodle of lady parts,
-it's also ancient,
+Because despite it being\newline
+little more than a crude\newline
+doodle of lady parts,\newline
+it's also ancient,\newline
 and timeless.
 
 That one's from Sumer too.
 
-So is this one here.
-Same deity, same pose,
-but better this time,
+So is this one here.\newline
+Same deity, same pose,\newline
+but better this time,\newline
 and less crude.
 
-![[ishtar-statue.jpg]]
+\PrefaceImage[0.6\linewidth]{ishtar-statue.jpg}
 
-
-So given all that,
-it's at least worth considering
-that maybe humor (and humans)
+So given all that,\newline
+it's at least worth considering\newline
+that maybe humor (and humans)\newline
 have always been the same.
 
 So back to the joke.
@@ -334,40 +354,32 @@ Here's all we know for sure:
 
 Humans have always been the same.
 
-
-![[we/include/sumerian-dog-joke/sumerian-dog-joke-12.jpg]]
-
+\PrefaceImage{sumerian-dog-joke-12.jpg}
 
 So armed with their modern tools,
 
-and with the vague idea that the joke
-was "probably something about sex,"
+and with the vague idea that the joke\newline
+was ``probably something about sex,''
 
-the modern humans analyzed
+the modern humans analyzed\newline
 the ancient Sumerian text.
 
-They learned its verbs and its nouns,
+They learned its verbs and its nouns,\newline
 in search of hints and lost context.
 
+\PrefaceImage{sumerian-dog-joke-06.jpg}
 
-![[sumerian-dog-joke-06.jpg]]
+Experts in Scandanavian archaeology chimed in, with evidence from Nordic history, to corroborate the theory that it was ``probably about sex.''
 
-
-Experts in Scandanavian archaeology chimed in, with evidence from Nordic history, to corroborate the theory that it was "probably about sex."
-
-
-![[we/include/sumerian-dog-joke/sumerian-dog-joke-14.jpg]]
-
+\PrefaceImage{sumerian-dog-joke-14.jpg}
 
 Distinguished scholars in linguistics argued the joke must have been funny enough to be worth carving into rock, or at least a clay tablet.
 
 A convincing point.
 
+\PrefaceImage{sumerian-dog-joke-11.jpg}
 
-![[sumerian-dog-joke-11.jpg]]
-
-
-And but so...
+And but so\ldots{}
 
 If humor hadn't changed since Sumer.
 
@@ -387,29 +399,21 @@ Hmm.
 
 What were those like, back then?
 
-Let's go see...
+Let's go see\ldots{}
 
-
-![[sumerian-dog-joke-33.png]]
-
+\PrefaceImage{sumerian-dog-joke-33.png}
 
 Interesting.
 
-
-![[sumerian-dog-joke-16.jpg]]
-
+\PrefaceImage{sumerian-dog-joke-16.jpg}
 
 Not so different from bars today.
 
-
-![[sumerian-dog-joke-17.jpg]]
-
+\PrefaceImage{sumerian-dog-joke-17.jpg}
 
 Just different enough.
 
-
-![[sumerian-dog-joke-18.jpg]]
-
+\PrefaceImage{sumerian-dog-joke-18.jpg}
 
 Most striking of all were the long tubes.
 
@@ -419,9 +423,7 @@ But much longer than the straws of today.
 
 Thicker too.
 
-
-![[sumerian-dog-joke-20.jpg]]
-
+\PrefaceImage{sumerian-dog-joke-20.jpg}
 
 It was then that a voice arose out of the confusion,
 
@@ -431,22 +433,22 @@ of the modern town square
 
 and the voice said:
 
+\PrefaceImage{sumerian-dog-joke-15.jpg}
 
-![[sumerian-dog-joke-15.jpg]]
-
-
-> _A dog walks into a bar._
-> _He says: I can't see a thing._
-> _Ah! Here's one._
+\begin{PrefaceQuote}
+A dog walks into a bar.\\*
+He says: I can't see a thing.\\*
+Ah! Here's one.
+\end{PrefaceQuote}
 
 That's it.
 
 That's our species' first joke.
 
-Had the anonymous prophet
-known on the internet as
-"Hot Larry Summers"
-unraveled the 4000
+Had the anonymous prophet\newline
+known on the internet as\newline
+``Hot Larry Summers''\newline
+unraveled the 4000\newline
 year old mystery?
 
 That's not for me to say.
@@ -455,13 +457,13 @@ But that's the oldest joke.
 
 It's only a few lines.
 
-And the joke doesn't matter much,
+And the joke doesn't matter much,\newline
 at the end of the day.
 
-But the story of it matters,
-to get us thinking about
-the Old Things in a timeless,
-and human, and eternal irreverently
+But the story of it matters,\newline
+to get us thinking about\newline
+the Old Things in a timeless,\newline
+and human, and eternal irreverently\newline
 reverent sort of way.
 
 So that's the first joke.
@@ -469,3 +471,6 @@ So that's the first joke.
 Now for the first book.
 
 Here's the book.
+
+\par\clearpage
+\endgroup
