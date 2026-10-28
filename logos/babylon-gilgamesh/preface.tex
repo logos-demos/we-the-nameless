@@ -1,42 +1,8 @@
-% Preface typeset from ../../Hello World.md; wording and image order preserved.
+% Typeset from ../../Logos Demos - Intro.md; wording and image order preserved.
 % Authored front matter: normalization and scaffolding leave this file intact.
-\begingroup
-\normalfont\normalsize\color{TextColor}
-\linespread{1.08}\selectfont
-\raggedright\raggedbottom
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0.55\baselineskip plus 0.1\baselineskip minus 0.1\baselineskip}
-\clubpenalty=10000
-\widowpenalty=10000
+\begin{LogosFrame}
 
-% Introduction-level headings, with their own running heads and PDF navigation.
-\newcommand{\PrefaceHeading}[2]{%
-  \chapter*{\textcolor{CommentaryInk}{#2}}%
-  \pdfbookmark[0]{#2}{preface-#1}%
-  \markboth{#2}{#2}}
-\newcommand{\PrefaceAside}[1]{%
-  {\small\emph{#1}\par}}
-\newcommand{\PrefaceBreak}{%
-  \par\addvspace{\baselineskip}%
-  {\centering\color{CommentaryInk}\rule{3em}{0.3pt}\par}}
-\newenvironment{PrefaceQuote}{%
-  \par\Needspace{5\baselineskip}%
-  \begin{list}{}{%
-    \setlength{\leftmargin}{2em}\setlength{\rightmargin}{2em}%
-    \setlength{\topsep}{0.4\baselineskip}%
-    \setlength{\parsep}{0pt}}%
-  \item\relax\itshape
-}{\end{list}}
-% In-place illustrations preserve the setup/reveal order. Both size limits
-% only shrink images, keeping their proportions and screenshot text readable.
-\newcommand{\PrefaceImage}[2][0.9\linewidth]{%
-  \par\addvspace{0.7\baselineskip}%
-  \noindent\hbox to\linewidth{\hfil
-    \adjustbox{max width=#1,max totalheight=0.65\textheight}{%
-      \includegraphics{preface/images/#2}}%
-    \hfil}\par\nobreak\addvspace{0.7\baselineskip}}
-
-\PrefaceHeading{the-book}{The Book}
+\LogosFrameHeading{the-book}{The Book}
 
 The first book ever was this thing called The Epic of Gilgamesh.
 
@@ -52,15 +18,15 @@ The first book was first found sitting there in the ground back around 1850, whe
 
 \ldots{} No, nevermind. I don’t want to start the book like that.
 
-\PrefaceAside{(The Authors think for a moment.)}
+\LogosFrameAside{(The Authors think for a moment.)}
 
 Alright, I think I’ve got it. Sorry about that.
 
-\PrefaceAside{(Ahem.)}
+\LogosFrameAside{(Ahem.)}
 
-\PrefaceBreak
+\LogosFrameBreak
 
-\PrefaceHeading{hello-world}{Hello World}
+\LogosFrameHeading{hello-world}{Hello World}
 
 Hi there,
 
@@ -72,17 +38,17 @@ There's lots of interesting things here on Earth.
 
 But definitely the most interesting thing is humans.
 
-\PrefaceImage{sumer-map-1.png}
+\LogosFrameImage{sumer-map-1.png}
 
 This is Sumer.
 
 The first time we made cities, we made them here.
 
-\PrefaceImage[0.6\linewidth]{sumer-cities-ur.png}
+\LogosFrameImage[0.6\linewidth]{sumer-cities-ur.png}
 
 The first one was somewhere near those three dots that say Ur.
 
-\PrefaceImage{sumer-map-2.jpg}
+\LogosFrameImage{sumer-map-2.jpg}
 
 We didn't start being humans in Sumer.
 
@@ -104,7 +70,7 @@ Sumer is funny.
 
 Here are a few words, written in the oldest version of the Sumerian writing system.
 
-\PrefaceImage[0.65\linewidth]{old-sumerian-1.jpg}
+\LogosFrameImage[0.65\linewidth]{old-sumerian-1.jpg}
 
 That's the oldest version\newline
 of the oldest writing system\newline
@@ -128,7 +94,7 @@ It happened slowly.
 
 By 2800~BC, life was still funny, but you had to turn your head sideways to see it.
 
-\PrefaceImage[0.65\linewidth]{old-sumerian-2.jpg}
+\LogosFrameImage[0.65\linewidth]{old-sumerian-2.jpg}
 
 By 2500~BC, the funny parts of life got harder and harder to see and hear.
 
@@ -138,9 +104,9 @@ But the Serious Adult Things of civilization made the funny bits harder to hear 
 
 These days, the old things are almost impossible to hear, until we learn to listen closely.
 
-\begin{PrefaceQuote}
+\begin{LogosFrameQuote}
 A dog walks into a bar.
-\end{PrefaceQuote}
+\end{LogosFrameQuote}
 
 That's how the first joke in human history (at least the first one we have a record of) begins.
 
@@ -150,10 +116,10 @@ And it's a bar joke.
 
 Here's the joke.
 
-\begin{PrefaceQuote}
+\begin{LogosFrameQuote}
 A dog entered a tavern and said:\\*
 ``I can't see a thing. I'll open this one!''
-\end{PrefaceQuote}
+\end{LogosFrameQuote}
 
 That's it.
 
@@ -165,7 +131,7 @@ Apparently the joke was all the rage back when it was written.
 
 About 4000 years after that, just a few years ago, the old Sumerian Dog Joke got popular again.
 
-\PrefaceImage{sumerian-dog-joke-01.png}
+\LogosFrameImage{sumerian-dog-joke-01.png}
 
 No one understands it.
 
@@ -175,17 +141,17 @@ But we humans love trying to make sense of things.
 
 So naturally, humans came up with lots of theories about the joke.
 
-\PrefaceImage{sumerian-dog-joke-19.jpg}
+\LogosFrameImage{sumerian-dog-joke-19.jpg}
 
 None of the theories were very satisfying.
 
-\PrefaceImage{sumerian-dog-joke-24.jpg}
+\LogosFrameImage{sumerian-dog-joke-24.jpg}
 
 Not one of the theories had the real ring of truth.
 
 Some humans even hypothesized a lost ``physical gesture'' that was supposed to be performed alongside the joke.
 
-\PrefaceImage{sumerian-dog-joke-13.jpg}
+\LogosFrameImage{sumerian-dog-joke-13.jpg}
 
 No one really understood the joke.
 
@@ -193,7 +159,7 @@ But that which is mysterious is revered.
 
 So we humans made many tributes to the joke.
 
-\PrefaceImage{sumerian-dog-joke-04.jpg}
+\LogosFrameImage{sumerian-dog-joke-04.jpg}
 
 Mostly they did this to pass the time,
 
@@ -203,17 +169,17 @@ that someone would come along
 
 and tell them what this odd joke was about.
 
-\PrefaceImage{sumerian-dog-joke-10.jpg}
+\LogosFrameImage{sumerian-dog-joke-10.jpg}
 
 The joke took on a life of its own.
 
-\PrefaceImage{sumerian-dog-joke-22.png}
+\LogosFrameImage{sumerian-dog-joke-22.png}
 
 Some thought the joke had ``gone stale,''
 
 Or that maybe humor had just changed a lot since back then.
 
-\PrefaceImage{sumerian-dog-joke-03.png}
+\LogosFrameImage{sumerian-dog-joke-03.png}
 
 This was surely not so.
 
@@ -247,7 +213,7 @@ and nodded,
 
 and wrote this.
 
-\PrefaceImage[0.55\linewidth]{old-sumerian-3.jpg}
+\LogosFrameImage[0.55\linewidth]{old-sumerian-3.jpg}
 
 We can't know much about the ancient past.
 
@@ -296,11 +262,11 @@ But where could we possibly find anything timeless in a joke like this, let alon
 
 What was the joke again?
 
-\PrefaceImage{sumerian-dog-joke-29.jpg}
+\LogosFrameImage{sumerian-dog-joke-29.jpg}
 
 Curiously, one thing that many humans agreed on was that the joke was ``probably something about sex.''
 
-\PrefaceImage{sumerian-dog-joke-09.jpg}
+\LogosFrameImage{sumerian-dog-joke-09.jpg}
 
 They didn't know how or why it would be ``something about sex.''
 
@@ -314,7 +280,7 @@ I mean, we humans even put this picture in the Louvre. Probably the best museum 
 
 This.
 
-\PrefaceImage[0.55\linewidth]{ishtar-vase-in-the-louvre.jpg}
+\LogosFrameImage[0.55\linewidth]{ishtar-vase-in-the-louvre.jpg}
 
 That's in the Louvre!
 
@@ -335,7 +301,7 @@ Same deity, same pose,\newline
 but better this time,\newline
 and less crude.
 
-\PrefaceImage[0.6\linewidth]{ishtar-statue.jpg}
+\LogosFrameImage[0.6\linewidth]{ishtar-statue.jpg}
 
 So given all that,\newline
 it's at least worth considering\newline
@@ -354,7 +320,7 @@ Here's all we know for sure:
 
 Humans have always been the same.
 
-\PrefaceImage{sumerian-dog-joke-12.jpg}
+\LogosFrameImage{sumerian-dog-joke-12.jpg}
 
 So armed with their modern tools,
 
@@ -367,17 +333,17 @@ the ancient Sumerian text.
 They learned its verbs and its nouns,\newline
 in search of hints and lost context.
 
-\PrefaceImage{sumerian-dog-joke-06.jpg}
+\LogosFrameImage{sumerian-dog-joke-06.jpg}
 
 Experts in Scandanavian archaeology chimed in, with evidence from Nordic history, to corroborate the theory that it was ``probably about sex.''
 
-\PrefaceImage{sumerian-dog-joke-14.jpg}
+\LogosFrameImage{sumerian-dog-joke-14.jpg}
 
 Distinguished scholars in linguistics argued the joke must have been funny enough to be worth carving into rock, or at least a clay tablet.
 
 A convincing point.
 
-\PrefaceImage{sumerian-dog-joke-11.jpg}
+\LogosFrameImage{sumerian-dog-joke-11.jpg}
 
 And but so\ldots{}
 
@@ -401,19 +367,19 @@ What were those like, back then?
 
 Let's go see\ldots{}
 
-\PrefaceImage{sumerian-dog-joke-33.png}
+\LogosFrameImage{sumerian-dog-joke-33.png}
 
 Interesting.
 
-\PrefaceImage{sumerian-dog-joke-16.jpg}
+\LogosFrameImage{sumerian-dog-joke-16.jpg}
 
 Not so different from bars today.
 
-\PrefaceImage{sumerian-dog-joke-17.jpg}
+\LogosFrameImage{sumerian-dog-joke-17.jpg}
 
 Just different enough.
 
-\PrefaceImage{sumerian-dog-joke-18.jpg}
+\LogosFrameImage{sumerian-dog-joke-18.jpg}
 
 Most striking of all were the long tubes.
 
@@ -423,7 +389,7 @@ But much longer than the straws of today.
 
 Thicker too.
 
-\PrefaceImage{sumerian-dog-joke-20.jpg}
+\LogosFrameImage{sumerian-dog-joke-20.jpg}
 
 It was then that a voice arose out of the confusion,
 
@@ -433,13 +399,13 @@ of the modern town square
 
 and the voice said:
 
-\PrefaceImage{sumerian-dog-joke-15.jpg}
+\LogosFrameImage{sumerian-dog-joke-15.jpg}
 
-\begin{PrefaceQuote}
+\begin{LogosFrameQuote}
 A dog walks into a bar.\\*
 He says: I can't see a thing.\\*
 Ah! Here's one.
-\end{PrefaceQuote}
+\end{LogosFrameQuote}
 
 That's it.
 
@@ -472,5 +438,4 @@ Now for the first book.
 
 Here's the book.
 
-\par\clearpage
-\endgroup
+\end{LogosFrame}

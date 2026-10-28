@@ -178,6 +178,8 @@
   \LogosCommentary{#3}%
   \par\addvspace{0.8em}}
 \let\Sentence\Verse
+% Optional authored typography, loaded while fontspec is still in the preamble.
+\InputIfFileExists{preface/style.tex}{}{}
 \begin{document}
 \hypersetup{pdftitle={\BookTitle},pdfauthor={Logos Demos},pageanchor=false}
 \ifnum\LogosIncludeCover=1
@@ -202,6 +204,10 @@
   \mainmatter
 }{}
 \input{\LogosContentFile}
+\IfFileExists{afterword.tex}{%
+  \backmatter
+  \input{afterword.tex}%
+}{}
 % The print interior must have an even page count; the cover is excluded there.
 \clearpage
 \ifodd\value{LogosPhysicalPages}\thispagestyle{empty}\null\clearpage\fi

@@ -71,7 +71,7 @@ def run(args, cwd, env=None, stdout=None):
 
 def latex_base(book, legacy=False):
     directory=HERE/book['id']
-    names=['book.tex','edition.tex','master.tex','cover.tex','preface.tex']
+    names=['book.tex','edition.tex','master.tex','cover.tex','preface.tex','afterword.tex']
     if legacy:names=['generated.json','corpus.json']+names
     inputs=[directory/name for name in names]
     inputs += sorted(path for path in (directory/'preface').rglob('*') if path.is_file())

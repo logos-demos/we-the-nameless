@@ -67,7 +67,7 @@ def normalization_recipe(book):
 def edition_identity(book):
     """Text, volume plan, metadata, typography and cover geometry as one edition."""
     directory = HERE/book['id']
-    inputs = [directory/name for name in ('corpus.json','generated.json','book.tex','edition.tex','master.tex','cover.tex','preface.tex')]
+    inputs = [directory/name for name in ('corpus.json','generated.json','book.tex','edition.tex','master.tex','cover.tex','preface.tex','afterword.tex')]
     inputs += sorted(path for path in (directory/'preface').rglob('*') if path.is_file())
     inputs += sorted((HERE/'shared').glob('*.tex')) + sorted((HERE/'fonts').glob('*tf'))
     inputs += sorted((directory/'tex').rglob('*.tex'))

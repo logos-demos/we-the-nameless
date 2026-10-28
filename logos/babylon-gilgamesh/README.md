@@ -25,9 +25,13 @@ English: [N. K. Sandars](sources/sandars-eog.pdf).
 From this directory: `make suite` builds the package; `make pdf`, `make ebook`, `make kdp`, `make lulu`, `make kdp-hardcover`, and `make lulu-hardcover` build individual formats. Reading PDF/EPUB accept `-bw`; paperbacks always use monochrome and hardcovers always use color. Legacy print `-bw` aliases follow the binding. `make` alone shows help. See [the shared guide](../README.md).
 <!-- logos:status:end -->
 
-## Preface
+## Opening and closing frames
 
-`preface.tex` typesets the root `Hello World.md` as PDF/print front matter before the Prologue. “The Book” and “Hello World” are unnumbered chapter headings on Roman-numbered pages; the Prologue still begins on page 1. The manuscript’s wording, paragraph and line breaks, and all 28 illustrations remain in order, with unchanged images bundled in `preface/images/`. The TeX is editable and survives normalization and scaffolding; the Markdown source remains intact.
+`preface.tex` typesets the root `Logos Demos - Intro.md` before the Prologue; `afterword.tex` typesets `Logos Demos - Outro.md` after the final chapter. Their unnumbered chapter headings form a chiasm: “The Book” / “Hello World” … “Goodbye World” / “The Books”. The opening uses Roman-numbered pages; the Prologue begins on page 1, and the closing continues the Arabic page numbers. Matching author asides, rules, spacing and heading colors come from `preface/style.tex` (black in monochrome editions).
+
+The manuscripts’ wording, paragraph rhythm and intentional glyph choices are preserved, including the shortened dictionary headword in the outro. All 28 opening illustrations remain in order in `preface/images/`. The closing uses hanging numbered definitions, an aligned letter key, a centered mountain wordmark and the manuscript’s two-by-two logo. Its multilingual letters have explicit fonts; the wordmark aligns the visible consonant peaks and places the vowel peaks slightly lower. See [`preface/fonts/README.md`](preface/fonts/README.md) for font choices, Unicode coverage, sources and licenses. The TeX and its assets survive normalization and scaffolding; both Markdown sources remain intact. Rendering and publication identities include both frames and the shared style/font assets.
+
+These frames are PDF/print matter; the EPUB exporter currently reads the bilingual corpus. No book was built for this change.
 
 ## Source review
 
