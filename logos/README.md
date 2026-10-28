@@ -6,7 +6,7 @@ These are **captured-source draft editions**. Existing PDFs/EPUBs may belong to 
 
 | Edition | Make alias | Paired blocks | Print volumes | English |
 | --- | --- | ---: | ---: | --- |
-| [Gilgamesh](babylon-gilgamesh/README.md) | `gilgamesh` | 570 | 1 | N. K. Sandars |
+| [Gilgamesh](babylon-gilgamesh/README.md) | `gilgamesh` | 487 | 1 | N. K. Sandars |
 | [Enuma Elish](babylon-enuma-elish/README.md) | `enuma-elish` | 394 | 1 | Benjamin R. Foster (eBL edition) |
 | [I Ching](china-i-ching/README.md) | `i-ching` | 1,842 | 1 | James Legge (1882) |
 | [The Art of War](china-art-of-war/README.md) | `art-of-war` | 376 | 1 | Lionel Giles, corrected Standard Ebooks edition |
@@ -111,7 +111,7 @@ Genesis/Exodus average about 24/26 English words per verse. The review joins sho
 
 The source choices are deliberate:
 
-- Gilgamesh English follows the supplied `../eog.pdf`, captured unchanged as `sources/sandars-eog.pdf`: N. K. Sandars’s prologue and seven narrative chapters, with three recorded capture typo repairs. The glossary stays in the PDF. Sandars combines and rearranges versions, so originals use a draft concordance to [eBL’s Standard/Old Babylonian witnesses](https://www.ebl.lmu.de/corpus/L/1/4) and [Oxford ETCSL’s Sumerian death poem](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm). The death chapter received a separate source-led review. Original windows can overlap or repeat; this is not a complete twelve-tablet edition or exact line equivalence. The earlier captures remain available.
+- Gilgamesh retains the supplied Sandars English in full, including the three recorded capture typo repairs. Its reviewed concordance uses [eBL](https://www.ebl.lmu.de/corpus/L/1/4), Oxford ETCSL's [Huwawa](https://etcsl.orinst.ox.ac.uk/section1/tr1815.htm) and [death](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) poems, and SEAL's numbered Babylonian editions. All 570 previous verses were compared with the source translations; neighboring English fragments sharing ancient lines were joined into 487 passages. Of these, 480 have cuneiform. Seven unverified counterparts and 40 partial correspondences remain explicit. The saved decisions replay without similarity matching; see the [source review and remaining gaps](babylon-gilgamesh/README.md#source-review).
 - Enuma Elish retains all seven eBL tablets and Foster English; neighboring short lines are grouped without dropping damage marks or manuscript-backed cuneiform. Unavailable signs use `x`.
 - The Gita preserves all 701 source positions, including the additional question at 13.1 and the separately evidenced repair at 2.17. Ramayana and Mahabharata preserve all seven/eighteen books in the ordered Itihāsa/Dutt parallel corpus. Their chapter/passage IDs are source-order positions, with original OCR labels retained. Brahmi is a modern mechanical transliteration; Devanagari is preserved.
 - Greek editions retain Murray’s explicit line milestones, coalescing defective boundaries. The I Ching has all 450 judgment/line passages plus the Ten Wings; interleaved Chinese line commentary is separated before matching English.

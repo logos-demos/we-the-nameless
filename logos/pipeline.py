@@ -798,14 +798,15 @@ def export(book, corpus):
         write(staging / 'editable-tex.json', editable)
         import io
         review = io.StringIO()
-        fields = ('division','chapter','unit','label','alignment','alignment_score','source_segments','translation_segments','source_references','source_subspan','original_excerpt','english_excerpt','review_notes')
+        fields = ('division','chapter','unit','label','alignment','alignment_score','source_segments','translation_segments','source_references','source_subspan','pairing_status','previous_units','source_translations','original_excerpt','english_excerpt','review_notes')
         table = csv.DictWriter(review,fieldnames=fields,lineterminator='\n')
         table.writeheader()
         for row in records:
-            if row.get('boundary_review') or 'English translation absent at this source line' in (row.get('nt') or ''):
+            if row.get('pairing_status') or row.get('boundary_review') or 'English translation absent at this source line' in (row.get('nt') or ''):
                 entry = {key:row.get(key,'') for key in fields}
                 entry = {key:json.dumps(value,ensure_ascii=False,separators=(',',':')) if isinstance(value,(list,dict)) else value for key,value in entry.items()}
-                entry.update(original_excerpt=row['ot'][:180],english_excerpt=(row.get('nt') or '')[:220])
+                entry.update(original_excerpt=row['ot'] if row.get('pairing_status') else row['ot'][:180],
+                             english_excerpt=(row.get('nt') or '') if row.get('pairing_status') else (row.get('nt') or '')[:220])
                 table.writerow(entry)
         write(staging / 'alignment-review.csv', review.getvalue())
         # Check the expected layout before any changes. Do not overwrite hand edits.
@@ -902,7 +903,7 @@ def status(book):
     corpus = read_json(directory / 'corpus.json', {})
     source = read_json(directory / 'source-state.json', {})
     rows = corpus.get('records', [])
-    paired = sum(bool(r.get('nt') and r.get('alignment')) for r in rows)
+    paired = sum(bool(r.get('nt') and r.get('alignment')) and r.get('pairing_status') != 'unmatched' for r in rows)
     return dict(book=book['id'], clone=source.get('status', 'pending'), complete=corpus.get('complete', False),
                 units=len(rows), paired=paired, english_chapters=len(corpus.get('english', [])),
                 chapters=len({(r['division'], r['chapter']) for r in rows}))
@@ -945,12 +946,22 @@ def readme(book):
     text += '- 🟢 Shared We-style verse columns: English left, original right; black text with red commentary. Monochrome uses slanted English and upright black commentary.\n'
     text += '- 🟢 The final TeX argument is editable commentary; normalization preserves it and EPUB reads it. Empty slots contain two newlines.\n'
     draft=sum(bool(r.get('boundary_review')) for r in corpus.get('records',[]))
-    if draft:text += f"- ⚪ Editorial review: {draft:,} draft passage boundaries. Similarity scores are diagnostics, not measured accuracy. See `alignment-review.csv.gz`.\n"
+    pairing=corpus.get('pairing_review')
+    if pairing:
+        counts=pairing['counts']
+        text += (f"- 🟢 Source review: all {pairing['previous_verses']:,} previous verses compared; {pairing['changed_references']:,} source windows corrected. "
+                 f"Saved passage boundaries replay without a model. Full English, source translations and decisions are in `alignment-review.csv.gz`.\n")
+        text += (f"- ⚪ Correspondence: {counts.get('parallel',0):,} parallel passages, {counts.get('adapted',0):,} adaptations, "
+                 f"{counts.get('partial',0):,} partial correspondences and {counts.get('unmatched',0):,} unverified counterparts. "
+                 "Unverified English retains an explicit original-language gap.\n")
+    elif draft:text += f"- ⚪ Editorial review: {draft:,} draft passage boundaries. Similarity scores are diagnostics, not measured accuracy. See `alignment-review.csv.gz`.\n"
     if book['slug'] in ('ramayana','mahabharata','dream-of-the-red-chamber'):text += '- ⚪ OCR and the upstream passage alignment need human proofreading; draft status does not omit the work.\n'
     if book['civilization']=='babylon':
         signs=sum(bool(r.get('cuneiform')) for r in corpus.get('records',[]))
         missing=sum('English translation absent at this source line' in r.get('nt','') for r in corpus.get('records',[]))
-        text += f"- {'🟢' if signs else '⚪'} Cuneiform: {signs:,} manuscript-backed sign renderings; normalized Akkadian and source damage marks remain alongside them.\n"
+        description=('source-backed sign renderings from identified Babylonian manuscripts or Sumerian composites; transliteration and visible damage/restoration marks remain alongside them'
+                     if pairing else 'manuscript-backed sign renderings; normalized Akkadian and source damage marks remain alongside them')
+        text += f"- {'🟢' if signs else '⚪'} Cuneiform: {signs:,} {description}.\n"
         if missing:text += f'- ⚪ {missing} source lines have no English in eBL; they carry an explicit gap notice. No translation was invented.\n'
     text += '- ⚪ Final visual proof, translation/boundary corrections, and comparison with the publisher’s current cover template remain editorial release work. Local build validation does not upload anything.\n\n'
     text += 'English: [' + book['english']['translator'] + '](' + book['english']['url'] + ').\n\n'
