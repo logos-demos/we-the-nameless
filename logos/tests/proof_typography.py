@@ -48,6 +48,8 @@ def proof(destination):
             raise AssertionError(str(work)+'\n'+'\n'.join(result.stdout.splitlines()[-25:])+'\n'+
                                  '\n'.join(line for line in log.splitlines() if 'Overfull' in line))
         assert 'PROOF-COUNTER-A:2' in log and 'PROOF-COUNTER-B:1' in log
+        from pypdf import PdfReader
+        assert len(PdfReader(work/'proof.pdf').pages) % 2 == 0
         text=subprocess.check_output(['pdftotext',str(work/'proof.pdf'),'-'],text=True)
         assert re.sub(r'\s+',' ',text).count('The river winds through the valley')==90
         assert text.count('τέλος.')==160

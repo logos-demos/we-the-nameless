@@ -25,10 +25,12 @@ class DraftEditionTests(unittest.TestCase):
             p.write(root/'generated.json',{'content.tex':p.digest(root/'content.tex')})
             old=pub.latex_base(book,legacy=True);published=pub.latex_base(book)
             prefix=r'\def\LogosIncludeCover{0}'
-            (work/'identity.txt').write_text(hashlib.sha256((prefix+'master.tex'+old).encode()).hexdigest())
+            (work/'identity.txt').write_text(hashlib.sha256((prefix+'master.tex'+published).encode()).hexdigest())
             (work/'output.log').write_text('Synthetic prior validation. Output written on output.pdf')
             writer=PdfWriter();writer.add_blank_page(width=504,height=720)
             with (work/'output.pdf').open('wb') as stream:writer.write(stream)
+            p.write(work/'output.sha256',p.digest(work/'output.pdf')+'\n')
+            p.write(work/'inputs.json',{str(root/'content.tex'):p.digest(root/'content.tex')})
             previous=(work/'output.pdf').read_bytes()
             p.write(root/'corpus.json',dict(archive='corrected Devanagari'))
             p.write(root/'build/latex-migrations.json',[dict(published=published,legacy=old)])

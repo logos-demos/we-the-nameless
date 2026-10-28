@@ -59,6 +59,8 @@
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{2em}
 \newcounter{VerseNumber}
+\newcounter{LogosPhysicalPages}
+\AddToHook{shipout/after}{\stepcounter{LogosPhysicalPages}}
 \newcommand{\ChapterHeading}[1]{\section*{#1}}
 \newcommand{\Chapter}[1]{%
   \par\Needspace{8\baselineskip}\ChapterHeading{\ChapterLabel\ #1}%
@@ -184,5 +186,5 @@
 \input{\LogosContentFile}
 % The print interior must have an even page count; the cover is excluded there.
 \clearpage
-\ifodd\value{page}\else\thispagestyle{empty}\null\clearpage\fi
+\ifodd\value{LogosPhysicalPages}\thispagestyle{empty}\null\clearpage\fi
 \end{document}

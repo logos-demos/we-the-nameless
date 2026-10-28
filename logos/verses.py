@@ -27,8 +27,9 @@ def edited_file_message(directory, relative, *, verse=False):
             '  The checksum does not record the previous text; Git may show no diff if the change was committed.\n'
             f'  Put intended original/English corrections in {corpus}; '
             'keep commentary in the third \\Verse argument.\n'
-            '  After saving any wanted edits, restore the generated file to its last normalized version '
-            f'and rerun: python3 logos.py normalize {shlex.quote(Path(directory).name)}')
+            '  An exact match to the corrected corpus is accepted on the next normalization. '
+            'Otherwise restore the generated body after saving wanted edits.\n'
+            f'  Retry from logos/: python3 logos.py normalize {shlex.quote(Path(directory).name)}')
 
 def group(text, position):
     while position < len(text) and text[position].isspace():
@@ -78,15 +79,30 @@ def body_hash(text):
     return hashlib.sha256(''.join(parts).encode()).hexdigest()
 
 
-def comments(directory):
+def comments(directory, *, expected=None, allow_missing=False):
+    """Recover notes only from a verified body and stable source-unit mapping.
+
+    During normalization, an exact match to the newly rendered corpus can also
+    prove safety when an older checksum is stale. This never accepts a text
+    edit merely because it was committed to Git.
+    """
     import json
     path = Path(directory) / 'editable-tex.json'
     result = {}
-    if not data_exists(path):
-        return result
-    for relative, entry in json.loads(read_text(path)).items():
+    saved = json.loads(read_text(path)) if data_exists(path) else {}
+    expected = expected or {}
+    for relative, entry in {**expected, **saved}.items():
+        if not data_exists(directory / relative):
+            if allow_missing:
+                continue
+            raise ValueError('Generated chapter is missing: ' + relative + '; run make normalize')
         text = read_text(directory / relative)
-        if body_hash(text) != entry['body_sha256']:
+        fresh = expected.get(relative, {})
+        body = body_hash(text)
+        verified = body == entry['body_sha256']
+        recovered = (fresh.get('units') == entry['units'] and
+                     body == fresh.get('body_sha256'))
+        if not verified and not recovered:
             raise ValueError(edited_file_message(directory, relative, verse=True))
         rows = parse(text)
         if len(rows) != len(entry['units']):

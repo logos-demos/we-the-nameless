@@ -7,8 +7,10 @@ import json
 from pathlib import Path
 import shutil
 import sys
+import time
+import traceback
 
-from pipeline import CATALOG, HERE, ROOT, acquire_local, books, check_generated, fetch_repositories, export, locked, read_json, readme, status, tex, validate, write
+from pipeline import CATALOG, HERE, ROOT, acquire_local, books, cache_locked, check_generated, fetch_repositories, export, locked, read_json, readme, status, tex, validate, write
 
 
 def scaffold():
@@ -46,7 +48,9 @@ No default build. Text and infrastructure commands:
   make status / doctor / validate / test
   make fetch                 Restore registered sources into src/<repository>/
   make import                Normalize supported upstream formats; no TeX run
-  make normalize             Regenerate from reviewed corpus.json
+  make normalize             Regenerate from reviewed corpus.json[.gz], preserving commentary
+  make clean                 Remove build intermediates; keep final artifacts and all text
+  make clean-all             Also remove final artifacts/reports; keep all text and sources
   make plan                  Print KDP paths and settings; no build
   make audit                 Verify current artifact evidence; no build
 
@@ -140,10 +144,12 @@ def perform(action, book, args):
         print(f"{book['id']}: {'structure valid' if corpus else 'pending import'}; {len(rows)} units; complete={corpus.get('complete', False)}")
     elif action == 'doctor':
         doctor(book)
-    elif action == 'clean':
-        # Keep source, normalized text, master.pdf and all publication artifacts.
+    elif action in ('clean', 'clean-all'):
+        from cleanup import clean
         with locked(directory):
-            shutil.rmtree(directory / 'build', ignore_errors=True)
+            clean(directory, all_outputs=action == 'clean-all')
+            if action == 'clean-all':
+                readme(book)
     else:
         import publishing
         if action == 'plan' or (action.startswith(('kdp', 'lulu')) and args.plan):
@@ -175,12 +181,16 @@ def main(argv=None):
     parser.add_argument('--allow-partial', action='store_true')
     parser.add_argument('--monochrome', action='store_true', help='Slanted black English, upright black commentary; grayscale cover. Print ink follows binding.')
     parser.add_argument('--corpus', help='Reviewed schema=1 JSON or JSON.gz corpus to import; never infers alignment')
+    parser.add_argument('--debug', action='store_true', help='Include tracebacks for expected build failures')
     args = parser.parse_args(argv)
     if args.action == 'scaffold':
         scaffold()
         return 0
     if args.action == 'route':
-        args.action, args.book = route(args.book)
+        try:
+            args.action, args.book = route(args.book)
+        except ValueError as error:
+            parser.error(str(error))
     if args.action == 'bw':
         args.action, args.monochrome = 'pdf', True
     elif args.action.endswith('-bw'):
@@ -190,24 +200,37 @@ def main(argv=None):
         return 0
     failed = []
     succeeded = 0
-    for book in books(args.book):
+    try:
+        selected = books(args.book)
+    except ValueError as error:
+        parser.error(str(error))
+    for index, book in enumerate(selected, 1):
+        started = time.monotonic()
+        print(f"[{index}/{len(selected)}] {book['id']}: {args.action} starting", flush=True)
         try:
             perform(args.action, book, args)
             succeeded += 1
-        except (ValueError, OSError, KeyError, TypeError) as error:
-            print(f"{book['id']}: {error}", file=sys.stderr)
-            failed.append(book['id'])
+            print(f"{book['id']}: {args.action} finished in {time.monotonic()-started:.1f}s", flush=True)
         except Exception as error:
-            # subprocess failures should identify the book and preserve the
-            # command's own diagnostics, while allowing other books to proceed.
             import subprocess
-            if not isinstance(error, subprocess.SubprocessError):
-                raise
-            print(f"{book['id']}: {error}", file=sys.stderr)
+            print(f"{book['id']}: {args.action} FAILED after {time.monotonic()-started:.1f}s: {error}", file=sys.stderr, flush=True)
+            if args.debug or not isinstance(error, (ValueError, OSError, subprocess.SubprocessError)):
+                traceback.print_exc()
             failed.append(book['id'])
+    if args.action == 'clean-all' and args.book == 'all' and not failed:
+        from cleanup import remove
+        print('clean-all: waiting for active builds before clearing shared caches', flush=True)
+        with cache_locked(exclusive=True):
+            remove(HERE / '.cache')
+            remove(HERE / 'build-summary.json')
+            remove(HERE / 'build-summary.json.gz')
+            for path in (HERE, HERE / 'tests'):
+                remove(path / '__pycache__')
     if failed:
         print(f"{args.action}: {succeeded} succeeded; {len(failed)} failed: {', '.join(failed)}. "
               'See diagnostics above.', file=sys.stderr)
+    else:
+        print(f'{args.action}: {succeeded} succeeded; 0 failed.', flush=True)
     return int(bool(failed))
 
 

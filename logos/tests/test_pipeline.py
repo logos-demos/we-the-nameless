@@ -37,7 +37,8 @@ class TextTests(unittest.TestCase):
             result = logos.main(['normalize', 'all'])
         self.assertEqual(result, 1)
         self.assertEqual(perform.call_count, 2)
-        self.assertIn('broken: Explanation', errors.getvalue())
+        self.assertIn('Explanation', errors.getvalue())
+        self.assertIn('normalize FAILED', errors.getvalue())
         self.assertIn('normalize: 1 succeeded; 1 failed: broken.', errors.getvalue())
 
     def test_overlap_rejected(self):
@@ -99,7 +100,7 @@ class TextTests(unittest.TestCase):
             self.assertEqual(first, p.read_json(directory / 'generated.json'))
             original = directory / 'ot/01-fixture/01.md'
             original.write_text('Hand edit\n')
-            with self.assertRaisesRegex(ValueError, 'was edited'):
+            with self.assertRaisesRegex(ValueError, 'protect changes'):
                 p.export(book, data)
             self.assertEqual(original.read_text(), 'Hand edit\n')
 
@@ -222,8 +223,8 @@ class PublicationTests(unittest.TestCase):
             profile = pub.plan(book, 'kdp')
             self.assertEqual(len(profile['outputs']), 4)
 
-    def test_changed_corpus_blocks_build(self):
-        book = dict(id='fixture')
+    def test_changed_corpus_is_safely_normalized_before_build(self):
+        book = dict(id='fixture', title='Fixture')
         with tempfile.TemporaryDirectory() as td, patch.object(p, 'HERE', Path(td)), patch.object(pub, 'HERE', Path(td)):
             directory = Path(td) / 'fixture'
             directory.mkdir()
@@ -231,8 +232,9 @@ class PublicationTests(unittest.TestCase):
             data = p.read_json(directory / 'corpus.json')
             data['records'][0]['nt'] = 'Changed after normalization'
             p.write(directory / 'corpus.json', data)
-            with self.assertRaisesRegex(ValueError, 'changed after normalization'):
-                pub.ready(book)
+            self.assertEqual(pub.ready(book)['records'][0]['nt'], 'Changed after normalization')
+            self.assertIn('Changed after normalization', (directory / 'tex/01-fixture/01.tex').read_text())
+            p.check_generated(book)
 
     def test_changed_source_blocks_build(self):
         with tempfile.TemporaryDirectory() as td, patch.object(p, 'HERE', Path(td)), patch.object(pub, 'HERE', Path(td)):

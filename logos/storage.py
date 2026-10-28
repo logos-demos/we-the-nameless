@@ -29,7 +29,14 @@ def stored_path(path):
     plain = logical_path(path)
     compressed = Path(str(plain) + '.gz')
     if plain.is_file() and compressed.is_file():
-        raise ValueError(f'Ambiguous data: both {plain} and {compressed} exist')
+        # A conversion interrupted between publication and unlink can leave
+        # identical copies. Read them safely without silently choosing between
+        # conflicting editorial versions.
+        with plain.open('rb') as source, gzip.open(compressed, 'rb') as archived:
+            same = hashlib.file_digest(source, 'sha256').digest() == hashlib.file_digest(archived, 'sha256').digest()
+        if not same:
+            raise ValueError(f'Ambiguous data: {plain} and {compressed} contain different text. '
+                             'Compare them, preserve wanted edits, and remove the obsolete copy before retrying.')
     return compressed if compressed.is_file() else plain
 
 
@@ -58,8 +65,11 @@ def read_bytes(path):
 def read_json(path, default=None):
     if not data_exists(path):
         return default
-    with open_data(path, encoding='utf-8') as stream:
-        return json.load(stream)
+    try:
+        with open_data(path, encoding='utf-8') as stream:
+            return json.load(stream)
+    except (ValueError, OSError, EOFError) as error:
+        raise ValueError(f'Cannot read JSON {path}[.gz]: {error}') from error
 
 
 def digest(path):

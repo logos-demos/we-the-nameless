@@ -34,10 +34,34 @@ def books(name='all'):
 
 
 @contextlib.contextmanager
-def locked(directory):
-    with (directory / '.logos.lock').open('a') as stream:
-        fcntl.flock(stream, fcntl.LOCK_EX)
+def cache_locked(exclusive=False):
+    with (HERE / '.logos-cache.lock').open('a') as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH)
         yield
+
+
+@contextlib.contextmanager
+def locked(directory):
+    # Shared caches may be cleared only when no edition is using them.
+    with cache_locked(), (directory / '.logos.lock').open('a') as stream:
+        try:
+            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print(f'{directory.name}: waiting for another Logos command to finish', flush=True)
+            fcntl.flock(stream, fcntl.LOCK_EX)
+        yield
+
+
+class NormalizationRequired(ValueError):
+    """Reproducible output needs refreshing; authored changes still need review."""
+
+
+def normalization_recipe(book):
+    inputs = [Path(__file__), Path(__file__).with_name('verses.py'), Path(__file__).with_name('editions.py')]
+    if book.get('language') == 'sa-Brah':
+        inputs.append(HERE / 'fonts/NotoSansBrahmi-Regular.ttf')
+    return hashlib.sha256((json.dumps(book, sort_keys=True, ensure_ascii=False) +
+                           ''.join(digest(p) for p in inputs)).encode()).hexdigest()
 
 
 def edition_identity(book):
@@ -51,12 +75,24 @@ def edition_identity(book):
     return hashlib.sha256((json.dumps(book,sort_keys=True,ensure_ascii=False)+''.join(digest(p) for p in inputs if data_exists(p))).encode()).hexdigest()
 
 
+def check_sources(book, corpus):
+    directory = HERE / book['id']
+    for source in corpus.get('sources', []):
+        path = directory / source['path']
+        if not path.resolve().is_relative_to(directory.resolve()) or not data_exists(path) or digest(path) != source['sha256']:
+            raise ValueError('Captured source changed or is missing: ' + source['path'] + '; review and re-import it')
+
+
 def check_generated(book):
     directory = HERE / book['id']
     corpus = read_json(directory / 'corpus.json', {})
+    check_sources(book, corpus)
     marker = directory / 'normalized-corpus.sha256'
     if not data_exists(marker) or read_text(marker).strip() != digest(directory / 'corpus.json'):
-        raise ValueError('corpus.json changed after normalization; run make normalize')
+        raise NormalizationRequired('corpus.json changed after normalization; run make normalize')
+    recipe = directory / 'normalized-recipe.sha256'
+    if not recipe.is_file() or read_text(recipe).strip() != normalization_recipe(book):
+        raise NormalizationRequired('Normalization code or book settings changed; run make normalize')
     generated = read_json(directory / 'generated.json', {})
     from verses import body_hash
     editable = read_json(directory / 'editable-tex.json', {})
@@ -65,11 +101,7 @@ def check_generated(book):
         return data_exists(file) and (digest(file) == checksum or
             path in editable and body_hash(read_text(file)) == editable[path]['body_sha256'])
     if not generated or any(not matches(path, checksum) for path, checksum in generated.items()):
-        raise ValueError('Generated text is absent or changed; run make normalize before building')
-    for source in corpus.get('sources', []):
-        path = directory / source['path']
-        if not path.resolve().is_relative_to(directory.resolve()) or not data_exists(path) or digest(path) != source['sha256']:
-            raise ValueError('Captured source changed or is missing: ' + source['path'] + '; review and re-import it')
+        raise NormalizationRequired('Generated text is absent or changed; run make normalize before building')
 
 
 def clean(value):
@@ -664,7 +696,6 @@ def export(book, corpus):
     records = validate(corpus)
     directory = HERE / book['id']
     from verses import body_hash, comments, edited_file_message
-    authored = comments(directory)
     editable = {}
     groups = {}
     for row in records:
@@ -702,9 +733,8 @@ def export(book, corpus):
                     if row.get('cuneiform'):
                         original = '    \\hP{\\cuneiform{' + cuneiform_tex(row['cuneiform']) + '}}\n' + original
                     english = '\n'.join('    \\eP{' + tex(line) + '}' for line in row.get('nt_lines', [row['nt']]))
-                    note = authored.pop((division, chapter, row['unit']), '\n\n')
                     text += '% Source reference: ' + clean(reference_label(row)) + '\n'
-                    text += '\\Verse\n{\n' + original + '\n}\n{\n' + english + '\n}\n{' + note + '}\n\n'
+                    text += '\\Verse\n{\n' + original + '\n}\n{\n' + english + '\n}\n{\n\n}\n\n'
                 write(staging / 'tex' / division / (chapter + '.tex'), text)
                 editable[f'tex/{division}/{chapter}.tex'] = dict(body_sha256=body_hash(text),
                     units=[[division, chapter, row['unit']] for row in rows])
@@ -745,6 +775,21 @@ def export(book, corpus):
                 title=('Volume ' + str(number)) if len(volumes) > 1 else '',
                 estimated_pages=math.ceil(sum(c['estimated_lines'] for c in contents)/45)))
         write(staging / 'volumes.json', volume_plan)
+        # Render the authoritative corpus first. Its exact body can recover
+        # stale checksums without ever discarding a source edit or a comment.
+        authored = comments(directory, expected=editable, allow_missing=True)
+        from verses import parse
+        for relative, entry in editable.items():
+            path = staging / relative
+            text = read_text(path)
+            parts, cursor = [], 0
+            for unit, args in zip(entry['units'], parse(text)):
+                note = authored.pop(tuple(unit), '\n\n')
+                left, right = args[-1]
+                parts.extend((text[cursor:left], note))
+                cursor = right
+            parts.append(text[cursor:])
+            write(path, ''.join(parts))
         if authored:
             raise ValueError('Regrouping would orphan authored commentary; reconcile its source units before normalizing')
         write(staging / 'editable-tex.json', editable)
@@ -766,7 +811,11 @@ def export(book, corpus):
         for relative, checksum in previous.items():
             path = directory / relative
             allowed = allowed_edits.get(relative)
-            if data_exists(path) and digest(path) != checksum and not (allowed and body_hash(read_text(path)) == allowed['body_sha256']):
+            exact = (data_exists(path) and data_exists(staging / relative) and
+                     read_bytes(path) == read_bytes(staging / relative))
+            recovered_index = (relative == 'editable-tex.json' and
+                {k:v['units'] for k,v in allowed_edits.items()} == {k:v['units'] for k,v in editable.items()})
+            if data_exists(path) and digest(path) != checksum and not exact and not recovered_index and not (allowed and body_hash(read_text(path)) == allowed['body_sha256']):
                 raise ValueError(edited_file_message(directory, relative))
         new = {}
         for path in staging.rglob('*'):
@@ -795,6 +844,7 @@ def export(book, corpus):
         write(directory / 'generated.json', new)
     write(directory / 'corpus.json', corpus)
     write(directory / 'normalized-corpus.sha256', digest(directory / 'corpus.json') + '\n')
+    write(directory / 'normalized-recipe.sha256', normalization_recipe(book) + '\n')
     return len(records)
 
 

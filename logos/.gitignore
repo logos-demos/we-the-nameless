@@ -22,6 +22,7 @@
 /*/pub/**/*.png
 /*/pub/**/*.html
 /.cache/
+/.logos-cache.lock
 /*/sources/draft-corpus.json
 /*/sources/cuneiform-cache/
 /*/sources/alignment-cache/

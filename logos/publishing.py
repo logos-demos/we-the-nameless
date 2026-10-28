@@ -10,9 +10,12 @@ import os
 from pathlib import Path
 import re
 import shutil
+import shlex
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 from itertools import product
 import uuid
 import xml.etree.ElementTree as ET
@@ -20,7 +23,7 @@ import zipfile
 
 from storage import compress_file, data_exists, read_bytes, read_text, stored_path
 
-from pipeline import HERE, ROOT, read_json, validate, write, digest, check_generated, edition_identity
+from pipeline import HERE, ROOT, read_json, validate, write, digest, check_generated, edition_identity, export, NormalizationRequired
 
 sys.path.insert(0, str(ROOT / 'bin'))
 from kdp_cover_geometry import geometry as kdp_geometry, tex_dimensions
@@ -29,16 +32,41 @@ from lulu_cover_geometry import geometry as lulu_geometry
 TRIMS = {'7x10': (7, 10), '8.25x11': (8.25, 11)}
 
 
-def ready(book, allow_partial=False, release=False):
+def ready(book, allow_partial=False, release=False, repair=True):
     directory = HERE / book['id']
     corpus = read_json(directory / 'corpus.json', {})
     validate(corpus, require_ready=True, allow_partial=allow_partial and not release)
-    check_generated(book)
-    return corpus
+    try:
+        check_generated(book)
+    except NormalizationRequired as error:
+        if not repair:
+            raise
+        print(f"{book['id']}: {error}; refreshing generated text from the corpus", flush=True)
+        export(book, corpus)
+        check_generated(book)
+    return read_json(directory / 'corpus.json')
 
 
-def run(args, cwd, env=None):
-    subprocess.run([str(x) for x in args], cwd=cwd, check=True, env=env)
+def run(args, cwd, env=None, stdout=None):
+    args = [str(x) for x in args]
+    print(f'run ({cwd}): {shlex.join(args)}', flush=True)
+    started = time.monotonic()
+    stopped = threading.Event()
+    def heartbeat():
+        while not stopped.wait(30):
+            print(f'{args[0]}: still running ({time.monotonic()-started:.0f}s)', flush=True)
+    monitor = threading.Thread(target=heartbeat, daemon=True)
+    monitor.start()
+    try:
+        result = subprocess.run(args, cwd=cwd, env=env, stdout=stdout,
+                                stderr=subprocess.STDOUT if stdout is not None else None)
+        if result.returncode:
+            raise subprocess.CalledProcessError(result.returncode, args)
+        print(f'{args[0]}: finished in {time.monotonic()-started:.1f}s', flush=True)
+        return result
+    finally:
+        stopped.set()
+        monitor.join()
 
 
 def latex_base(book, legacy=False):
@@ -49,7 +77,36 @@ def latex_base(book, legacy=False):
     if not legacy:
         inputs += [directory/name for name in sorted(read_json(directory/'generated.json',{})) if name.endswith('.tex')]
     inputs += sorted((HERE/'shared').glob('*.tex'))+sorted((HERE/'fonts').glob('*tf'))+[ROOT/'ld-logo.tex']
-    return ''.join(digest(path) for path in inputs if data_exists(path))
+    inputs.append(Path(__file__))
+    engine = shutil.which('lualatex')
+    engine_state = ''
+    if engine:
+        path = Path(engine).resolve()
+        stat = path.stat()
+        engine_state = f'{path}:{stat.st_size}:{stat.st_mtime_ns}'
+    return engine_state + ''.join(digest(path) for path in inputs if data_exists(path))
+
+
+def recorded_inputs(work, directory):
+    """TeX's recorder catches nested inputs, installed fonts and packages."""
+    inputs = {}
+    recorder = work / 'output.fls'
+    if data_exists(recorder):
+        for line in read_text(recorder).splitlines():
+            if line.startswith('INPUT '):
+                path = (directory / line[6:]).resolve()
+                if path.is_file() and not path.is_relative_to(work) and not path.is_relative_to(HERE / '.cache'):
+                    inputs[str(path)] = digest(path)
+    return inputs
+
+
+def inputs_current(work):
+    try:
+        captured = read_json(work / 'inputs.json')
+        return isinstance(captured, dict) and all(data_exists(path) and digest(path) == checksum
+                                                for path, checksum in captured.items())
+    except (ValueError, OSError, EOFError):
+        return False
 
 
 def latex(book, source, work, prefix=''):
@@ -65,42 +122,53 @@ def latex(book, source, work, prefix=''):
     identity = hashlib.sha256((prefix+source+base+dimension_hash).encode()).hexdigest()
     stamp = work / 'identity.txt'
     checksum=work/'output.sha256'
-    if data_exists(stamp) and data_exists(work/'output.pdf'):
-        previous=read_text(stamp)
-        if previous==identity and data_exists(checksum) and read_text(checksum).strip()==digest(work/'output.pdf'):
-            return work/'output.pdf'
-        # Adopt an older validated render only when its exact invocation and
-        # the published TeX and bundled fonts still match. Archive-only corrections
-        # need new provenance checks, not a second rendering of identical text.
-        candidates=[latex_base(book,legacy=True)]
-        candidates += [r['legacy'] for r in read_json(directory/'build/latex-migrations.json',[]) if r['published']==base]
-        valid_old=any(previous==hashlib.sha256((prefix+source+old+dimension_hash).encode()).hexdigest() for old in candidates)
-        log_path=work/'output.log'
-        log=read_text(log_path, errors='replace') if data_exists(log_path) else ''
-        if valid_old and 'Output written on' in log and 'Missing character:' not in log and not re.search(r'Overfull \\[hv]box',log):
-            write(stamp,identity);write(checksum,digest(work/'output.pdf')+'\n')
-            return work/'output.pdf'
-    # Interiors have no cross-references or table of contents. Covers use TikZ
-    # remembered positions and need the second pass.
+    try:
+        cached = (data_exists(stamp) and data_exists(work / 'output.pdf') and read_text(stamp) == identity and
+                  data_exists(checksum) and read_text(checksum).strip() == digest(work / 'output.pdf') and inputs_current(work))
+    except (ValueError, OSError, EOFError):
+        cached = False
+    if cached:
+        print(f"{book['id']}: reuse verified TeX render {work / 'output.pdf'}", flush=True)
+        return work/'output.pdf'
+    if data_exists(work / 'output.pdf'):
+        print(f"{book['id']}: TeX render cache is stale; rebuilding {work}", flush=True)
+    # Covers need two passes for TikZ positions. Interiors request extra passes
+    # when bookmarks/cross-references change; stop only once TeX is stable.
     passes = 1 if r'\def\LogosIncludeCover{0}' in prefix else 2
-    stored_path(stamp).unlink(missing_ok=True)
-    for _ in range(passes):
+    for path in (stamp, Path(str(stamp) + '.gz')):
+        path.unlink(missing_ok=True)
+    # Never carry auxiliary files from a different invocation/TeX version.
+    for path in work.glob('output.*'):
+        if path.is_file():
+            path.unlink()
+    for number in range(1, 5):
         args = ['lualatex', '-interaction=nonstopmode', '-halt-on-error', '-file-line-error',
              '-recorder', '-output-directory=' + str(work), '-jobname=output',
              prefix + r'\input{' + source + '}']
+        print(f"{book['id']}: LuaLaTeX pass {number} (minimum {passes}, limit 4); log: {work / 'engine.txt.gz'}", flush=True)
         try:
             with (work / 'engine.txt').open('w') as output:
-                result = subprocess.run(args, cwd=directory, env=environment, stdout=output, stderr=subprocess.STDOUT)
+                run(args, cwd=directory, env=environment, stdout=output)
+        except subprocess.CalledProcessError as error:
+            # Read after the stream closes; finally below preserves gzip logs.
+            tail = '\n'.join((work / 'engine.txt').read_text(errors='replace').splitlines()[-35:])
+            raise ValueError(f'TeX failed (exit {error.returncode}) in {work}; full log: {work / "engine.txt.gz"}\n' + tail) from error
         finally:
             for pattern in ('*.txt', '*.log', '*.fls'):
                 for path in work.glob(pattern):
                     compress_file(path)
-        if result.returncode:
-            tail = '\n'.join(read_text(work / 'engine.txt', errors='replace').splitlines()[-25:])
-            raise ValueError('TeX failed in ' + str(work) + '\n' + tail)
+        log = read_text(work / 'output.log', errors='replace')
+        rerun = re.search(r'Rerun to get|Rerun LaTeX|Label\(s\) may have changed|There were undefined references', log, re.I)
+        if number >= passes and not rerun:
+            break
+    else:
+        raise ValueError(f'TeX references did not stabilize after 4 passes; inspect {work / "output.log.gz"}')
     log = read_text(work / 'output.log', errors='replace')
     if 'Missing character:' in log or re.search(r'Overfull \\[hv]box', log):
-        raise ValueError('Missing glyphs or overfull boxes in ' + str(work / 'output.log'))
+        details = '\n'.join(line for line in log.splitlines() if 'Missing character:' in line or 'Overfull' in line)
+        raise ValueError('Missing glyphs or overfull boxes in ' + str(work / 'output.log.gz') + '\n' + details[:4000])
+    run(['qpdf', '--check', work / 'output.pdf'], ROOT)
+    write(work / 'inputs.json', recorded_inputs(work, directory))
     write(stamp, identity)
     write(checksum,digest(work/'output.pdf')+'\n')
     return work / 'output.pdf'
@@ -161,27 +229,33 @@ def interior(book, volume, trim='7x10', monochrome=False, minimum=0):
         prefix += r'\def\LogosPartial{1}'
     result = latex(book, 'master.tex', work, prefix)
     pages, _, _ = pdf_info(result)
-    if minimum and pages < minimum:
-        padded = work / f'minimum-{minimum}.pdf'
+    target_pages = max(pages, minimum)
+    target_pages += target_pages % 2
+    if target_pages > pages:
+        padded = work / f'padded-{target_pages}.pdf'
         # Notes pages make short works valid hardcovers without stretching type.
         from pypdf import PdfReader, PdfWriter
-        writer = PdfWriter()
-        writer.append(PdfReader(result))
-        notes=latex(book,'../shared/notes.tex',directory/'build/notes'/trim,
-                    rf'\def\LogosWidth{{{width}in}}\def\LogosHeight{{{height}in}}\def\LogosIncludeCover{{0}}')
-        note_page=PdfReader(notes).pages[0]
-        for _ in range(minimum-pages):
-            writer.add_page(note_page)
+        writer = PdfWriter(clone_from=str(result))
+        if minimum > pages:
+            notes=latex(book,'../shared/notes.tex',directory/'build/notes'/trim,
+                        rf'\def\LogosWidth{{{width}in}}\def\LogosHeight{{{height}in}}\def\LogosIncludeCover{{0}}')
+            note_page=PdfReader(notes).pages[0]
+            for _ in range(minimum-pages):
+                writer.add_page(note_page)
+        if len(writer.pages) % 2:
+            writer.add_blank_page(width=width*72, height=height*72)
         with padded.open('wb') as stream:
             writer.write(stream)
         result = padded
+        print(f"{book['id']}: padded interior from {pages} to {target_pages} physical pages", flush=True)
     if monochrome:
         target = result.with_name(result.stem + '-bw.pdf')
         stamp = target.with_suffix('.sha256')
         source_hash = digest(result)
-        if not data_exists(target) or not data_exists(stamp) or read_text(stamp).strip() != source_hash:
+        expected = source_hash + '\n' + (digest(target) if data_exists(target) else '')
+        if not data_exists(target) or not data_exists(stamp) or read_text(stamp).strip() != expected:
             monochrome_pdf(result, target)
-            write(stamp, source_hash + '\n')
+            write(stamp, source_hash + '\n' + digest(target) + '\n')
         result = target
     return result
 
@@ -206,6 +280,7 @@ def pdf(book, allow_partial=False, monochrome=False):
         writer.write(stream)
     run(['qpdf','--check',output],ROOT)
     copy_atomic(output, directory / output.name)
+    print(f"{book['id']}: wrote {directory / output.name}", flush=True)
     for volume, source in zip(volumes, interiors):
         if len(volumes) > 1:
             suffix = '-bw' if monochrome else ''
@@ -220,6 +295,7 @@ def cover(book, monochrome=False):
         monochrome_pdf(output, target, cover=True)
         output = target
     copy_atomic(output, directory / ('cover-bw.pdf' if monochrome else 'cover.pdf'))
+    print(f"{book['id']}: wrote {directory / ('cover-bw.pdf' if monochrome else 'cover.pdf')}", flush=True)
     return output
 
 
@@ -277,8 +353,15 @@ def vectorize(source, target):
     # Same glyph-outline conversion used in the main print pipeline. Work with
     # a temporary output so a failed conversion preserves a previous artifact.
     target.parent.mkdir(parents=True, exist_ok=True)
-    cache = HERE / '.cache/outlined' / (digest(source) + '.pdf')
-    if data_exists(cache):
+    recipe = digest(source) + digest(Path(__file__))
+    gs = shutil.which('gs')
+    if gs:
+        path = Path(gs).resolve();stat = path.stat()
+        recipe += f'{path}:{stat.st_size}:{stat.st_mtime_ns}'
+    cache = HERE / '.cache/outlined' / (hashlib.sha256(recipe.encode()).hexdigest() + '.pdf')
+    stamp = cache.with_suffix('.sha256')
+    if data_exists(cache) and data_exists(stamp) and read_text(stamp).strip() == digest(cache):
+        print(f'reuse verified outlined PDF {cache}', flush=True)
         copy_atomic(cache, target)
         return
     with tempfile.TemporaryDirectory(dir=target.parent) as staging:
@@ -295,6 +378,7 @@ def vectorize(source, target):
             raise ValueError('Vectorization changed PDF geometry')
         copy_atomic(output, target)
         copy_atomic(output, cache)
+        write(stamp, digest(cache) + '\n')
 
 
 def page_limits(profile):
@@ -346,7 +430,9 @@ def print_book(book, action, plan_only=False, allow_partial=False):
     if plan_only:
         print(json.dumps(profile, indent=2))
         return
-    ready(book, allow_partial, release=True)
+    ready(book, allow_partial, release=True, repair=profile['stage'] != 'check')
+    # Normalization may have changed the volume plan since plan() was called.
+    profile = plan(book, action)
     directory = HERE / book['id']
     output = directory / 'pub' / profile['provider']
     output.mkdir(parents=True, exist_ok=True)
@@ -376,7 +462,12 @@ def print_book(book, action, plan_only=False, allow_partial=False):
             manifest.append(report)
             continue
         if profile['stage'] == 'vectorize':
-            checked_report('original')
+            try:
+                checked_report('original')
+            except (ValueError, OSError) as error:
+                print(f"{book['id']}: {error}; building original print files before vectorization", flush=True)
+                print_book(book, f"{profile['provider']}-{profile['binding']}-original-{profile['trim']}-build")
+                checked_report('original')
             for kind in ('interior','cover'):
                 vectorize(output/stem.format(kind=kind,processing='original'),output/stem.format(kind=kind,processing='vectorized'))
             report = check_print(book,{**current,'processing':'vectorized'})
@@ -647,6 +738,7 @@ def ebook(book, release=False, allow_partial=False, monochrome=False):
     write_epub(files, temp)
     check_epub(temp)
     copy_atomic(temp, directory / 'ebook' / temp.name)
+    print(f"{book['id']}: wrote {directory / 'ebook' / temp.name}", flush=True)
 
 
 def suite(book):

@@ -5,7 +5,7 @@ ALLOW_PARTIAL ?= 0
 PRINT_PLAN ?= 0
 FLAGS := $(if $(filter 1 true,$(ALLOW_PARTIAL)),--allow-partial,)
 PRINT_FLAGS := $(FLAGS) $(if $(filter 1 true,$(PRINT_PLAN)),--plan,)
-.PHONY: help fetch import normalize validate status doctor plan pdf cover ebook ebook-release ebook-check kdp lulu clean test
+.PHONY: help fetch import normalize validate status doctor plan pdf cover ebook ebook-release ebook-check kdp lulu clean clean-all test suite bw pdf-bw cover-bw ebook-bw ebook-release-bw ebook-check-bw
 help:
 	@$(PYTHON) $(LOGOS) help $(BOOK)
 fetch:
@@ -30,8 +30,8 @@ kdp-% lulu-%:
 	$(PYTHON) $(LOGOS) $@ $(BOOK) $(PRINT_FLAGS)
 test:
 	$(PYTHON) -m unittest discover -s ../tests -v
-clean:
-	$(PYTHON) $(LOGOS) clean $(BOOK)
+clean clean-all:
+	$(PYTHON) $(LOGOS) $@ $(BOOK)
 
 pdf-bw cover-bw ebook-bw ebook-release-bw ebook-check-bw:
 	$(PYTHON) $(LOGOS) $(@:-bw=) $(BOOK) --monochrome $(FLAGS)
