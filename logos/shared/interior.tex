@@ -136,10 +136,11 @@
 \let\VerseBody\VerseColumns
 \newcommand{\VerseRule}{{\color{RuleColor}\hrule}}
 \newcommand{\VerseHeader}{%
-  \VerseRule\vspace{0.25em}%
+  % Equal padding around the text box centers its height and depth, not its baseline.
+  \VerseRule\vspace{0.525em}%
   {\centering\large\hyperlink{chapter.\CurrentChapter}{%
     \BookTitle\ \CurrentChapter:\theVerseNumber}\par}%
-  \vspace{0.8em}\VerseRule\vspace{0.3em}}
+  \vspace{0.525em}\VerseRule\vspace{0.3em}}
 % We's original / English / commentary slots, with the number generated here.
 \ExplSyntaxOn
 \NewDocumentCommand{\LogosCommentary}{+m}{
