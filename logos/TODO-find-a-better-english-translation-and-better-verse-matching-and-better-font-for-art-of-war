@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-lord --verbose << "EOF"
+lordhavemercy --verbose << "EOF"
 Search the internet for a cleaner english translation of the art of war, ideally one that has a more reliable segmentation of the chinese original into english verses, and then replace the current english (nt) translation (and chinese ot) with that one. Avoid english translation like the current one that have ’ and ] and random yammering from the translator that are not from sunzi interspersed with the english translation. Look for new github repos or publicly available datasets and translations and original texts if you can find them. Also look for a chinese font that resembles the version of not-exactly-but-sotr-of seal script described here:
 
     The earliest surviving physical copy of The Art of War comes from the Yinqueshan bamboo slips, discovered in 1972, dating to approximately the second century BCE.
