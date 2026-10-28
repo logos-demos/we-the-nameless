@@ -9,6 +9,7 @@ python3 logos/tools/project_ebl.py   # retain reconstruction, English, source la
 python3 logos/tools/render_cuneiform.py
 python3 logos/tools/fetch_bonsall.py # archived HKU chapters 57–120; local English OCR
 python3 logos/tools/prepare_sunzi_font.py --fallback /path/to/BabelStoneHan.ttf
+python3 logos/tools/prepare_rites_font.py /path/to/BabelStoneHan.ttf
 ```
 
 Import the changed captures with the book’s `make import`, inspect `corpus.json.gz` and `alignment-review.csv.gz`, then explicitly request artifact builds. Raw eBL snapshots, scan PDFs and network caches are ignored by Git. The smaller eBL projection, cuneiform conversion results, OCR text and provenance are retained as inputs. Source changes invalidate existing edition evidence.
@@ -26,3 +27,5 @@ Sunzi is an exception to automatic passage editing: the captured Standard Ebooks
 The eBL scripts preserve chapter credits and reconstruction damage. Sign rendering uses the public eBL converter on an identified manuscript transcription. Commentarial protocols are avoided when selecting a witness; remaining unsupported readings keep a visible `x` or omit the optional sign rendering while retaining the Akkadian. Converter URLs and original ATF remain in the input JSON.
 
 All new Git clones live beneath `src/`. Existing checkouts are never pulled, reset or switched by `make fetch`. Additional checkouts can be restored at their recorded commits and sparse patterns from `sources/repositories.json.gz`. The ordered Itihāsa source is the `gh-pages` branch; its repository alias is `itihasa-original`.
+
+The eight new Four Books/Five Classics editions use `confucian.py`. Their `sources/inputs.json.gz` records each captured URL and decompressed SHA-256; imports read those captures, never the live reader or checkout. The primary gujilab checkout is sparse, selecting only the relevant Chinese witness. Documents and Rites also register sparse Chinese Notes checkouts. Reader HTML for the Four Books and Annals preserves explicit original/Legge columns; Poetry uses its bilingual table rows. The older Poetry HTML requires `lxml` to recover all 305 poem headers. Traditional notes, vocabulary columns, source credits and lost-ode titles remain in the captures/apparatus, outside editable commentary. `paragraph-supplements.json.gz` records the single Documents omission and the independent captured evidence used to restore it. Coverage checks reject missing works, source chapters or reader passages.

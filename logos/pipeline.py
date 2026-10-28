@@ -191,7 +191,7 @@ def clone(book):
             with tempfile.TemporaryDirectory(prefix='.src-clone-', dir=directory) as staging:
                 checkout = Path(staging) / 'checkout'
                 args = ['git', 'clone', '--depth', '1', '--filter=blob:none']
-                if book['repo'] in ('PerseusDL/canonical-greekLit','ilaydabdogan/ancient-wisdom-atlas'):
+                if book.get('repo_paths') or book['repo'] in ('PerseusDL/canonical-greekLit','ilaydabdogan/ancient-wisdom-atlas'):
                     args.append('--sparse')
                 result = subprocess.run(args + [url, str(checkout)],
                                         capture_output=True, text=True, timeout=180,
@@ -201,7 +201,10 @@ def clone(book):
                 if target.exists():
                     target.rmdir()
                 checkout.rename(target)
-                if book['repo'] == 'PerseusDL/canonical-greekLit':
+                if book.get('repo_paths'):
+                    subprocess.run(['git', '-C', str(target), 'sparse-checkout', 'set', '--no-cone',
+                                    *book['repo_paths']], check=True, timeout=180)
+                elif book['repo'] == 'PerseusDL/canonical-greekLit':
                     subprocess.run(['git', '-C', str(target), 'sparse-checkout', 'set', 'data/tlg0012'], check=True)
                 elif book['repo'] == 'ilaydabdogan/ancient-wisdom-atlas':
                     subprocess.run(['git','-C',str(target),'sparse-checkout','set','--no-cone',
@@ -850,6 +853,9 @@ def export(book, corpus):
 
 def acquire_local(book):
     directory = HERE / book['id']
+    if book.get('source_adapter') == 'confucian':
+        from confucian import acquire
+        return acquire(book)
     from editions import available, acquire
     if available(book):
         return acquire(book)

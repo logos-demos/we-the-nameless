@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One local command surface for twelve editions. Default: help, never a build."""
+"""One local command surface for the Logos editions. Default: help, never a build."""
 from __future__ import annotations
 
 import argparse
