@@ -602,7 +602,7 @@ p{orphans:2;widows:2;}img{max-width:100%;max-height:95vh;}nav ol{list-style:none
         links.append(f'<li><a href="{name}">{html.escape(heading)}</a></li>')
     files['EPUB/nav.xhtml'] = xhtml(title, '<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>' + ''.join(links) + '</ol></nav>')
     files['EPUB/package.opf'] = ('<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="pub-id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/">'
-        f'<dc:identifier id="pub-id">{identifier}</dc:identifier><dc:title>{html.escape(title)}</dc:title><dc:language>en</dc:language><dc:language>{book["language"]}</dc:language><dc:publisher>Logos Demos</dc:publisher><dc:description>English translation: {html.escape(book["english"].get("credit",book["english"]["translator"]))}</dc:description>'
+        f'<dc:identifier id="pub-id">{identifier}</dc:identifier><dc:title>{html.escape(title)}</dc:title><dc:language>en</dc:language><dc:language>{book["language"]}</dc:language><dc:publisher>Logos Demos</dc:publisher>'
         '<meta property="dcterms:modified">2000-01-01T00:00:00Z</meta></metadata><manifest>' + ''.join(manifest) + '</manifest><spine>' + ''.join(spine) + '</spine></package>')
     return files
 

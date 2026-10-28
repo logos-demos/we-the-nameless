@@ -41,7 +41,7 @@ def scaffold():
         if book.get('original_scale'):
             scale=book['original_scale']
             files['book.tex'] += f'\\def\\OriginalTextSize{{{11*scale:g}pt}}\n\\def\\OriginalLineHeight{{{15*scale:g}pt}}\n'
-        files['edition.tex'] = 'English translation: ' + tex(book['english'].get('credit',book['english']['translator'])) + '.\\par\n'
+        files['edition.tex'] = '% Edition-specific front matter.\n'
         for name, content in files.items():
             if name in ('book.tex', 'edition.tex') or not (directory / name).exists():
                 write(directory / name, content)

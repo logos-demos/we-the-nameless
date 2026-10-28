@@ -73,10 +73,10 @@ class SunziTests(unittest.TestCase):
             self.assertEqual(font['name'].getDebugName(1),self.book['font'])
         settings=read_text(root/'book.tex')
         self.assertIn(r'\def\OriginalFontFile{'+Path(self.book['font_path']).name+'}',settings)
-        self.assertIn(r'\def\OriginalTextSize{15.95pt}',settings)
+        self.assertIn(r'\def\OriginalTextSize{22pt}',settings)
         for monochrome in (False,True):
             files=publishing.epub_files(self.book,self.corpus,monochrome=monochrome)
-            self.assertIn('font-size:1.45em',files['EPUB/style.css'])
+            self.assertIn('font-size:2em',files['EPUB/style.css'])
             self.assertIn(b'ARPHIC PUBLIC LICENSE',files['EPUB/font-license.txt'])
             original=[];english=[]
             for name,content in sorted(files.items()):
