@@ -1,3 +1,28 @@
+## The Book
+
+The first book ever was this thing called The Epic of Gilgamesh.
+
+If there were any books before that, we haven't found them yet.
+
+We didn't find the book on some old scroll somewhere. We dug it up in the ground.
+
+It had been sitting in the dirt for about 2500 years waiting for us to dig it up. It was a very patient book.
+
+It was written on these artificial rocks that people used to make out of wet dirt and then write stuff on by poking the rocks with a little stick before they dried out and got hard.
+
+The first book was first found sitting there in the ground back around 1850, when some guys went digging and dug up a whole library at a place called---
+
+. . . No, nevermind. I don’t want to start the book like that.
+
+_(The Authors think for a moment.)_
+
+Alright, I think I’ve got it. Sorry about that.
+
+_(Ahem.)_
+
+---
+
+## Hello World
 
 Hi there,
 
@@ -436,9 +461,11 @@ at the end of the day.
 But the story of it matters,
 to get us thinking about
 the Old Things in a timeless,
-and human, and irreverently
-reverent eternal sort of way.
+and human, and eternal irreverently
+reverent sort of way.
 
 So that's the first joke.
 
 Now for the first book.
+
+Here's the book.
