@@ -21,7 +21,7 @@ import xml.etree.ElementTree as ET
 from storage import data_exists, digest, logical_path, open_data, read_bytes, read_json, read_text, stored_path, write
 
 HERE = Path(__file__).resolve().parents[1]
-ROOT = HERE.parent
+ROOT = HERE
 CATALOG = read_json(Path(__file__).with_name('catalog.json'))
 GITA_COUNTS = (47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 35, 27, 20, 24, 28, 78)
 
@@ -62,7 +62,7 @@ def normalization_recipe(book):
         inputs.append(HERE / 'bin/fonts/NotoSansBrahmi-Regular.ttf')
     if book.get('slug') == 'gilgamesh':
         inputs.append(Path(__file__).with_name('gilgamesh.py'))
-    if book.get('slug') == 'gilgamesh2':
+    if book.get('source_adapter') == 'george':
         inputs.extend(Path(__file__).with_name(name) for name in ('gilgamesh.py', 'gilgamesh2.py'))
     return hashlib.sha256((json.dumps(book, sort_keys=True, ensure_ascii=False) +
                            ''.join(digest(p) for p in inputs)).encode()).hexdigest()

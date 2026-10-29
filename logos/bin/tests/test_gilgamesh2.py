@@ -15,7 +15,7 @@ from verses import parse
 class GeorgeEditionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.book = pipeline.books('gilgamesh2')[0]
+        cls.book = pipeline.books('gilgamesh')[0]
         cls.directory = pipeline.HERE / cls.book['id']
         cls.corpus = read_json(cls.directory / 'corpus.json')
         cls.stanzas = read_json(cls.directory / 'sources/george-stanzas.json')['stanzas']

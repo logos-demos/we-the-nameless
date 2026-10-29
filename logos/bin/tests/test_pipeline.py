@@ -137,7 +137,7 @@ class TextTests(unittest.TestCase):
         self.assertEqual(p.roman_number('LVI'), 56)
 
     def test_readme_preserves_human_notes(self):
-        book = {**p.books('beowulf')[0], 'id':'fixture'}
+        book = {**p.books('gilgamesh')[0], 'id':'fixture'}
         with tempfile.TemporaryDirectory() as td, patch.object(p, 'HERE', Path(td)):
             directory = Path(td) / 'fixture'
             directory.mkdir()
@@ -198,7 +198,7 @@ class PublicationTests(unittest.TestCase):
             pub.check_epub(output)
 
     def test_print_profiles_and_aliases(self):
-        self.assertEqual(logos.route('babylon-gilgamesh-kdp'), ('kdp','babylon-gilgamesh'))
+        self.assertEqual(logos.route('01-gilgamesh-kdp'), ('kdp','01-gilgamesh'))
         self.assertEqual(logos.route('babylon'), ('pdf','babylon'))
         self.assertEqual(pub.print_profile('kdp-hardcover')['trim'], '7x10')
         self.assertEqual(pub.print_profile('lulu-hardcover')['processing'], 'original')
@@ -218,7 +218,7 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(media, 'font/ttf')
 
     def test_plan_does_not_build_or_write(self):
-        book = p.books('bhagavad-gita')[0]
+        book = p.books('gilgamesh')[0]
         with patch.object(pub, 'latex', side_effect=AssertionError('must not build')), patch.object(pub, 'write', side_effect=AssertionError('must not write')):
             profile = pub.plan(book, 'kdp')
             self.assertEqual(len(profile['outputs']), 4)

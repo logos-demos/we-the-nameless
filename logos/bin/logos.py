@@ -62,7 +62,7 @@ No default build. Text and infrastructure commands:
   make audit                 Verify current artifact evidence; no build
 
 Explicit artifact builds (only run when requested):
-  make gilgamesh / babylon / babylon-gilgamesh
+  make gilgamesh / babylon / 01-gilgamesh
   make gilgamesh-suite       Both PDF/EPUB styles; B&W paperbacks, color hardcovers
   make gilgamesh-bw / gilgamesh-ebook-bw / gilgamesh-kdp-bw
   make bhagavad-gita-cover

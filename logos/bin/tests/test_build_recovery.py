@@ -143,7 +143,7 @@ class RecoveryTests(unittest.TestCase):
         directory = Path(logos.__file__).resolve().parents[1]
         for args, command in ((['all'], 'bin/logos.py pdf all'),
                               (['gilgamesh-clean-all'], 'bin/logos.py route gilgamesh-clean-all'),
-                              (['-C', 'babylon-gilgamesh', 'clean-all'], '../bin/logos.py clean-all babylon-gilgamesh')):
+                              (['-C', '01-gilgamesh', 'clean-all'], '../bin/logos.py clean-all 01-gilgamesh')):
             result = subprocess.run(['make', '-n', *args], cwd=directory, capture_output=True, text=True, check=True)
             self.assertIn(command, result.stdout)
 

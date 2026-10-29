@@ -434,14 +434,14 @@ def dream(book):
 
 def available(book):
     root=HERE/book['id'];slug=book['slug']
-    return ((slug == 'gilgamesh2' and data_exists(root/'sources/george-stanzas.json')) or
+    return ((book.get('source_adapter') == 'george' and data_exists(root/'sources/george-stanzas.json')) or
         (slug in ('ramayana','mahabharata') and data_exists(root/'sources/itihasa.json')) or
         (slug in ('gilgamesh','enuma-elish') and data_exists(root/'sources/ebl-edition.json')) or
         slug in ('art-of-war','i-ching','beowulf','dream-of-the-red-chamber','aeneid'))
 
 
 def acquire(book):
-    if book['slug'] == 'gilgamesh2':
+    if book.get('source_adapter') == 'george':
         from gilgamesh2 import acquire as george
         return george(book)
     if book['slug'] == 'i-ching':

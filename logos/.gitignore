@@ -39,6 +39,11 @@
 
 # These are the authoritative preservation/word/metrical records, not caches.
 !/babylon-gilgamesh/sources/ebl-[IVX]*.json.gz
-!/babylon-gilgamesh2/sources/ebl-[IVX]*.json.gz
-!/babylon-gilgamesh2/sources/george-gilgamesh.pdf
-!/babylon-gilgamesh2/sources/osl.asl.gz
+!/01-gilgamesh/sources/ebl-[IVX]*.json.gz
+!/01-gilgamesh/sources/george-gilgamesh.pdf
+!/01-gilgamesh/sources/osl.asl.gz
+
+# Curated commentary references are authored inputs, not cloned repositories.
+!/01-gilgamesh/src/0-library-of-erech/
+!/01-gilgamesh/src/0-library-of-erech/**
+!/01-gilgamesh/translations/*.pdf

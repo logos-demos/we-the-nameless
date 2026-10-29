@@ -1,3 +1,4 @@
+# Active numbered books; the independent proof-of-concept collection is in demos/.
 .DEFAULT_GOAL := help
 PYTHON ?= python3
 ALLOW_PARTIAL ?= 0
