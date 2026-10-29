@@ -11,8 +11,11 @@ SHARED_SOURCES := $(wildcard ../bin/shared/*.tex ../bin/fonts/*) ../ld-logo.tex
 
 export TEXMFVAR := $(abspath $(BUILD)/texmf-var)
 
-.PHONY: all build-pdf open view
+.PHONY: all build-pdf open view progress
 all: open
+
+progress:
+	@grep -lzP '(?m)^\{\s*^\}' tex/$(BOOK)/*.tex | head -z -n 1 | xargs -0 -r xdg-open
 
 build-pdf: $(BUILD)/master.pdf
 
