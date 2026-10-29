@@ -3,7 +3,9 @@
 Active edition: Andrew George stanza boundaries with traceable cuneiform readings.
 This continues the former `babylon-gilgamesh2` project.
 
-Run `make` for help; `make pdf`, `make ebook`, `make kdp` and `make lulu`
+Run `make` to build and open `build/master.pdf`; LaTeX intermediates and its
+font cache stay in `build/`. `make build-pdf` builds without opening the PDF.
+Run `make help` for publishing commands; `make pdf`, `make ebook`, `make kdp` and `make lulu`
 build this book. From the project root, use `make gilgamesh` and its format suffixes.
 
 Reference translation PDFs are in `translations/`; extracted English text and
@@ -32,7 +34,7 @@ build inputs remain in `sources/`, editable parallel text and commentary in
 
 English: [Andrew George](sources/george-gilgamesh.pdf).
 
-From this directory: `make suite` builds the package; `make pdf`, `make ebook`, `make kdp`, `make lulu`, `make kdp-hardcover`, and `make lulu-hardcover` build individual formats. Reading PDF/EPUB accept `-bw`; paperbacks always use monochrome and hardcovers always use color. Legacy print `-bw` aliases follow the binding. `make` alone shows help. See [the shared guide](../README.md).
+From this directory: `make suite` builds the package; `make pdf`, `make ebook`, `make kdp`, `make lulu`, `make kdp-hardcover`, and `make lulu-hardcover` build individual formats. Reading PDF/EPUB accept `-bw`; paperbacks always use monochrome and hardcovers always use color. Legacy print `-bw` aliases follow the binding. `make` alone builds and opens `build/master.pdf`. See [the shared guide](../README.md).
 <!-- logos:status:end -->
 
 
