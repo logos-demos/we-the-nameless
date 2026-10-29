@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+lordhavemercy --verbose << "EOF"
+In logos/gilgamesh,
+(a) remove all the phonetic transliteration thingies from the ot side of each verse block.
+(b) Split this verse into several as below
+
+---
+When the gods created Gilgamesh they gave him a perfect body.
+> Gilgamesh was hot.
+
+Shamash the glorious sun endowed him with beauty,
+> The sun made him hot.
+
+Adad the god of the storm endowed him with courage,
+> Adad made him brave.
+
+the great gods made his beauty perfect,
+> Not clear if it was his dad.[1]
+---
+
+...where the '> stuff' refers to the commentary block that should accomany each verse and [1] is the footnote, keep it tex, don't make it [1].
+
+(c) OCR all the pics in the introduction that are from people talking on social media, comment out the tex that includes the image but don't delete that comment, and add the ocr'ed text as a tex quotation. Also make the social media text more abstract and timeless by removing usernames, site specific cruft like [deleted] and r/askhistorians, the [1] type links in various reddit posts, @somebody ids, Replying to @somebodyelse, and basically infer the values system of "Someone who wants to remove all that and make it abstract and timeless" using something like type promotion on the instances I gave, i.e., choose the values system for dealing with the stuff I DIDN'T mention that is the least base type that is a superclass of all that shit. Explained that bad, but figure out what I mean. Interpolate between the examples so you can do all the other stuff I would type if I typed absolutely everything I wanted you to remove from the social media pics in the gilgamesh pre-book Hello World introduction after you ocr all the social media pics and make 'em tex quotes. Don't include "This askhistorians thread is pretty good." Don't say internet. Don't say reddit. Don't say twitter. After all tex quotes of the people, cite each person as
+
+-The Dynamic Read-Writable Free Encyclopedic Repository of the Modern State of Human Knowledge
+
+Also use the aesthetics and macros of We The Nameless/mistress.pdf generated from master.tex (both in the repo root) to make the front matter of Gilgamesh (i) more aesthetically nice and consistent with the WTN project, and also (ii) to add a TOC with links to Gilgamesh and all the other logos book whenever doing so can be done without the TOC being either like 3 links or 5000. Basically the top level TOC of each logos book should be a sensible and manageable number of links to the sections in question, the sections should link back to the ToC and verses should link to the beginning of their chapter IF THAT'S NOT CLEAR then just "make it have links exactly in the same ways that We The Nameless does in the repo root in master.pdf and mistress.pdf generated from master.tex in the repo root.
+
+Also make the (The authors think for a moment) and (ahem) thingies at the front of gilgamesh me centered.
+EOF

@@ -9,6 +9,7 @@
 !*.htm.gz
 !*.txt.gz
 !*.md.gz
+!/shared/contents.lua
 
 /*/src/*
 !/*/src/.gitkeep

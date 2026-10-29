@@ -35,11 +35,13 @@
 % Unnumbered, introduction-level chapters; the order reverses at the end:
 % The Book / Hello World ... Goodbye World / The Books.
 \newcommand{\LogosFrameHeading}[2]{%
-  \chapter*{\textcolor{CommentaryInk}{#2}}%
+  \chapter*{\centering\hypertarget{logos-frame-#1}{\TableOfContentsLink{#2}}}%
   \pdfbookmark[0]{#2}{logos-frame-#1}%
   \markboth{#2}{#2}}
 \newcommand{\LogosFrameAside}[1]{%
-  {\small\emph{#1}\par}}
+  \par\addvspace{0.5\baselineskip}%
+  {\centering\small\emph{#1}\par}%
+  \addvspace{0.5\baselineskip}}
 \newcommand{\LogosFrameBreak}{%
   \par\addvspace{\baselineskip}%
   {\centering\color{CommentaryInk}\rule{3em}{0.3pt}\par}}
@@ -48,9 +50,16 @@
   \begin{list}{}{%
     \setlength{\leftmargin}{2em}\setlength{\rightmargin}{2em}%
     \setlength{\topsep}{0.4\baselineskip}%
-    \setlength{\parsep}{0pt}}%
-  \item\relax\itshape
+    \setlength{\parsep}{0.5\baselineskip}}%
+  \item\relax\upshape
 }{\end{list}}
+\newcommand{\LogosRepositoryAttribution}{%
+  \par\nobreak\smallskip
+  {\raggedleft\small\upshape
+    -The Dynamic Read-Writable Free Encyclopedic Repository of the Modern State of Human Knowledge\par}}
+\newenvironment{LogosHumanQuote}{%
+  \begin{LogosFrameQuote}%
+}{\LogosRepositoryAttribution\end{LogosFrameQuote}}
 % In-place illustrations keep each setup and reveal together, in source order.
 \newcommand{\LogosFrameImage}[2][0.9\linewidth]{%
   \par\addvspace{0.7\baselineskip}%

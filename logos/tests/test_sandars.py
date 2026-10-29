@@ -79,7 +79,7 @@ class SandarsTests(unittest.TestCase):
 
     def test_gaps_never_borrow_a_transcription(self):
         gaps = [r for r in self.corpus['records'] if r['pairing_status'] == 'unmatched']
-        self.assertEqual(len(gaps), 7)
+        self.assertEqual(len(gaps), 9)
         self.assertFalse(self.corpus['pairing_review']['all_counterparts_verified'])
         for row in gaps:
             self.assertFalse(row.get('cuneiform'))
@@ -89,6 +89,56 @@ class SandarsTests(unittest.TestCase):
         for row in self.corpus['records']:
             if row not in gaps:
                 self.assertRegex(row['cuneiform'], '[\U00012000-\U0001254f]')
+
+    def test_creation_clauses_are_separate_without_invented_divine_attributions(self):
+        rows = [r for r in self.corpus['records'] if r['chapter'] == '00'][2:6]
+        self.assertEqual([r['nt'] for r in rows], [
+            'When the gods created Gilgamesh they gave him a perfect body.',
+            'Shamash the glorious sun endowed him with beauty,',
+            'Adad the god of the storm endowed him with courage,',
+            'the great gods made his beauty perfect,',
+        ])
+        self.assertEqual([r['source_line_ids'] for r in rows], [
+            ['SB|1|49', 'SB|1|50'], [], [], ['SB|1|59', 'SB|1|60'],
+        ])
+        self.assertTrue(all(r['pairing_status'] == 'unmatched' for r in rows[1:3]))
+
+    def test_cuneiform_only_display_preserves_transliteration_and_authored_footnote(self):
+        import verses
+        import publishing
+        comments = verses.comments(self.directory)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(pipeline, 'HERE', Path(tmp)):
+            directory = self.fixture(Path(tmp))
+            pipeline.export(self.book, self.corpus)
+            chapter = directory / 'tex/01-gilgamesh/00.tex'
+            text = chapter.read_text()
+            rows = verses.parse(text)
+            for unit, args in reversed(list(enumerate(rows, 1))):
+                left, right = args[-1]
+                note = comments.get(('01-gilgamesh', '00', str(unit)), '\n\n')
+                text = text[:left] + note + text[right:]
+            chapter.write_text(text)
+            pipeline.export(self.book, self.corpus)
+            pipeline.check_generated(self.book)
+            text = chapter.read_text()
+            rows = verses.parse(text)
+            self.assertEqual([text[a[0]:a[1]].strip() for _, _, a in rows[2:5]], [
+                'Gilgamesh was hot.', 'The sun made him hot.', 'Adad made him brave.',
+            ])
+            last = rows[5][-1]
+            self.assertIn(r'\footnote{', text[last[0]:last[1]])
+            for args, row in zip(rows, self.corpus['records']):
+                left, right = args[0]
+                if row.get('cuneiform'):
+                    self.assertIn(r'\cuneiform{', text[left:right])
+                    self.assertNotIn(pipeline.tex(row['ot']), text[left:right])
+            self.assertEqual(read_json(directory / 'corpus.json')['records'][0]['ot'],
+                             self.corpus['records'][0]['ot'])
+        files = publishing.epub_files(self.book, self.corpus)
+        first = files['EPUB/chapter-0001.xhtml']
+        self.assertIn('class="cuneiform"', first)
+        self.assertNotIn('ṣalam pagrīšu', first)
+        self.assertIn('Original-language counterpart not verified.', first)
 
     def test_import_preserves_the_review_without_an_alignment_model(self):
         with patch.object(editorial, 'Embeddings', side_effect=AssertionError('model must not run')):

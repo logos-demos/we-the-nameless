@@ -6,7 +6,7 @@ These are **captured-source draft editions**. Existing PDFs/EPUBs may belong to 
 
 | Edition | Make alias | Paired blocks | Print volumes | English |
 | --- | --- | ---: | ---: | --- |
-| [Gilgamesh](babylon-gilgamesh/README.md) | `gilgamesh` | 487 | 1 | N. K. Sandars |
+| [Gilgamesh](babylon-gilgamesh/README.md) | `gilgamesh` | 490 | 1 | N. K. Sandars |
 | [Enuma Elish](babylon-enuma-elish/README.md) | `enuma-elish` | 394 | 1 | Benjamin R. Foster (eBL edition) |
 | [I Ching](china-i-ching/README.md) | `i-ching` | 1,842 | 1 | James Legge (1882) |
 | [The Art of War](china-art-of-war/README.md) | `art-of-war` | 376 | 1 | Lionel Giles, corrected Standard Ebooks edition |
@@ -90,6 +90,8 @@ Commands report the book, stage, elapsed time, external commands, output paths, 
 
 Render caches verify output checksums, the render code and engine, bundled fonts, and files recorded by TeX, including nested inputs and installed packages/fonts. Old caches without that evidence rebuild once. Changed invocations start with fresh auxiliary files; failed renders retain diagnostics and cannot receive a success stamp. Final reading PDFs/EPUBs are replaced only after validation, so a failed rebuild preserves the previous deliverable. Vectorization builds missing or stale original print files before producing outlined files.
 
+PDF and print interiors share the main book’s navigation pattern: contents links lead to sections or chapters, section headings link back to the contents, and verse headings link to their chapter. The contents lists the selected volume’s chapters directly up to 80 entries; longer works use received divisions when there are at least four, otherwise groups of 20 chapters. Sections have their own chapter links. `shared/contents.lua` reads the selected TeX inputs directly, so normalization needs no second chapter index and individual volumes have no links to absent chapters. The contents uses the main book’s blue links (black in monochrome), two columns and Roman page numbers.
+
 `\Chapter{...}` resets the automatic verse counter. `\Verse` now has three arguments, preserving We’s original/English/commentary order; no verse number is supplied:
 
 ```tex
@@ -111,7 +113,7 @@ Genesis/Exodus average about 24/26 English words per verse. The review joins sho
 
 The source choices are deliberate:
 
-- Gilgamesh retains the supplied Sandars English in full, including the three recorded capture typo repairs. Its reviewed concordance uses [eBL](https://www.ebl.lmu.de/corpus/L/1/4), Oxford ETCSL's [Huwawa](https://etcsl.orinst.ox.ac.uk/section1/tr1815.htm) and [death](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) poems, and SEAL's numbered Babylonian editions. All 570 previous verses were compared with the source translations; neighboring English fragments sharing ancient lines were joined into 487 passages. Of these, 480 have cuneiform. Seven unverified counterparts and 40 partial correspondences remain explicit. The saved decisions replay without similarity matching; see the [source review and remaining gaps](babylon-gilgamesh/README.md#source-review).
+- Gilgamesh retains the supplied Sandars English in full, including the three recorded capture typo repairs. Its reviewed concordance uses [eBL](https://www.ebl.lmu.de/corpus/L/1/4), Oxford ETCSL's [Huwawa](https://etcsl.orinst.ox.ac.uk/section1/tr1815.htm) and [death](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) poems, and SEAL's numbered Babylonian editions. All 570 previous verses were compared with the source translations; neighboring English fragments sharing ancient lines were joined before the creation passage was divided into four verses. Of the resulting 490 passages, 481 have cuneiform. Nine unverified counterparts and 40 partial correspondences remain explicit. The saved decisions replay without similarity matching; see the [source review and remaining gaps](babylon-gilgamesh/README.md#source-review).
 - Enuma Elish retains all seven eBL tablets and Foster English; neighboring short lines are grouped without dropping damage marks or manuscript-backed cuneiform. Unavailable signs use `x`.
 - The Gita preserves all 701 source positions, including the additional question at 13.1 and the separately evidenced repair at 2.17. Ramayana and Mahabharata preserve all seven/eighteen books in the ordered Itihāsa/Dutt parallel corpus. Their chapter/passage IDs are source-order positions, with original OCR labels retained. Brahmi is a modern mechanical transliteration; Devanagari is preserved.
 - Greek editions retain Murray’s explicit line milestones, coalescing defective boundaries. The I Ching has all 450 judgment/line passages plus the Ten Wings; interleaved Chinese line commentary is separated before matching English.

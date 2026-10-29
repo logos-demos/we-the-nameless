@@ -69,13 +69,16 @@
 \newcounter{VerseNumber}
 \newcounter{LogosPhysicalPages}
 \AddToHook{shipout/after}{\stepcounter{LogosPhysicalPages}}
+\input{../shared/contents.tex}
 \newcommand{\ChapterHeading}[1]{\section*{#1}}
 \newcommand{\Chapter}[1]{%
-  \par\Needspace{8\baselineskip}\ChapterHeading{\ChapterLabel\ #1}%
+  \directlua{logoscontents.heading("\luaescapestring{#1}")}%
+  \par\Needspace{8\baselineskip}%
+  \ChapterHeading{\hypertarget{chapter.#1}{%
+    \hyperlink{\CurrentContentsTarget}{\CurrentChapterTitle}}}%
   \def\CurrentChapter{#1}\setcounter{VerseNumber}{0}%
   \setcounter{footnote}{0}%
-  \hypertarget{chapter.#1}{}%
-  \pdfbookmark[0]{\ChapterLabel\ #1}{chapter-#1}%
+  \pdfbookmark[\CurrentChapterBookmarkLevel]{\CurrentChapterTitle}{chapter-#1}%
   \markboth{\BookTitle\ #1}{\BookTitle\ #1}}
 \def\englishsize{\normalsize}
 \ifdefined\OriginalTextSize
@@ -181,6 +184,8 @@
 % Optional authored typography, loaded while fontspec is still in the preamble.
 \InputIfFileExists{preface/style.tex}{}{}
 \begin{document}
+\directlua{logoscontents = dofile("../shared/contents.lua");
+  logoscontents.current = logoscontents.read("\luaescapestring{\LogosContentFile}")}
 \hypersetup{pdftitle={\BookTitle},pdfauthor={Logos Demos},pageanchor=false}
 \ifnum\LogosIncludeCover=1
   \thispagestyle{empty}\LogosFrontCover\null\clearpage
@@ -188,9 +193,9 @@
 \thispagestyle{empty}
 \vspace*{0.18\textheight}
 \begin{center}
-{\Huge\BookTitle\par}\vspace{1em}
+{\fontsize{42}{50}\selectfont\scshape\BookTitle\par}\vspace{2em}
 \ifx\VolumeTitle\empty\else{\Large\VolumeTitle\par}\vspace{1em}\fi
-{\large Logos Demos\par}
+{\Large Logos Demos\par}
 \ifnum\LogosPartial=1
 \vspace{2em}{\large Incomplete source edition — reading proof}\par
 \fi
@@ -198,11 +203,12 @@
 \vfill{\small\input{edition.tex}\par}\clearpage
 \setcounter{page}{1}
 \hypersetup{pageanchor=true}
+\frontmatter
+\LogosContentsPage
 \IfFileExists{preface.tex}{%
-  \frontmatter
   \input{preface.tex}%
-  \mainmatter
 }{}
+\mainmatter
 \input{\LogosContentFile}
 \IfFileExists{afterword.tex}{%
   \backmatter

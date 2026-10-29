@@ -78,6 +78,7 @@ def latex_base(book, legacy=False):
     if not legacy:
         inputs += [directory/name for name in sorted(read_json(directory/'generated.json',{})) if name.endswith('.tex')]
     inputs += sorted((HERE/'shared').glob('*.tex'))+sorted((HERE/'fonts').glob('*tf'))+[ROOT/'ld-logo.tex']
+    inputs += sorted((HERE/'shared').glob('*.lua'))
     inputs.append(Path(__file__))
     engine = shutil.which('lualatex')
     engine_state = ''
@@ -596,7 +597,8 @@ p{orphans:2;widows:2;}img{max-width:100%;max-height:95vh;}nav ol{list-style:none
             language = row.get('language', book['language'])
             body += (f'<section class="verse" id="v-{row["unit"]}"><p class="verse-number">{html.escape(chapter_ref)}:{number}</p>'
                 f'<div class="parallel"><div class="english"><p class="translation" lang="en" xml:lang="en">{english}</p></div>'
-                f'<div class="source">{signs}<p class="original" lang="{language}" xml:lang="{language}">{original}</p></div></div>{annotation}</section>')
+                f'<div class="source">{signs}' + ('' if signs and book.get('slug') == 'gilgamesh' else
+                f'<p class="original" lang="{language}" xml:lang="{language}">{original}</p>') + f'</div></div>{annotation}</section>')
         files['EPUB/' + name] = xhtml(heading, body + '</section>')
         manifest.append(f'<item id="c{index}" href="{name}" media-type="application/xhtml+xml"/>')
         spine.append(f'<itemref idref="c{index}"/>')

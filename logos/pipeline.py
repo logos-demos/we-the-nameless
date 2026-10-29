@@ -70,6 +70,7 @@ def edition_identity(book):
     inputs = [directory/name for name in ('corpus.json','generated.json','book.tex','edition.tex','master.tex','cover.tex','preface.tex','afterword.tex')]
     inputs += sorted(path for path in (directory/'preface').rglob('*') if path.is_file())
     inputs += sorted((HERE/'shared').glob('*.tex')) + sorted((HERE/'fonts').glob('*tf'))
+    inputs += sorted((HERE/'shared').glob('*.lua'))
     inputs += sorted((directory/'tex').rglob('*.tex'))
     inputs += [HERE/name for name in ('pipeline.py','publishing.py','verses.py','storage.py')]
     inputs += [ROOT/'ld-logo.tex',ROOT/'bin/kdp_cover_geometry.py',ROOT/'bin/lulu_cover_geometry.py']
@@ -735,7 +736,8 @@ def export(book, corpus):
                     face = brahmi_tex if book.get('language') == 'sa-Brah' else tex
                     original = '\n'.join('    \\hP{' + face(line) + '}' for line in row.get('ot_lines', [row['ot']]))
                     if row.get('cuneiform'):
-                        original = '    \\hP{\\cuneiform{' + cuneiform_tex(row['cuneiform']) + '}}\n' + original
+                        signs = '    \\hP{\\cuneiform{' + cuneiform_tex(row['cuneiform']) + '}}'
+                        original = signs if book.get('slug') == 'gilgamesh' else signs + '\n' + original
                     english = '\n'.join('    \\eP{' + tex(line) + '}' for line in row.get('nt_lines', [row['nt']]))
                     text += '% Source reference: ' + clean(reference_label(row)) + '\n'
                     text += '\\Verse\n{\n' + original + '\n}\n{\n' + english + '\n}\n{\n\n}\n\n'
@@ -960,7 +962,7 @@ def readme(book):
     if book['civilization']=='babylon':
         signs=sum(bool(r.get('cuneiform')) for r in corpus.get('records',[]))
         missing=sum('English translation absent at this source line' in r.get('nt','') for r in corpus.get('records',[]))
-        description=('source-backed sign renderings from identified Babylonian manuscripts or Sumerian composites; transliteration and visible damage/restoration marks remain alongside them'
+        description=('source-backed sign renderings from identified Babylonian manuscripts or Sumerian composites; damage/restoration marks remain visible and transliteration is retained in the corpus and source files'
                      if pairing else 'manuscript-backed sign renderings; normalized Akkadian and source damage marks remain alongside them')
         text += f"- {'🟢' if signs else '⚪'} Cuneiform: {signs:,} {description}.\n"
         if missing:text += f'- ⚪ {missing} source lines have no English in eBL; they carry an explicit gap notice. No translation was invented.\n'
