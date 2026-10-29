@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+
+lordhavemercy --verbose << "EOF"
+
+Here in the logos/ directory, for the gilgamesh epic, I want you to do all of the following:
+
+# Minor things
+
+1. Replace the 2 frontmatter links and the 2 backmatter links in the ToC with two links that say "Intro" and "Outro" respectively. Don't change the section titles in those sections to Intro and Outro, just change the ToC entries.
+
+2. Refactor the build system here in the logos/ directory so that all the python files and shared/ and tests/ and tools/ and all that are in a bin/ directory or something instead of in the top level of logos/. Fix up the build system so it doesn't break as a result of this/
+
+
+# Major things
+
+1. I want you to go look at https://greatlibraryproject.com/epic-of-gilgamesh.html and the .js files used by the page and the site generally. Look at the js files and html files that you'd see if you went to the Sources tab in devtools. I mean the ones like epic-of-gilgamesh.html and shelf-data.js. Having looked at those files, try to determine whether you can extract the following essential data we'll need for gilgamesh:
+
+    A. A consistent, clean, not messy version of the cuneiform text of Gilgamesh as used by the site.
+    B. The data, for each cuneiform symbol, of (B1) whether it's damaged, destroyed, etc. in the original so that
+       we know if this specific character in the cuneiform text needs to be visually represented in a modified
+       fashion somehow to signal to the reader the amount of reconstruction or inference that's being done in
+       the reconstruction and translation.
+    C. Where the specific symbol or character of cuneiform in the text came from. The site shows things like
+       "as written on Rm. 785, Babylon" or "as written on K.2756 C, Nineveh" in the alt text whenever you hover
+       over a given symbol or sequence of symbols.
+    D. The phonetic values of each syllable, character by character, as shown in the image greatlibraryproject-gilgamesh.png
+    E. The full word in Babylonian, not broken into syllables, as in greatlibraryproject-gilgamesh.png where you see
+       "imuru" with a bar above the first i, but you also see "i mu ru" below the i and mu and ru syllables of cuneiform
+       respectively.
+
+Work as hard as you can to try to get that data from the site itself, or from other locations such as github repos that allow
+you to obtain the same data that the author of the site would have needed in order to build it.
+
+Get all that data, organize it in the gilgamesh directory, make sure it's properly represented in the book when we run 'make gilgamesh' and look at the result, and add some subtle not-too-distracting and aesthetically nice representation of the character by character data you obtained from the website w.r.t. the damaged status etc. of the cuneiform so that when we build the pdf of gilgamesh, the colors or presence of individual cuneiform syllables varies character to character in the same way the website does, by adding brief 2-3 character name macros to gilgamesh's master.tex file and then wrapping those macros character by character around the stretches of cuneiform in the \Verse{} blocks of gilgamesh so that we can represent the data of presence, absence, damage, etc. that you got from the website.
+
+Work on all of the above until you're satisfied with the results.
+
+You can be finished with this prompt once:
+
+    i. we've got all the data that we'd need to eventually (in the future) add syllable level transliterations of the cuneiform, or word level transliterations, or word level *translations*, or source data about whether the stretch of text came from Nineveh or elsewhere and whether it was K.2756 or whatever the chunk is named, and most importantly, the data as to whether each syllable is damaged, visible and legible, absent, or anything else.
+
+    ii. and once the damaged / visible / etc data is represented in the cuneiform of the verse blocks using varying shades of grey. Make there be 3 or 4 shades of grey, the darkest being black and representing syllables we're sure of, and becoming lighter as the certainty decreases. Use the data from the website or comparable data from elsewhere to achieve this.
+
+So (i) get all the data in an accessible and organized way in case we need it for later, but (ii) for now, just use the damaged/visible/inferred/etc subset of the site's data in order to modify the pdf's ot side \Verse{} blocks so that we get the greyscale effect above.
+
+Work on that and make me proud. You're doing great.
+EOF
