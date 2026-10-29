@@ -3,7 +3,29 @@
 This is an independent second edition. `../babylon-gilgamesh` retains the
 previous Sandars edition. No book has been built for this revision.
 
-## English and divisions
+## Current English revision
+
+The authoritative reading English is now in `../corpus.json.gz`. Tablets I–XI
+follow `../gilgamesh-andrew-george-pages-34-82.md`: 585 Standard Babylonian
+stanzas and 2,339 poetic lines, with repeated page-boundary fragments joined.
+Editorial prose, captions and explicitly labelled earlier-version supplements
+are excluded. Tablet XII is unchanged because its translation is outside that range.
+
+The 566 current passages retain every existing original sign and commentary.
+Uncollated new stanzas share the preceding original span; superseded fragments
+are regrouped with the revised passage. Thus current passage numbers are not
+always printed stanza numbers. `second-edition-concordance.tsv` maps current
+passages, source stanza IDs and previous verse numbers. Raw transcription lines
+are retained per record, including its conjectural emphasis; the reading English
+uses the existing plain-text convention. Original brackets and lacunae remain.
+
+The earlier Tablet IV ending is now placed within Tablet V. Cuneiform was moved
+with those passages, not newly reconstructed. Historical collation notes are
+labelled as such; independent collation of added English remains outstanding.
+Normalize the reviewed corpus to retain these changes. The original PDF importer
+still reads the frozen earlier extraction described below and would revert them.
+
+## Historical English import and divisions
 
 `george-gilgamesh.pdf` is a byte-for-byte copy of the supplied root
 `gilgamesh.pdf`: Andrew George's Penguin translation. The concordance records
@@ -17,7 +39,7 @@ is included. The long introduction, chapter summaries, illustrations, captions,
 separate Sumerian poems, and explicitly labelled Old/Middle Babylonian and
 Hittite insertions are excluded.
 
-`george-stanzas.json.gz` is the authoritative English and source concordance:
+`george-stanzas.json.gz` was the original English and source concordance:
 580 verse blocks, 19,825 English words, twelve tablets. Printed stanza spaces
 and section breaks determine the blocks. Eight continuations across page turns
 remain in the same verse; indentation used to wrap a long line is unwrapped.
@@ -92,7 +114,7 @@ The English retains the PDF's gaps. The displayed cuneiform contains only
 Unicode cuneiform signs and word spaces, with no `x`, ellipsis or gap notice
 masquerading as a sign.
 
-## Editorial limit
+## Historical editorial limit (before the English revision)
 
 Twelve passages use older English readings that differ from the newer Akkadian
 reconstruction. They are identified in [the editorial review](../EDITORIAL-REVIEW.md),

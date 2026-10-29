@@ -1,6 +1,8 @@
-# Reading differences requiring collation
+# Historical reading differences before the English revision
 
-The supplied Andrew George translation predates the current Erech/eBL reconstruction. These twelve passages retain the PDF’s English and identify the corresponding newer readings. Their notes are also present in the editable verse commentary.
+This table records the earlier import, before the second-edition English update. Its verse numbers are previous references; use [the concordance](sources/second-edition-concordance.tsv) to locate current passages. Several differences below are resolved in the revised English, but added restorations still require independent bilingual collation.
+
+The originally supplied Andrew George translation predates the current Erech/eBL reconstruction. These twelve passages retain the PDF’s English and identify the corresponding newer readings. Their notes are preserved as historical notes in the editable verse commentary.
 
 **This edition has not been certified as an exact bilingual publication text.** Inferred spellings are distinguished from attested spellings, and no typeset proof has been built. The older SOAS critical scores could not be retrieved (HTTP 403).
 
@@ -19,4 +21,4 @@ The supplied Andrew George translation predates the current Erech/eBL reconstruc
 | 8:26 | 128 / 67 | The PDF reads Namra-ṣit; the current source reconstructs Bēlet-ilī at the corresponding offering. The divine name differs between the editions. |
 | 12:5 | 254–255 / 193–194 | The PDF's old garment and lice differ from the current reconstruction's old beam and grubs; the English remains the PDF's reading. |
 
-The complete source references and both English readings are in `corpus.json.gz` and `alignment-review.csv.gz`. The verse numbers above are local to this edition; the ancient source labels remain separate.
+The complete source references and both English readings are in `corpus.json.gz` and `alignment-review.csv.gz`. The verse numbers above belong to the earlier import; the ancient source labels remain separate.
