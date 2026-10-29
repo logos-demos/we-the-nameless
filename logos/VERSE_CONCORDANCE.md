@@ -15,7 +15,7 @@ It checks the complete character streams independently in both languages.
 `corpus.json.gz` retains the source labels, URLs and exact spans separately from
 the displayed verse numbers. The same corpus supplies Markdown, TeX and EPUB.
 
-`classic_verses.py` replays the concordances without a network connection or
+`bin/classic_verses.py` replays the concordances without a network connection or
 alignment model. `make import`, `make normalize`, `make pdf`, `make ebook` and
 publication targets never prepare new alignments. The I Ching first anchors its
 hexagram layers, received appendix subchapters and eight separate Shuogua trigram
@@ -24,12 +24,12 @@ lists. It cannot slide English from one trigram or subchapter into another.
 Deliberate preparation is available with:
 
 ```sh
-HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python3 classic_verses.py --prepare mencius
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python3 bin/classic_verses.py --prepare mencius
 ```
 
 This uses the existing locally cached, revision-pinned multilingual MiniLM model
-from `alignment.py`, punctuation and recurring lexical associations stored in
-`tools/classic-lexicon.json.gz`. The associations were extracted from the captured
+from `bin/alignment.py`, punctuation and recurring lexical associations stored in
+`bin/tools/classic-lexicon.json.gz`. The associations were extracted from the captured
 bilingual classics and their draft subdivisions, keeping only recurring, strong
 associations. They guide boundaries; they never supply translated words.
 Preparation compares actual candidate spans and their sentence coverage with a

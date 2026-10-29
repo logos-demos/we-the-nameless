@@ -1,2 +1,2 @@
 BOOK := rome-aeneid
-include ../shared/book.mk
+include ../bin/shared/book.mk

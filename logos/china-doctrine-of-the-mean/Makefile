@@ -1,2 +1,2 @@
 BOOK := china-doctrine-of-the-mean
-include ../shared/book.mk
+include ../bin/shared/book.mk

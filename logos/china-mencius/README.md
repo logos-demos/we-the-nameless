@@ -7,10 +7,11 @@
 - 🟢 Text: 2,034 editorial passages, 2,034 paired passages, 14 chapters/sections.
 - 🟢 Import: Complete received edition: 260 published bilingual passages in 14 sections. Short chapter-local verses follow the frozen bilingual concordance; source labels and exact character spans are retained. No translation is generated and imports require no model or network.
 - 🟢 TeX: `\Verse` blocks; 1 deterministic print volume(s), split only between chapters; see `volumes.json.gz`.
-- 🟢 Reading PDFs: 2/2 validated build targets.
-- 🟢 EPUBs (EPUBCheck): 2/2 validated build targets.
-- 🟢 KDP monochrome paperback and color hardcover: 2/2 validated build targets.
-- 🟢 Lulu monochrome paperback and color hardcover: 2/2 validated build targets.
+- ⚪ Reading PDFs: 0/2 validated build targets.
+- ⚪ EPUBs (EPUBCheck): 0/2 validated build targets.
+- ⚪ KDP monochrome paperback and color hardcover: 0/2 validated build targets.
+- ⚪ Lulu monochrome paperback and color hardcover: 0/2 validated build targets.
+- ⚪ Earlier artifacts belong to the previous text/layout. Current sources have not been rebuilt; run an explicit artifact target when a build is wanted.
 - 🟢 Passage review: mean 29.15 English words; original source references retained separately from automatic chapter-local verse numbers.
 - 🟢 Shared We-style verse columns: English left, original right; black text with red commentary. Monochrome uses slanted English and upright black commentary.
 - 🟢 The final TeX argument is editable commentary; normalization preserves it and EPUB reads it. Empty slots contain two newlines.

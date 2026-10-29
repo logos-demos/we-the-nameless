@@ -8,10 +8,11 @@
 - 🟢 Text: 1,842 editorial passages, 1,842 paired passages, 69 chapters/sections.
 - 🟢 Import: All 64 hexagrams and Ten Wings. Judgment and six-line matches are explicit; Tuan, Xiang and Wenyan stay with their hexagrams. The five independent appendix sections retain their Chinese and English subchapter anchors, including both halves of the Orderly Sequence. Legge’s modern editorial apparatus remains in the source capture. Short chapter-local verses follow the frozen bilingual concordance; source labels and exact character spans are retained. No translation is generated and imports require no model or network.
 - 🟢 TeX: `\Verse` blocks; 1 deterministic print volume(s), split only between chapters; see `volumes.json.gz`.
-- 🟢 Reading PDFs: 2/2 validated build targets.
-- 🟢 EPUBs (EPUBCheck): 2/2 validated build targets.
-- 🟢 KDP monochrome paperback and color hardcover: 2/2 validated build targets.
-- 🟢 Lulu monochrome paperback and color hardcover: 2/2 validated build targets.
+- ⚪ Reading PDFs: 0/2 validated build targets.
+- ⚪ EPUBs (EPUBCheck): 0/2 validated build targets.
+- ⚪ KDP monochrome paperback and color hardcover: 0/2 validated build targets.
+- ⚪ Lulu monochrome paperback and color hardcover: 0/2 validated build targets.
+- ⚪ Earlier artifacts belong to the previous text/layout. Current sources have not been rebuilt; run an explicit artifact target when a build is wanted.
 - 🟢 Passage review: mean 27.52 English words; original source references retained separately from automatic chapter-local verse numbers.
 - 🟢 Shared We-style verse columns: English left, original right; black text with red commentary. Monochrome uses slanted English and upright black commentary.
 - 🟢 The final TeX argument is editable commentary; normalization preserves it and EPUB reads it. Empty slots contain two newlines.

@@ -1,2 +1,2 @@
 BOOK := england-beowulf
-include ../shared/book.mk
+include ../bin/shared/book.mk

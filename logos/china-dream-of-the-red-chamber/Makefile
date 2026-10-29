@@ -1,2 +1,2 @@
 BOOK := china-dream-of-the-red-chamber
-include ../shared/book.mk
+include ../bin/shared/book.mk

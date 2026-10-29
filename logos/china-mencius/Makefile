@@ -1,2 +1,2 @@
 BOOK := china-mencius
-include ../shared/book.mk
+include ../bin/shared/book.mk

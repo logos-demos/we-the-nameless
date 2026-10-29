@@ -1,2 +1,2 @@
 BOOK := babylon-enuma-elish
-include ../shared/book.mk
+include ../bin/shared/book.mk

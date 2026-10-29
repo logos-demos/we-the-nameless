@@ -1,2 +1,2 @@
 BOOK := india-bhagavad-gita
-include ../shared/book.mk
+include ../bin/shared/book.mk

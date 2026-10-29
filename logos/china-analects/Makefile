@@ -1,2 +1,2 @@
 BOOK := china-analects
-include ../shared/book.mk
+include ../bin/shared/book.mk

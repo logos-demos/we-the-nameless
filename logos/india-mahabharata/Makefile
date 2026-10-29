@@ -1,2 +1,2 @@
 BOOK := india-mahabharata
-include ../shared/book.mk
+include ../bin/shared/book.mk

@@ -1,2 +1,2 @@
 BOOK := greece-iliad
-include ../shared/book.mk
+include ../bin/shared/book.mk

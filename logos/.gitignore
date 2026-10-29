@@ -9,7 +9,7 @@
 !*.htm.gz
 !*.txt.gz
 !*.md.gz
-!/shared/contents.lua
+!/bin/shared/contents.lua
 
 /*/src/*
 !/*/src/.gitkeep
@@ -36,3 +36,6 @@
 /*/pub/**/*.html.gz
 /*/sources/draft-corpus.json.gz
 /*/sources/ebl-[IVX]*.json.gz
+
+# These are the authoritative preservation/word/metrical records, not caches.
+!/babylon-gilgamesh/sources/ebl-[IVX]*.json.gz
