@@ -39,3 +39,6 @@
 
 # These are the authoritative preservation/word/metrical records, not caches.
 !/babylon-gilgamesh/sources/ebl-[IVX]*.json.gz
+!/babylon-gilgamesh2/sources/ebl-[IVX]*.json.gz
+!/babylon-gilgamesh2/sources/george-gilgamesh.pdf
+!/babylon-gilgamesh2/sources/osl.asl.gz

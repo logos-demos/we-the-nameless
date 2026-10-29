@@ -62,6 +62,8 @@ def normalization_recipe(book):
         inputs.append(HERE / 'bin/fonts/NotoSansBrahmi-Regular.ttf')
     if book.get('slug') == 'gilgamesh':
         inputs.append(Path(__file__).with_name('gilgamesh.py'))
+    if book.get('slug') == 'gilgamesh2':
+        inputs.extend(Path(__file__).with_name(name) for name in ('gilgamesh.py', 'gilgamesh2.py'))
     return hashlib.sha256((json.dumps(book, sort_keys=True, ensure_ascii=False) +
                            ''.join(digest(p) for p in inputs)).encode()).hexdigest()
 
@@ -753,8 +755,12 @@ def export(book, corpus):
                             rendered_signs = signs_tex(row['cuneiform_signs'])
                         else:
                             rendered_signs = cuneiform_tex(row['cuneiform'])
-                        signs = '    \\hP{\\cuneiform{' + rendered_signs + '}}'
-                        original = signs if book.get('slug') == 'gilgamesh' else signs + '\n' + original
+                        if row.get('cuneiform_line_signs'):
+                            signs = '\n'.join('    \\hP{\\cuneiform{' + signs_tex(line) + '}}'
+                                              for line in row['cuneiform_line_signs'])
+                        else:
+                            signs = '    \\hP{\\cuneiform{' + rendered_signs + '}}'
+                        original = signs if book.get('slug') == 'gilgamesh' or book.get('cuneiform_only') else signs + '\n' + original
                     english = '\n'.join('    \\eP{' + tex(line) + '}' for line in row.get('nt_lines', [row['nt']]))
                     text += '% Source reference: ' + clean(reference_label(row)) + '\n'
                     text += '\\Verse\n{\n' + original + '\n}\n{\n' + english + '\n}\n{\n\n}\n\n'
@@ -936,8 +942,11 @@ def readme(book):
     corpus = read_json(directory / 'corpus.json', {})
     text = '# ' + book['title'] + '\n\n'
     text += '- 🟢 Edition directories, shared PDF/EPUB/print tools, front cover and publication wraps configured.\n'
-    text += f"- {'🟢' if summary['clone']=='cloned' else '🔴'} Requested repository: [{book['repo']}](https://github.com/{book['repo']}) in `src/{book['repo'].split('/')[-1]}`. "
-    text += ('Commit `' + source['commit'] + '`.\n') if source.get('commit') else clean(source.get('error','Acquisition pending')) + '.\n'
+    if book.get('source_description'):
+        text += '- 🟢 Sources: ' + book['source_description'] + '\n'
+    else:
+        text += f"- {'🟢' if summary['clone']=='cloned' else '🔴'} Requested repository: [{book['repo']}](https://github.com/{book['repo']}) in `src/{book['repo'].split('/')[-1]}`. "
+        text += ('Commit `' + source['commit'] + '`.\n') if source.get('commit') else clean(source.get('error','Acquisition pending')) + '.\n'
     repositories=read_json(directory/'sources/repositories.json',[])
     for repo in repositories:
         if repo['url'].removesuffix('.git') != 'https://github.com/'+book['repo']:
@@ -979,7 +988,7 @@ def readme(book):
     if book['civilization']=='babylon':
         signs=sum(bool(r.get('cuneiform')) for r in corpus.get('records',[]))
         missing=sum('English translation absent at this source line' in r.get('nt','') for r in corpus.get('records',[]))
-        description=('source-backed sign renderings from identified Babylonian manuscripts or Sumerian composites; four gray shades preserve sign-level damage, restoration and uncertainty, with transliteration and witness data retained in the corpus and source files'
+        description=book.get('cuneiform_note') or ('source-backed sign renderings from identified Babylonian manuscripts or Sumerian composites; four gray shades preserve sign-level damage, restoration and uncertainty, with transliteration and witness data retained in the corpus and source files'
                      if pairing else 'manuscript-backed sign renderings; normalized Akkadian and source damage marks remain alongside them')
         text += f"- {'🟢' if signs else '⚪'} Cuneiform: {signs:,} {description}.\n"
         if missing:text += f'- ⚪ {missing} source lines have no English in eBL; they carry an explicit gap notice. No translation was invented.\n'

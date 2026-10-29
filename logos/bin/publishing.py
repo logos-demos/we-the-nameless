@@ -575,6 +575,9 @@ p{orphans:2;widows:2;}img{max-width:100%;max-height:95vh;}nav ol{list-style:none
 '''
     if monochrome:
         files['EPUB/style.css'] += '.translation{font-style:oblique;}.commentary{color:#000;font-style:normal;}\n'
+    for state, gray in book.get('sign_gray', {}).items():
+        ink = round(gray * 255)
+        files['EPUB/style.css'] += f'.sign-{state}{{color:#{ink:02x}{ink:02x}{ink:02x};}}\n'
     if book.get('original_scale'):
         files['EPUB/style.css'] += f"p.original{{font-size:{book['original_scale']:g}em;line-height:1.4;}}\n"
     manifest = ['<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>', '<item id="css" href="style.css" media-type="text/css"/>']
@@ -599,13 +602,19 @@ p{orphans:2;widows:2;}img{max-width:100%;max-height:95vh;}nav ol{list-style:none
         for number, row in enumerate(sorted(rows, key=lambda r: int(r['unit'].split('-')[0])), 1):
             original = '<br/>'.join(html.escape(line) for line in row.get('ot_lines', [row['ot']]))
             signs = '<p class="cuneiform" lang="akk-Xsux" xml:lang="akk-Xsux">' + html.escape(row['cuneiform']) + '</p>' if row.get('cuneiform') else ''
+            if book.get('sign_gray') and row.get('cuneiform_signs'):
+                def sign_line(line):
+                    return ''.join(' ' if s['state'] == 'space' else
+                        f'<span class="sign-{s["state"]}">{html.escape(s["glyph"])}</span>' for s in line)
+                signs = '<p class="cuneiform" lang="akk-Xsux" xml:lang="akk-Xsux">' + '<br/>'.join(
+                    sign_line(line) for line in row.get('cuneiform_line_signs', [row['cuneiform_signs']])) + '</p>'
             english = '<br/>'.join(html_symbols(html.escape(line)) for line in row.get('nt_lines',[row['nt']]))
             note = (commentary or {}).get((division, chapter, row['unit']), '')
             annotation = '<div class="commentary">' + commentary_html(note, f'v-{row["unit"]}-') + '</div>' if note else ''
             language = row.get('language', book['language'])
             body += (f'<section class="verse" id="v-{row["unit"]}"><p class="verse-number">{html.escape(chapter_ref)}:{number}</p>'
                 f'<div class="parallel"><div class="english"><p class="translation" lang="en" xml:lang="en">{english}</p></div>'
-                f'<div class="source">{signs}' + ('' if signs and book.get('slug') == 'gilgamesh' else
+                f'<div class="source">{signs}' + ('' if signs and (book.get('slug') == 'gilgamesh' or book.get('cuneiform_only')) else
                 f'<p class="original" lang="{language}" xml:lang="{language}">{original}</p>') + f'</div></div>{annotation}</section>')
         files['EPUB/' + name] = xhtml(heading, body + '</section>')
         manifest.append(f'<item id="c{index}" href="{name}" media-type="application/xhtml+xml"/>')

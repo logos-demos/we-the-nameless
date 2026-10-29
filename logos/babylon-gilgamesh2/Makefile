@@ -1,2 +1,2 @@
-BOOK := babylon-gilgamesh
+BOOK := babylon-gilgamesh2
 include ../bin/shared/book.mk
