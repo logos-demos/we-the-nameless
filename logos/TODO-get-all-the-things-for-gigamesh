@@ -43,5 +43,8 @@ You can be finished with this prompt once:
 
 So (i) get all the data in an accessible and organized way in case we need it for later, but (ii) for now, just use the damaged/visible/inferred/etc subset of the site's data in order to modify the pdf's ot side \Verse{} blocks so that we get the greyscale effect above.
 
+2. Gilgamesh has a more standard division into verse blocks than our current english translation of it. Look around for something like the Andrew George translation, or some other translation that faithfully represents the verse structure of the Babylonian poetry in the original. Whatever data you find that faithfully represents those verse blocks, don't use it to resplit the gilgamesh verses into a different set of \Verse{} blocks yet. Just save it as VERSE-DIVISIONS.md and write the verse block division data into that file in a format somewhat like we see in ../eng/. Should be readable and easily editable. If you have paired cuneiform, good. If not, just english is fine. I want the data on WHERE the verses break and how many times things repeat. Then we'll look at what we've got and decide whether we want to upgrade the translation and do a re-splitting into different \Verse{} block divisions before we start doing commentary at full speed.
+
 Work on that and make me proud. You're doing great.
+
 EOF
