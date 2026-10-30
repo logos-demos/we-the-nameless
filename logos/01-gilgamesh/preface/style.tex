@@ -29,9 +29,24 @@
 
 % Each English poetry line is a paragraph; indent only its soft-wrapped continuations.
 % Keep these settings local so commentary retains the paragraph layout above.
+\ExplSyntaxOn
+\cs_new_protected:Npn \GilgameshEnglishBreaks #1
+  {
+    \tl_set:Nn \l_tmpa_tl {#1}
+    \tl_replace_all:Nnn \l_tmpa_tl {,} {,\penalty-150\relax}
+    \tl_use:N \l_tmpa_tl
+  }
+\ExplSyntaxOff
 \renewcommand{\eP}[1]{{\EnglishFont\color{TextColor}%
   \hangindent=2em\hangafter=1
-  \ifnum\LogosMonochrome=1\textsl{#1}\else\textup{#1}\fi\par}}
+  % Finite stretch lets TeX weigh a short last fragment against an earlier break.
+  % Infinite ragged-right/final-line glue would make either ending equally cheap.
+  \rightskip=0pt plus .25\hsize
+  \parfillskip=0pt plus .5\hsize
+  \pretolerance=10000\hyphenpenalty=10000
+  \ifnum\LogosMonochrome=1
+    \textsl{\GilgameshEnglishBreaks{#1}}%
+  \else\textup{\GilgameshEnglishBreaks{#1}}\fi\par}}
 
 % Keep font declarations here: fontspec families must be defined pre-document.
 % Automatic discovery can see FreeSerif.otf without finding its companion faces.
