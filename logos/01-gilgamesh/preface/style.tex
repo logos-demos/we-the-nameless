@@ -2,6 +2,31 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.5em}
 
+% Transmitted lines wrap without stretching the spaces between cuneiform words.
+% End the paragraph here so its alignment applies in both measured and printed columns.
+\renewcommand{\hP}[1]{{\OriginalFont\upshape\color{TextColor}%
+  \raggedright #1\par}}
+\let\oP\hP
+
+% Verse blocks and illustrations can leave a page short; keep natural spacing.
+\raggedbottom
+
+% The shared slicer uses fixed-height \vsplit boxes only to select lines, then
+% immediately unpacks them at their natural height. Their temporary unused
+% height is intentional, so ignore underfull diagnostics only during each split.
+\usepackage{etoolbox}
+\newcount\GilgameshSplitBadness
+\patchcmd{\LogosVerseSlices}
+  {\setbox\LogosEnglishPart=\vsplit\LogosEnglishBox to\LogosSliceHeight}
+  {\GilgameshSplitBadness=\vbadness\vbadness=10000
+   \setbox\LogosEnglishPart=\vsplit\LogosEnglishBox to\LogosSliceHeight}
+  {}{\PackageError{gilgamesh}{Could not patch English column split}{Check the shared LogosVerseSlices definition.}}
+\patchcmd{\LogosVerseSlices}
+  {\setbox\LogosOriginalPart=\vsplit\LogosOriginalBox to\LogosSliceHeight}
+  {\setbox\LogosOriginalPart=\vsplit\LogosOriginalBox to\LogosSliceHeight
+   \vbadness=\GilgameshSplitBadness}
+  {}{\PackageError{gilgamesh}{Could not patch original column split}{Check the shared LogosVerseSlices definition.}}
+
 % Each English poetry line is a paragraph; indent only its soft-wrapped continuations.
 % Keep these settings local so commentary retains the paragraph layout above.
 \renewcommand{\eP}[1]{{\EnglishFont\color{TextColor}%
