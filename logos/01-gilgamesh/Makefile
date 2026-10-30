@@ -50,7 +50,7 @@ translations-review:
 
 help: translation-help
 translation-help:
-	@printf '%s\n' 'make sanders / sanders-bw: selected reading PDFs in build/nk-sanders[/ -bw].' 'make translations-check / translations-test: verify without building the book.' 'make translations-review: write build/translation-concordance.tsv.'
+	@printf '%s\n' 'make sanders / sanders-bw: reading PDFs in build/nk-sanders/ and build/nk-sanders-bw/.' 'make translations-check / translations-test: verify without building the book.' 'make translations-review: write build/translation-concordance.tsv.'
 
 # Preparation is cheap and checks deletions as well as edits. It changes this
 # file only when its contents change, including a selection in a reused BUILD.

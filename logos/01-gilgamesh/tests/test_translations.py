@@ -37,7 +37,7 @@ class TranslationTests(unittest.TestCase):
     def test_full_pdf_and_all_reference_passages_are_accounted_for(self):
         result = translation.check(pdf=True)
         self.assertEqual(result['reference_passages'], 566)
-        self.assertEqual(result['sanders'], dict(addition=58, corresponding=429, absent=137))
+        self.assertEqual(result['sanders'], dict(addition=59, corresponding=429, absent=137))
         self.assertEqual(result['narrative_words'], 17892)
         self.assertEqual(result['glossary_words'], 2001)
 
@@ -46,6 +46,8 @@ class TranslationTests(unittest.TestCase):
         self.assertIn('Shamash the glorious sun', rows['01:13a'])
         self.assertEqual(manifest['passages']['01:13a']['provenance'], ['hittite-gifts'])
         self.assertIn('fill your belly', rows['10:17a'])
+        self.assertIn('who seized and killed', rows['10:14a'])
+        self.assertNotIn('who seized and killed', rows['10:14'])
         self.assertIn('sword to the neck', rows['05:49'])
         self.assertEqual(rows['05:44'], 'Enkidu said, ‘Do not listen, Gilgamesh: this Humbaba must die. Kill Humbaba first and his servants after.’')
         self.assertIn('peeled off his clothes', rows['07:9'])
@@ -181,6 +183,81 @@ class TranslationTests(unittest.TestCase):
         self.assertIn('-output-directory=build/nk-sanders', result.stdout)
         self.assertIn('GilgameshTranslationFile', result.stdout)
         self.assertIn('-jobname=master', result.stdout)
+
+    def test_reused_build_directory_updates_only_when_selection_changes(self):
+        # Depend on the real preparation rule, but replace the PDF consumer
+        # with a plain marker. This never invokes the book's build target.
+        with tempfile.TemporaryDirectory(prefix='gilgamesh-cache-') as directory:
+            temp = Path(directory)
+            output = temp / 'translation.lua'
+            marker = temp / 'consumer'
+            fixture = temp / 'cache.mk'
+            fixture.write_text('include Makefile\n' + str(marker) + ': ' + str(output) + '\n'
+                               '\t@echo updated >> ' + str(marker) + '\n')
+            def run(name, monochrome=0):
+                subprocess.run(['make', '-f', str(fixture), str(marker), 'BUILD=' + str(temp),
+                                'TRANSLATION=' + name, 'MONOCHROME=' + str(monochrome)],
+                               cwd=ROOT, check=True, capture_output=True, text=True)
+            run('nk-sanders')
+            run('nk-sanders')
+            self.assertEqual(marker.read_text().splitlines(), ['updated'])
+            run('andrew-george')
+            self.assertEqual(len(marker.read_text().splitlines()), 2)
+            run('andrew-george', 1)
+            self.assertEqual(len(marker.read_text().splitlines()), 3)
+
+    def test_shared_publication_command_refuses_an_unsupported_selection(self):
+        environment = dict(os.environ, GILGAMESH_TRANSLATION='nk-sanders')
+        result = subprocess.run([os.sys.executable, 'bin/translations.py', 'shared', 'ebook', '01-gilgamesh'],
+                                cwd=ROOT, env=environment, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Use make sanders', result.stderr)
+
+    def test_shared_renderer_handles_long_additions_and_empty_english_in_both_styles(self):
+        # Exercise the production column slicer on synthetic article content,
+        # including repeated measurement of the selected English. No book inputs.
+        shared = (ROOT.parent / 'bin/shared/interior.tex').read_text()
+        renderer = shared[shared.index('% Same column geometry'):shared.index(r'\let\Sentence\Verse')]
+        for monochrome in (0, 1):
+            with self.subTest(monochrome=monochrome), tempfile.TemporaryDirectory(prefix='gilgamesh-columns-') as directory:
+                temp = Path(directory)
+                english = r'\eP{Selected English marker.}'
+                addition = (r'\GilgameshAddition{1a}{\eP{ADDITION START. ' +
+                            'The traveller crossed the river. ' * 200 +
+                            r' ADDITION END.}\GilgameshSourceNote{Grey provenance marker.}}')
+                (temp / 'translation.lua').write_text('return {credit="Fixture", scope="Fixture", '
+                    'english=function(ch,v) if v==1 then return ' + translation.lua_quote(english) +
+                    ' else return "" end end, after=function(ch,v) if v==1 then return ' +
+                    translation.lua_quote(addition) + ' else return "" end end}\n')
+                fixture = '\n'.join([
+                    r'\documentclass{article}', r'\usepackage{xcolor,needspace,hyperref}',
+                    r'\def\EnglishFont{\normalfont}\def\OriginalFont{\normalfont}',
+                    r'\def\englishsize{\normalsize}\def\hebrewsize{\normalsize}',
+                    r'\def\LogosMonochrome{' + str(monochrome) + '}',
+                    r'\colorlet{TextColor}{black}\colorlet{RuleColor}{black}\colorlet{CommentaryInk}{red}',
+                    r'\def\BookTitle{Fixture}\newcounter{VerseNumber}',
+                    r'\long\def\eP#1{#1\par}',
+                    r'\newcommand{\Chapter}[1]{\def\CurrentChapter{#1}\setcounter{VerseNumber}{0}}',
+                    renderer,
+                    r'\def\GilgameshTranslationFile{' + str(temp / 'translation.lua') + '}',
+                    r'\input{' + str(ROOT / 'tex/translation.tex') + '}',
+                    r'\begin{document}\hypertarget{chapter.1}{}\Chapter{1}',
+                    r'\Verse{Original first marker.}{INLINE LEAK}{Commentary first marker.}',
+                    r'\Verse{Original second marker.}{INLINE LEAK}{Commentary second marker.}',
+                    r'\typeout{FINAL-COUNTER:\theVerseNumber}\end{document}',
+                ])
+                (temp / 'columns.tex').write_text(fixture)
+                environment = dict(os.environ, TEXMFVAR=str(temp / 'cache'), TEXMFCACHE=str(temp / 'cache'))
+                result = subprocess.run(['lualatex', '-halt-on-error', '-interaction=nonstopmode', 'columns.tex'],
+                                        cwd=temp, env=environment, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stdout[-5000:] + result.stderr)
+                text = subprocess.check_output(['pdftotext', str(temp / 'columns.pdf'), '-'], text=True)
+                for marker in ['Selected English marker.', 'ADDITION START.', 'ADDITION END.',
+                               'Grey provenance marker.', 'Original first marker.', 'Original second marker.',
+                               'Commentary first marker.', 'Commentary second marker.']:
+                    self.assertEqual(' '.join(text.split()).count(marker), 1, marker)
+                self.assertNotIn('INLINE LEAK', text)
+                self.assertIn('FINAL-COUNTER:2', (temp / 'columns.log').read_text())
 
 
 if __name__ == '__main__':

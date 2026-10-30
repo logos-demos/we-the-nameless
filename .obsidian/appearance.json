@@ -14,8 +14,7 @@
     "ld",
     "proto",
     "tags",
-    "font-general",
-    "babel-proofs"
+    "font-general"
   ],
   "textFontFamily": "Noto Sans",
   "interfaceFontFamily": "Noto Sans",

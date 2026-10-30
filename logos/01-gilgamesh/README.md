@@ -3,6 +3,20 @@
 Active edition: Andrew George’s second-edition English with retained, traceable cuneiform spans.
 This continues the former `babylon-gilgamesh2` project.
 
+English translations now live in `nt/andrew-george/` and `nt/nk-sanders/`.
+`make sanders` builds `build/nk-sanders/master.pdf`; `make sanders-bw` builds
+`build/nk-sanders-bw/master.pdf`. Both select Sandars English at typesetting time,
+retain the reference originals and commentary, and insert lettered passages for
+additional material. The existing chapter TeX still contains George, and the
+default build retains its poetic lines. No book was built for this change.
+
+`make translations-check` re-extracts the supplied PDF and verifies complete
+text coverage. `make translations-test` checks conservation, omission handling,
+commentary preservation, and the selection hook with synthetic TeX fixtures.
+`make translations-review` writes a side-by-side TSV to
+`build/translation-concordance.tsv`. See [the translation interface](nt/README.md)
+and [the Sandars alignment and provenance](sources/NK-SANDERS.md).
+
 Run `make` to build and open `build/master.pdf`; LaTeX intermediates and its
 font cache stay in `build/`. `make build-pdf` builds without opening the PDF.
 Run `make help` for publishing commands; `make pdf`, `make ebook`, `make kdp` and `make lulu`

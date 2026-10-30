@@ -3,6 +3,11 @@
 This is an independent second edition. `../babylon-gilgamesh` retains the
 previous Sandars edition. No book has been built for this revision.
 
+The optional [Sandars selection](NK-SANDERS.md) now preserves that translation
+against the current George passage divisions. Its extraction and concordance
+are separate from the reference corpus; the chapter TeX and commentary retain
+George. See `make sanders`, `make translations-check` and `nt/README.md`.
+
 ## Current English revision
 
 The authoritative reading English is now in `../corpus.json.gz`. Tablets I–XI
