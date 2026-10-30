@@ -30,19 +30,77 @@
 % Each English poetry line is a paragraph; indent only its soft-wrapped continuations.
 % Keep these settings local so commentary retains the paragraph layout above.
 \ExplSyntaxOn
+\box_new:N \l__gilgamesh_line_box
+\box_new:N \l__gilgamesh_prefix_box
+\tl_new:N \l__gilgamesh_line_tl
+\tl_new:N \l__gilgamesh_prefix_tl
+\seq_new:N \l__gilgamesh_fragments_seq
+\dim_new:N \l__gilgamesh_break_score_dim
+\dim_new:N \l__gilgamesh_best_score_dim
+\int_new:N \l__gilgamesh_break_int
 \cs_new_protected:Npn \GilgameshEnglishBreaks #1
   {
-    \tl_set:Nn \l_tmpa_tl {#1}
-    \tl_replace_all:Nnn \l_tmpa_tl {,} {,\penalty-150\relax}
-    \tl_use:N \l_tmpa_tl
+    \hbox_set:Nn \l__gilgamesh_line_box {#1}
+    % A negative penalty can split even a line that fits; only hint on overflow.
+    \dim_compare:nNnTF {\box_wd:N \l__gilgamesh_line_box} > {\hsize}
+      {
+        \tl_set:Nn \l__gilgamesh_line_tl {#1}
+        % An explicit \space survives immediately after the marker control word.
+        \tl_replace_all:Nnn \l__gilgamesh_line_tl {~} {\GilgameshBreakPoint\space}
+        \tl_replace_all:Nnn \l__gilgamesh_line_tl {[} {\GilgameshBreakPoint[}
+        \tl_replace_all:Nnn \l__gilgamesh_line_tl {,} {\GilgameshBreakPoint,}
+        \seq_set_split_keep_spaces:NnV \l__gilgamesh_fragments_seq
+          {\GilgameshBreakPoint} \l__gilgamesh_line_tl
+        \tl_clear:N \l__gilgamesh_prefix_tl
+        \int_zero:N \l__gilgamesh_break_int
+        \dim_set:Nn \l__gilgamesh_best_score_dim {\maxdimen}
+        \seq_map_indexed_inline:Nn \l__gilgamesh_fragments_seq
+          {
+            \hbox_set:Nn \l__gilgamesh_prefix_box {\tl_use:N \l__gilgamesh_prefix_tl}
+            % Keep both halves substantial and able to fit, including the indent.
+            \bool_lazy_all:nT
+              {
+                {\dim_compare_p:nNn {\box_wd:N \l__gilgamesh_prefix_box}
+                  > {.3\box_wd:N \l__gilgamesh_line_box}}
+                {\dim_compare_p:nNn {\box_wd:N \l__gilgamesh_prefix_box}
+                  < {.7\box_wd:N \l__gilgamesh_line_box}}
+                {\dim_compare_p:nNn {\box_wd:N \l__gilgamesh_prefix_box} < {\hsize}}
+                {\dim_compare_p:nNn
+                  {\box_wd:N \l__gilgamesh_line_box - \box_wd:N \l__gilgamesh_prefix_box}
+                  < {\hsize - \hangindent}}
+              }
+              {
+                \dim_set:Nn \l__gilgamesh_break_score_dim
+                  {\dim_abs:n {\box_wd:N \l__gilgamesh_prefix_box
+                    - .5\box_wd:N \l__gilgamesh_line_box}}
+                % Central punctuation outranks ordinary word boundaries.
+                \tl_if_head_eq_charcode:nNT {##2} [
+                  {\dim_sub:Nn \l__gilgamesh_break_score_dim {.25\box_wd:N \l__gilgamesh_line_box}}
+                \tl_if_head_eq_charcode:nNT {##2} ,
+                  {\dim_sub:Nn \l__gilgamesh_break_score_dim {.25\box_wd:N \l__gilgamesh_line_box}}
+                \dim_compare:nNnT {\l__gilgamesh_break_score_dim} < {\l__gilgamesh_best_score_dim}
+                  {
+                    \dim_set_eq:NN \l__gilgamesh_best_score_dim \l__gilgamesh_break_score_dim
+                    \int_set:Nn \l__gilgamesh_break_int {##1}
+                  }
+              }
+            \tl_put_right:Nn \l__gilgamesh_prefix_tl {##2}
+          }
+        \seq_map_indexed_inline:Nn \l__gilgamesh_fragments_seq
+          {
+            \int_compare:nNnT {##1} = {\l__gilgamesh_break_int}
+              {\penalty-5000\relax}
+            ##2
+          }
+      }
+      {#1}
   }
 \ExplSyntaxOff
 \renewcommand{\eP}[1]{{\EnglishFont\color{TextColor}%
   \hangindent=2em\hangafter=1
-  % Finite stretch lets TeX weigh a short last fragment against an earlier break.
-  % Infinite ragged-right/final-line glue would make either ending equally cheap.
-  \rightskip=0pt plus .25\hsize
-  \parfillskip=0pt plus .5\hsize
+  % Ragged edges let a central hint win without stretching spaces between words.
+  \rightskip=0pt plus 1fil
+  \parfillskip=0pt plus 1fil
   \pretolerance=10000\hyphenpenalty=10000
   \ifnum\LogosMonochrome=1
     \textsl{\GilgameshEnglishBreaks{#1}}%
