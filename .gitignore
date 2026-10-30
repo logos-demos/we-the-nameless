@@ -17,10 +17,7 @@ main.pdf
 *.pdf
 *.egg-info
 .obsidian/workspace.json
-apocrypha/
 AGENTS.md
-embd/
-zero/
 # Publication build intermediates and rendered report images (PDFs covered above).
 /pub/*/work/
 /pub/*/report/**/*.png
