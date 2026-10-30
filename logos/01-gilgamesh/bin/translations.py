@@ -213,13 +213,34 @@ def check(root=ROOT, *, pdf=False):
     corpus = read_json(root / 'corpus.json.gz')['records']
     if george != {f"{r['chapter']}:{r['unit']}": r['nt'] for r in corpus}:
         raise ValueError('George Markdown differs from the retained corpus')
+    # A verse edition keeps each reference line, including fragmentary ones.
+    # Prose editions such as Sandars retain their existing paragraph format.
+    verse_translations = {}
+    for path in sorted((root / 'nt').glob('*/metadata.json')):
+        metadata = read_json(path)
+        if 'line_separator' not in metadata:
+            continue
+        name = path.parent.name
+        separator = metadata['line_separator']
+        if not isinstance(separator, str) or not separator.strip():
+            raise ValueError('Invalid line separator: ' + name)
+        rows = read_translation(name, root)
+        if list(rows) != list(george):
+            raise ValueError('Verse edition must retain reference rows in order: ' + name)
+        for record in corpus:
+            ref = f"{record['chapter']}:{record['unit']}"
+            poetic_lines = rows[ref].split(separator)
+            if len(poetic_lines) != len(record['nt_lines']) or any(not line.strip() for line in poetic_lines):
+                raise ValueError('Verse line structure differs from George: ' + name + ' ' + ref)
+        verse_translations[name] = sum(len(value.split(separator)) for value in rows.values())
     if pdf and extracted_source(root / source['pdf']) != source['sections']:
         raise ValueError('Fresh PDF extraction differs from the frozen source')
     return dict(reference_passages=len(george),
                 sanders= dict(Counter(p['status'] for p in manifest['passages'].values())),
                 source_spans=len(manifest['chunks']),
                 narrative_words=sum(len(s['text'].split()) for s in source['sections'][:8]),
-                glossary_words=len(glossary['text'].split()))
+                glossary_words=len(glossary['text'].split()),
+                verse_translations=verse_translations)
 
 
 def tex_escape(text):
@@ -239,6 +260,7 @@ def prepare(name, output, root=ROOT, *, monochrome=0):
     rows = read_translation(name, root)
     manifest = read_json(root / 'sources/nk-sanders-alignment.json') if name == 'nk-sanders' else {}
     metadata = read_json(root / 'nt' / name / 'metadata.json')
+    separator = metadata.get('line_separator')
     lines = ['-- Generated from reviewed translation rows. No fuzzy lookup or fallback.',
              '-- Monochrome: ' + str(monochrome),
              'local M = {verses = {}, additions = {}}',
@@ -247,7 +269,8 @@ def prepare(name, output, root=ROOT, *, monochrome=0):
     for ref, value in sorted(rows.items(), key=lambda item: reference_key(item[0])):
         ch, unit, suffix = reference_key(ref)
         key = f'{ch}:{unit}'
-        english = r'\eP{' + tex_escape(value) + '}' if value else ''
+        poetic_lines = value.split(separator) if separator else [value]
+        english = ''.join(r'\eP{' + tex_escape(line) + '}' for line in poetic_lines) if value else ''
         passage = manifest.get('passages', {}).get(ref, {})
         for provenance in passage.get('provenance', []) if passage.get('show_note', True) else []:
             note = manifest['provenance'][provenance]['note']
@@ -322,7 +345,7 @@ def main():
         action = sys.argv[2] if len(sys.argv) > 2 else 'help'
         selected = os.environ.get('GILGAMESH_TRANSLATION', 'andrew-george')
         if selected != 'andrew-george' and (action in ('pdf', 'suite') or action.startswith(('ebook', 'kdp', 'lulu'))):
-            raise SystemExit('The shared publication commands use George. Use make sanders or sanders-bw for the selected reading PDF.')
+            raise SystemExit('The shared publication commands use George. Use make sanders, sanders-bw, or logos for the selected reading PDF.')
         if len(sys.argv) > 2 and sys.argv[2] == 'normalize':
             normalize()
         else:

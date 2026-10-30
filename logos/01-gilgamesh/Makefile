@@ -22,13 +22,16 @@ SHARED_SOURCES := $(wildcard ../bin/shared/*.tex ../bin/fonts/*) ../ld-logo.tex
 export TEXMFVAR := $(abspath $(BUILD)/texmf-var)
 export GILGAMESH_TRANSLATION := $(TRANSLATION)
 
-.PHONY: all build-pdf open view progress sanders sanders-bw translations-check translations-refresh translations-test translations-review translations-force translation-help
+.PHONY: all build-pdf open view progress logos sanders sanders-bw translations-check translations-refresh translations-test translations-review translations-force translation-help
 all: open
 
 progress:
 	@grep -lzP '(?m)^\{\s*^\}' tex/$(BOOK)/*.tex | head -z -n 1 | xargs -0 -r xdg-open
 
 build-pdf: $(BUILD)/master.pdf
+
+logos:
+	$(MAKE) TRANSLATION=logos-demos BUILD=build/logos-demos open
 
 sanders:
 	$(MAKE) TRANSLATION=nk-sanders BUILD=build/nk-sanders open
@@ -50,7 +53,7 @@ translations-review:
 
 help: translation-help
 translation-help:
-	@printf '%s\n' 'make sanders / sanders-bw: reading PDFs in build/nk-sanders/ and build/nk-sanders-bw/.' 'make translations-check / translations-test: verify without building the book.' 'make translations-review: write build/translation-concordance.tsv.'
+	@printf '%s\n' 'make logos: build and open build/logos-demos/master.pdf.' 'make sanders / sanders-bw: reading PDFs in build/nk-sanders/ and build/nk-sanders-bw/.' 'make translations-check / translations-test: verify without building the book.' 'make translations-review: write build/translation-concordance.tsv.'
 
 # Preparation is cheap and checks deletions as well as edits. It changes this
 # file only when its contents change, including a selection in a reused BUILD.

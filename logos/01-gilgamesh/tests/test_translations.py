@@ -34,6 +34,35 @@ def edition_copy():
 
 
 class TranslationTests(unittest.TestCase):
+    def test_logos_keeps_georges_poetic_structure_and_recovered_material(self):
+        rows = translation.read_translation('logos-demos')
+        george = translation.read_translation('andrew-george')
+        self.assertEqual(list(rows), list(george))
+        self.assertEqual(translation.check()['verse_translations']['logos-demos'], 2492)
+        self.assertTrue(all(rows.values()))
+        self.assertIn('mother monkeys', rows['05:3'])
+        self.assertIn('wasteland', rows['05:50'])
+        self.assertIn('Thirty thousand', rows['11:17'])
+        self.assertIn('underworld', rows['12:7'])
+        self.assertNotIn('fill your belly', '\n'.join(rows.values()))
+
+    def test_verse_editions_reject_lost_lines_empty_lines_insertions_and_reordering(self):
+        with edition_copy() as root:
+            path = root / 'nt/logos-demos/01.md'
+            original = path.read_text()
+            lines = original.splitlines()
+            mutations = {
+                'merged line': original.replace(' | ', ' ', 1),
+                'empty line': original.replace(lines[0].split('\t', 1)[1].split(' | ', 1)[0], '', 1),
+                'insertion': original + 'Gilgamesh 01:1a\tAn extra passage.\n',
+                'reordering': '\n'.join([lines[1], lines[0], *lines[2:]]) + '\n',
+            }
+            for change, text in mutations.items():
+                with self.subTest(change=change):
+                    path.write_text(text)
+                    with self.assertRaisesRegex(ValueError, 'Verse line structure|reference rows in order'):
+                        translation.check(root)
+
     def test_full_pdf_and_all_reference_passages_are_accounted_for(self):
         result = translation.check(pdf=True)
         self.assertEqual(result['reference_passages'], 566)
@@ -137,17 +166,22 @@ class TranslationTests(unittest.TestCase):
             subprocess.run(['texlua', str(script)], check=True, capture_output=True, text=True)
 
     def test_actual_tex_hook_preserves_all_numbers_originals_and_comments(self):
+        for name in ('nk-sanders', 'logos-demos'):
+            with self.subTest(translation=name):
+                self.assert_tex_hook_preserves_reference(name)
+
+    def assert_tex_hook_preserves_reference(self, name):
         # An article with boxed synthetic rows exercises the real hook. It inputs
         # no book, front matter, chapter TeX or cuneiform and ships no pages.
         with tempfile.TemporaryDirectory(prefix='gilgamesh-hook-') as directory:
             temp = Path(directory)
             output = temp / 'translation.lua'
-            translation.prepare('nk-sanders', output)
-            rows = translation.read_translation('nk-sanders')
+            translation.prepare(name, output)
+            rows = translation.read_translation(name)
             expected = []
             fixture = [r'\documentclass{article}', r'\usepackage{xcolor}',
                        r'\newcounter{VerseNumber}', r'\let\EnglishFont\normalfont',
-                       r'\long\def\eP#1{#1\par}',
+                       r'\long\def\eP#1{\typeout{ENGLISH-LINE}#1\par}',
                        r'\newcommand{\Chapter}[1]{\def\CurrentChapter{#1}\setcounter{VerseNumber}{0}}',
                        r'\long\def\Verse#1#2#3{\stepcounter{VerseNumber}'
                        r'\typeout{ROW:\CurrentChapter:\theVerseNumber:OT=\detokenize{#1}:COMMENT=\detokenize{#3}}'
@@ -175,7 +209,18 @@ class TranslationTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout[-6000:] + result.stderr)
             actual = re.findall(r'^ROW:.*$', (temp / 'hook.log').read_text(), re.M)
             self.assertEqual(actual, expected)
+            separator = translation.read_json(ROOT / 'nt' / name / 'metadata.json').get('line_separator')
+            expected_lines = sum(len(text.split(separator)) if separator else 1
+                                 for text in rows.values() if text)
+            self.assertEqual((temp / 'hook.log').read_text().count('ENGLISH-LINE'), expected_lines)
             self.assertFalse((temp / 'hook.pdf').exists(), 'The hook fixture must ship no pages')
+
+    def test_logos_make_target_builds_its_own_pdf_then_opens_it_in_a_dry_run(self):
+        result = subprocess.run(['make', '-n', 'logos'], cwd=ROOT, check=True, capture_output=True, text=True)
+        self.assertIn('TRANSLATION=logos-demos', result.stdout)
+        self.assertIn('-output-directory=build/logos-demos', result.stdout)
+        self.assertIn('GilgameshTranslationFile', result.stdout)
+        self.assertIn('xdg-open "build/logos-demos/master.pdf"', result.stdout)
 
     def test_sanders_make_target_only_in_a_dry_run(self):
         result = subprocess.run(['make', '-n', 'sanders'], cwd=ROOT, check=True, capture_output=True, text=True)

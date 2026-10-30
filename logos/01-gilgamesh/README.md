@@ -3,12 +3,19 @@
 Active edition: Andrew George’s second-edition English with retained, traceable cuneiform spans.
 This continues the former `babylon-gilgamesh2` project.
 
-English translations now live in `nt/andrew-george/` and `nt/nk-sanders/`.
+English translations now live in `nt/andrew-george/`, `nt/nk-sanders/` and
+`nt/logos-demos/`. `make logos` builds and opens `build/logos-demos/master.pdf`:
+a complete literary adaptation using George’s passage and line structure,
+with Sandars’s diction and phrasing wherever the underlying meaning agrees.
+All 566 references and 2,492 poetic lines remain, including Tablet XII.
+See [the editorial method and text format](nt/README.md#logos-demos).
+
 `make sanders` builds `build/nk-sanders/master.pdf`; `make sanders-bw` builds
 `build/nk-sanders-bw/master.pdf`. Both select Sandars English at typesetting time,
 retain the reference originals and commentary, and insert lettered passages for
 additional material. The existing chapter TeX still contains George, and the
-default build retains its poetic lines. No book was built for this change.
+default build retains its poetic lines. The Logos Demos selection also prints
+each poetic line separately. No book was built for these changes.
 
 `make translations-check` re-extracts the supplied PDF and verifies complete
 text coverage. `make translations-test` checks conservation, omission handling,
