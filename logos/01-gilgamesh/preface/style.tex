@@ -1,8 +1,6 @@
-% Shared typography for the two authored frames of Gilgamesh.
-% Each English poetry line is a paragraph; indent only its soft-wrapped continuations.
-\renewcommand{\eP}[1]{{\EnglishFont\color{TextColor}%
-  \hangindent=2em\hangafter=1
-  \ifnum\LogosMonochrome=1\textsl{#1}\else\textup{#1}\fi\par}}
+% Match the paragraph layout in We The Nameless's master.tex.
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
 
 % Keep font declarations here: fontspec families must be defined pre-document.
 % Automatic discovery can see FreeSerif.otf without finding its companion faces.
@@ -32,7 +30,7 @@
   \linespread{1.08}\selectfont
   \raggedright\raggedbottom
   \setlength{\parindent}{0pt}%
-  \setlength{\parskip}{0.55\baselineskip plus 0.1\baselineskip minus 0.1\baselineskip}%
+  \setlength{\parskip}{0.5em}%
   \clubpenalty=10000
   \widowpenalty=10000
 }{\par\clearpage}
