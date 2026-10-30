@@ -31,7 +31,7 @@ progress:
 build-pdf: $(BUILD)/master.pdf
 
 sanders:
-	$(MAKE) TRANSLATION=nk-sanders BUILD=build/nk-sanders build-pdf
+	$(MAKE) TRANSLATION=nk-sanders BUILD=build/nk-sanders open
 
 sanders-bw:
 	$(MAKE) TRANSLATION=nk-sanders MONOCHROME=1 BUILD=build/nk-sanders-bw build-pdf
