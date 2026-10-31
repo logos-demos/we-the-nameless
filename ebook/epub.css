@@ -263,3 +263,8 @@ h3.apocryphon-title {
 .alphabet-history-page img { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto; }
 .translation-quote { break-before: page; break-after: page; page-break-before: always; page-break-after: always; margin: 2em 8%; }
 .quote-attribution { text-align: right; }
+
+/* Reserve the shaped text's width without depending on the reader's theme.
+   Descendants must stay hidden even when they specify their own visibility. */
+.phantom { display: inline-block; white-space: pre; }
+.phantom, .phantom * { visibility: hidden !important; }

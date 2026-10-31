@@ -528,6 +528,25 @@ Another verse^[Third note.] [Previous chapter](#book-1)
         self.assertIn(">hildren </span>o", rendered)
         self.assertIn(">h my oh </span>me", rendered)
 
+    def test_source_span_preserves_leading_and_trailing_spaces(self) -> None:
+        rendered = build.tex_to_markdown(r"ic\eR{ tyrant }k")
+        self.assertIn("> tyrant </span>k", rendered)
+        for macro in ("eJ", "eP", "eR", "hR"):
+            with self.subTest(macro=macro):
+                self.assertIn("> word </", build.tex_to_markdown("x\\" + macro + "{ word }y"))
+
+    def test_phantoms_preserve_shaped_content_and_edge_spaces(self) -> None:
+        for macro in ("phantom", "hphantom"):
+            with self.subTest(macro=macro):
+                rendered = build.tex_to_markdown(
+                    "\\" + macro + r"{ Then \textit{the final king} } has a kid.")
+                self.assertEqual(rendered,
+                    '<span class="phantom" aria-hidden="true"> Then '
+                    '<em>the final king</em> </span> has a kid.')
+        stylesheet = (Path(build.HERE) / "epub.css").read_text()
+        self.assertIn(".phantom { display: inline-block; white-space: pre; }", stylesheet)
+        self.assertIn(".phantom, .phantom * { visibility: hidden !important; }", stylesheet)
+
     def test_commentary_indentation_preserves_each_authored_level(self) -> None:
         rendered = build.tex_to_markdown(
             r"\hspace{1em}one \hspace{2em}two \hspace{3em}three"

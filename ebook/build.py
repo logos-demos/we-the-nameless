@@ -1129,10 +1129,10 @@ def tex_to_markdown(text: str, *, compact: bool = False) -> str:
             label = html.escape(SOURCE_NAMES[key])
             if language == "hebrew":
                 rendered = historical_hebrew(rendered, key)
-            # ``str.strip`` above is normally desirable for macro arguments,
-            # but an authored horizontal space immediately before the closing
-            # brace is meaningful when a redactor span censors the middle of a
-            # word or phrase (for example ``\eR{hildren }o``).
+            # Recursive conversion trims arguments; spaces at inline source
+            # boundaries still separate authored words (including redactions).
+            if re.match(r"[ \t]", body) and not rendered.startswith((" ", "\n")):
+                rendered = " " + rendered
             if re.search(r"[ \t]$", body) and not rendered.endswith((" ", "\n")):
                 rendered += " "
             is_block = any(marker in rendered for marker in ("<div ", "<table", "WTNTABLERUN"))
@@ -1205,6 +1205,14 @@ def tex_to_markdown(text: str, *, compact: bool = False) -> str:
             options = [SOURCE_DECORATORS[name]] if name in SOURCE_DECORATORS else []
             options += (optional_value or "").split(",")
             out.append(decorate_source(rendered, options))
+        elif name in {"phantom", "hphantom"}:
+            # Keep the actual shaped text and its formatting, including edge
+            # spaces, rather than estimating a width from character counts.
+            if re.match(r"[ \t]", body):
+                rendered = " " + rendered
+            if re.search(r"[ \t]$", body):
+                rendered += " "
+            out.append(f'<span class="phantom" aria-hidden="true">{rendered}</span>')
         elif name in LANGUAGE_INLINE:
             cls, language, direction = LANGUAGE_INLINE[name]
             out.append(
