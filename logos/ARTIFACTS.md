@@ -1,0 +1,24 @@
+# Built draft editions
+
+> Historical inventory: these files precede the 2026-10-27 text and typography revision. They have not been rebuilt for the current sources. Current verification is recorded in `source-review.json`.
+
+Every edition passed its twelve color/monochrome PDF, EPUB, KDP and Lulu paperback/hardcover targets. File hashes, source/edition identity, print volume counts and page-derived wrap dimensions were checked. EPUB builds ran EPUBCheck; publication builds checked embedded/outlined fonts and PDF structure.
+
+These are complete captured-source draft editions. OCR, inferred passage boundaries, and final publisher-template/visual proofing remain editorial work. Each book README records its exceptions.
+
+| Edition | Paired blocks | Print volumes | KDP paperback pages | Reading PDF | EPUB | Print files |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| [Gilgamesh](babylon-gilgamesh/README.md) | 2,683 | 1 | 344 | [color](babylon-gilgamesh/master.pdf), [B&W](babylon-gilgamesh/master-bw.pdf) | [color](babylon-gilgamesh/ebook/gilgamesh.epub), [B&W](babylon-gilgamesh/ebook/gilgamesh-bw.epub) | [KDP](babylon-gilgamesh/pub/kdp/), [Lulu](babylon-gilgamesh/pub/lulu/) |
+| [Enuma Elish](babylon-enuma-elish/README.md) | 1,098 | 1 | 144 | [color](babylon-enuma-elish/master.pdf), [B&W](babylon-enuma-elish/master-bw.pdf) | [color](babylon-enuma-elish/ebook/enuma-elish.epub), [B&W](babylon-enuma-elish/ebook/enuma-elish-bw.epub) | [KDP](babylon-enuma-elish/pub/kdp/), [Lulu](babylon-enuma-elish/pub/lulu/) |
+| [I Ching](china-i-ching/README.md) | 1,034 | 1 | 230 | [color](china-i-ching/master.pdf), [B&W](china-i-ching/master-bw.pdf) | [color](china-i-ching/ebook/i-ching.epub), [B&W](china-i-ching/ebook/i-ching-bw.epub) | [KDP](china-i-ching/pub/kdp/), [Lulu](china-i-ching/pub/lulu/) |
+| [The Art of War](china-art-of-war/README.md) | 60 | 1 | 40 | [color](china-art-of-war/master.pdf), [B&W](china-art-of-war/master-bw.pdf) | [color](china-art-of-war/ebook/art-of-war.epub), [B&W](china-art-of-war/ebook/art-of-war-bw.epub) | [KDP](china-art-of-war/pub/kdp/), [Lulu](china-art-of-war/pub/lulu/) |
+| [Dream of the Red Chamber](china-dream-of-the-red-chamber/README.md) | 3,964 | 9 | 2,116 | [color](china-dream-of-the-red-chamber/master.pdf), [B&W](china-dream-of-the-red-chamber/master-bw.pdf) | [color](china-dream-of-the-red-chamber/ebook/dream-of-the-red-chamber.epub), [B&W](china-dream-of-the-red-chamber/ebook/dream-of-the-red-chamber-bw.epub) | [KDP](china-dream-of-the-red-chamber/pub/kdp/), [Lulu](china-dream-of-the-red-chamber/pub/lulu/) |
+| [Bhagavad Gita](india-bhagavad-gita/README.md) | 640 | 1 | 114 | [color](india-bhagavad-gita/master.pdf), [B&W](india-bhagavad-gita/master-bw.pdf) | [color](india-bhagavad-gita/ebook/bhagavad-gita.epub), [B&W](india-bhagavad-gita/ebook/bhagavad-gita-bw.epub) | [KDP](india-bhagavad-gita/pub/kdp/), [Lulu](india-bhagavad-gita/pub/lulu/) |
+| [Ramayana](india-ramayana/README.md) | 19,371 | 8 | 3,172 | [color](india-ramayana/master.pdf), [B&W](india-ramayana/master-bw.pdf) | [color](india-ramayana/ebook/ramayana.epub), [B&W](india-ramayana/ebook/ramayana-bw.epub) | [KDP](india-ramayana/pub/kdp/), [Lulu](india-ramayana/pub/lulu/) |
+| [Mahabharata](india-mahabharata/README.md) | 73,659 | 30 | 11,656 | [color](india-mahabharata/master.pdf), [B&W](india-mahabharata/master-bw.pdf) | [color](india-mahabharata/ebook/mahabharata.epub), [B&W](india-mahabharata/ebook/mahabharata-bw.epub) | [KDP](india-mahabharata/pub/kdp/), [Lulu](india-mahabharata/pub/lulu/) |
+| [The Iliad](greece-iliad/README.md) | 3,138 | 3 | 808 | [color](greece-iliad/master.pdf), [B&W](greece-iliad/master-bw.pdf) | [color](greece-iliad/ebook/iliad.epub), [B&W](greece-iliad/ebook/iliad-bw.epub) | [KDP](greece-iliad/pub/kdp/), [Lulu](greece-iliad/pub/lulu/) |
+| [The Odyssey](greece-odyssey/README.md) | 2,432 | 2 | 626 | [color](greece-odyssey/master.pdf), [B&W](greece-odyssey/master-bw.pdf) | [color](greece-odyssey/ebook/odyssey.epub), [B&W](greece-odyssey/ebook/odyssey-bw.epub) | [KDP](greece-odyssey/pub/kdp/), [Lulu](greece-odyssey/pub/lulu/) |
+| [The Aeneid](rome-aeneid/README.md) | 396 | 2 | 406 | [color](rome-aeneid/master.pdf), [B&W](rome-aeneid/master-bw.pdf) | [color](rome-aeneid/ebook/aeneid.epub), [B&W](rome-aeneid/ebook/aeneid-bw.epub) | [KDP](rome-aeneid/pub/kdp/), [Lulu](rome-aeneid/pub/lulu/) |
+| [Beowulf](england-beowulf/README.md) | 168 | 1 | 214 | [color](england-beowulf/master.pdf), [B&W](england-beowulf/master-bw.pdf) | [color](england-beowulf/ebook/beowulf.epub), [B&W](england-beowulf/ebook/beowulf-bw.epub) | [KDP](england-beowulf/pub/kdp/), [Lulu](england-beowulf/pub/lulu/) |
+
+Total: 108,643 paired blocks, 60 print volumes across twelve works, 1,620 generated PDF/EPUB artifacts. Platform files are indexed by the manifests inside each `pub/` directory. Nothing has been uploaded to a store.
