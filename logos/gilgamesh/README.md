@@ -13,19 +13,21 @@ preserved byte for byte when the first verse argument was replaced.
 
 Each verse now has five layers:
 
-1. Cuneiform, gray-coded per sign: preserved, damaged, restored, unreadable.
-2. Sign-level transliteration, each reading directly below its sign.
-3. Normalized Akkadian, centered below the complete word.
-4. English word gloss, with a smaller alternative where supplied.
+1. Normalized Akkadian, centered above the complete word.
+2. Sign-level transliteration, each reading directly above its sign.
+3. Cuneiform, gray-coded per sign: preserved, damaged, restored, unreadable.
+4. English word gloss, with a smaller pale-gray alternative below where supplied.
 5. Andrew George's complete translation of the passage.
 
 Authored commentary follows in red. Word groups wrap together; long passages
 continue across pages with their passage reference repeated. The 7 × 10 inch
 page uses a compact vertical layout with ruled verse headings, no background
-fills or enclosing frames, and restrained red glosses. Cuneiform is set at
-14 pt, readings and glosses at 9 pt, alternatives at 7.5 pt, and George's
-translation and commentary at 10 pt. The reader's key follows the unchanged
-introduction.
+fills or enclosing frames. The evidence rows use black text, with damaged
+signs and readings in lighter gray and restored signs and readings in pale
+gray. Cuneiform is set at 10 pt, sign readings at 7 pt, normalized words and
+glosses at 7.25 pt, and alternatives at 6 pt. George's translation and
+commentary remain at 10 pt, keeping the reading text prominent. The reader's
+key follows the unchanged introduction.
 
 ## Editing
 

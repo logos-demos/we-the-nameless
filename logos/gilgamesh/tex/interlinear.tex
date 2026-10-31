@@ -1,13 +1,13 @@
-% The four aligned word rows precede George's English and authored commentary.
+% Compact word → syllable → sign → gloss stacks precede George and commentary.
 \usepackage{tcolorbox}
 \tcbuselibrary{breakable,skins}
 \usepackage[normalem]{ulem}
-\definecolor{GlossInk}{RGB}{119,49,30}
 \definecolor{MutedInk}{gray}{0.43}
+\definecolor{AlternateInk}{gray}{0.60}
 \definecolor{LostInk}{gray}{0.75}
-\definecolor{Signo}{gray}{0.05}
-\definecolor{Signd}{gray}{0.37}
-\definecolor{Signb}{gray}{0.73}
+\definecolor{Signo}{gray}{0}
+\definecolor{Signd}{gray}{0.52}
+\definecolor{Signb}{gray}{0.78}
 \definecolor{Signx}{gray}{0.58}
 \newfontfamily\GilLatin[
   BoldFont=FreeSerifBold,ItalicFont=FreeSerifItalic,
@@ -23,27 +23,28 @@
 \newlength{\GilSignWidth}
 \newcommand{\GilSign}[4]{%
   \begingroup
-  \sbox{\GilGlyphBox}{{\CuneiformFont\fontsize{14}{18}\selectfont
-    \ifnum#4=1\fontsize{10}{12}\selectfont\fi\color{Sign#3}#1}}%
-  \sbox{\GilReadingBox}{{\GilLatin\fontsize{9}{11}\selectfont
+  \sbox{\GilGlyphBox}{{\CuneiformFont\fontsize{10}{12}\selectfont
+    \ifnum#4=1\fontsize{7}{9}\selectfont\fi\color{Sign#3}#1}}%
+  \sbox{\GilReadingBox}{{\GilLatin\fontsize{7}{8.5}\selectfont\color{Sign#3}
     \ifnum#4=1\textsuperscript{#2}\else#2\fi}}%
   \setlength{\GilSignWidth}{\wd\GilGlyphBox}%
   \ifdim\wd\GilReadingBox>\GilSignWidth\setlength{\GilSignWidth}{\wd\GilReadingBox}\fi
   \vbox{\offinterlineskip
-    \hbox to\GilSignWidth{\hfil\raisebox{0pt}[18pt][2pt]{\usebox{\GilGlyphBox}}\hfil}%
-    \kern1pt
-    \hbox to\GilSignWidth{\hfil\raisebox{0pt}[9pt][2pt]{\usebox{\GilReadingBox}}\hfil}}%
+    \hbox to\GilSignWidth{\hfil\raisebox{0pt}[8pt][1.5pt]{\usebox{\GilReadingBox}}\hfil}%
+    \kern0.5pt
+    \hbox to\GilSignWidth{\hfil\raisebox{0pt}[12pt][1.5pt]{\usebox{\GilGlyphBox}}\hfil}}%
   \endgroup}
 \newcommand{\GilJoin}{%
   \vbox{\offinterlineskip
-    \hbox{\rule{0pt}{20pt}\kern1.1pt}%
-    \kern1pt\hbox{\GilLatin\fontsize{9}{11}\selectfont
-      \raisebox{0pt}[9pt][2pt]{\color{MutedInk}\kern0.8pt-\kern0.8pt}}}}
+    \hbox{\GilLatin\fontsize{7}{8.5}\selectfont
+      \raisebox{0pt}[8pt][1.5pt]{\color{black}\kern0.5pt-\kern0.5pt}}%
+    \kern0.5pt\hbox{\rule[-1.5pt]{0pt}{13.5pt}\kern0.8pt}}}
 \newcommand{\GilLost}[1]{%
   \vbox{\offinterlineskip
-    \hbox to17pt{\hfil\raisebox{0pt}[18pt][2pt]{\color{LostInk}\rule{10pt}{12pt}}\hfil}%
-    \kern1pt\hbox to17pt{\hfil\GilLatin\fontsize{9}{11}\selectfont
-      \raisebox{0pt}[9pt][2pt]{\itshape\color{MutedInk}#1}\hfil}}}
+    \hbox to13pt{\hfil\GilLatin\fontsize{7}{8.5}\selectfont
+      \raisebox{0pt}[8pt][1.5pt]{\itshape\color{LostInk}#1}\hfil}%
+    \kern0.5pt
+    \hbox to13pt{\hfil\raisebox{0pt}[12pt][1.5pt]{\color{LostInk}\rule{7pt}{8.5pt}}\hfil}}}
 
 \newsavebox{\GilSignsBox}
 \newsavebox{\GilNormalizedBox}
@@ -53,47 +54,46 @@
 \newcommand{\GilWord}[4]{%
   \begingroup
   \sbox{\GilSignsBox}{#1}%
-  \sbox{\GilNormalizedBox}{{\GilLatin\fontsize{9}{11}\selectfont\itshape#2}}%
-  \sbox{\GilGlossBox}{{\GilLatin\fontsize{9}{10.5}\selectfont\bfseries#3}}%
-  \sbox{\GilAlternateBox}{{\GilLatin\fontsize{7.5}{9}\selectfont#4}}%
+  \sbox{\GilNormalizedBox}{{\GilLatin\fontsize{7.25}{9}\selectfont\itshape#2}}%
+  \sbox{\GilGlossBox}{{\GilLatin\fontsize{7.25}{8.5}\selectfont\bfseries#3}}%
+  \sbox{\GilAlternateBox}{{\GilLatin\fontsize{6}{7}\selectfont#4}}%
   \setlength{\GilWordWidth}{\wd\GilSignsBox}%
   \ifdim\wd\GilNormalizedBox>\GilWordWidth\setlength{\GilWordWidth}{\wd\GilNormalizedBox}\fi
   % A long gloss wraps inside its word; it must not widen every sign column.
-  \ifdim\GilWordWidth<55pt
-    \ifdim\wd\GilGlossBox>55pt
-      \setlength{\GilWordWidth}{55pt}%
+  \ifdim\GilWordWidth<44pt
+    \ifdim\wd\GilGlossBox>44pt
+      \setlength{\GilWordWidth}{44pt}%
     \else\ifdim\wd\GilGlossBox>\GilWordWidth
       \setlength{\GilWordWidth}{\wd\GilGlossBox}%
     \fi\fi
   \fi
-  \ifdim\GilWordWidth<55pt
-    \ifdim\wd\GilAlternateBox>55pt
-      \setlength{\GilWordWidth}{55pt}%
+  \ifdim\GilWordWidth<44pt
+    \ifdim\wd\GilAlternateBox>44pt
+      \setlength{\GilWordWidth}{44pt}%
     \else\ifdim\wd\GilAlternateBox>\GilWordWidth
       \setlength{\GilWordWidth}{\wd\GilAlternateBox}%
     \fi\fi
   \fi
   \ifdim\GilWordWidth>\linewidth\setlength{\GilWordWidth}{\linewidth}\fi
   \begin{minipage}[t]{\GilWordWidth}
-    \centering\parindent=0pt\parskip=0pt\GilLatin
+    \centering\parindent=0pt\parskip=0pt\GilLatin\color{black}
     \hyphenpenalty=10000\emergencystretch=1em
+    {\fontsize{7.25}{9}\selectfont\itshape\strut#2\par}%
     \adjustbox{max width=\linewidth}{\usebox{\GilSignsBox}}\par
-    {\fontsize{9}{11}\selectfont\itshape\strut#2\par}%
-    \vspace{0.5pt}%
-    {\fontsize{9}{10.5}\selectfont\bfseries\color{GlossInk}\strut#3\par}%
+    {\fontsize{7.25}{8.5}\selectfont\bfseries\strut#3\par}%
     \if\relax\detokenize{#4}\relax\else
-      {\fontsize{7.5}{9}\selectfont\color{MutedInk}\strut#4\par}%
+      {\fontsize{6}{7}\selectfont\color{AlternateInk}\strut#4\par}%
     \fi
   \end{minipage}%
   \endgroup}
-\newcommand{\GilWordSpace}{\hspace{6pt plus 1pt minus 1pt}\allowbreak}
+\newcommand{\GilWordSpace}{\hspace{4pt plus 1pt minus 0.5pt}\allowbreak}
 \newcommand{\GilLine}[2]{%
-  \par\addvspace{4pt}%
+  \par\addvspace{3pt}%
   \begingroup\leftskip=13pt\rightskip=0pt plus1fil
   \parfillskip=0pt plus1fil\parskip=0pt
-  \lineskip=4pt\lineskiplimit=1000pt
-  \noindent\llap{\GilLatin\fontsize{7}{9}\selectfont\itshape
-    \color{GlossInk}#1\hspace{4pt}}#2\par\endgroup}
+  \lineskip=3pt\lineskiplimit=1000pt
+  \noindent\llap{\GilLatin\fontsize{6}{7.5}\selectfont\itshape
+    \color{black}#1\hspace{4pt}}#2\par\endgroup}
 \newcommand{\GilSourceNote}[1]{%
   \par\smallskip{\GilLatin\fontsize{7.5}{9.5}\selectfont\itshape\color{MutedInk}#1\par}}
 
@@ -119,7 +119,7 @@
 \renewcommand{\Verse}[3]{%
   \stepcounter{VerseNumber}%
   \directlua{gilgamesh.heading('\luaescapestring{#1}')}%
-  \par\Needspace{105pt}%
+  \par\Needspace{85pt}%
   \hypertarget{verse.#1}{}%
   \begin{GilPassage}
     \directlua{gilgamesh.render('\luaescapestring{#1}')}%
