@@ -1,9 +1,7 @@
-% Compact word → syllable → sign → gloss stacks precede George and commentary.
+% Compact syllable → sign → gloss stacks precede George and commentary.
 \usepackage{tcolorbox}
 \tcbuselibrary{breakable,skins}
-\usepackage[normalem]{ulem}
 \definecolor{MutedInk}{gray}{0.43}
-\definecolor{AlternateInk}{gray}{0.60}
 \definecolor{LostInk}{gray}{0.75}
 \definecolor{Signo}{gray}{0}
 \definecolor{Signd}{gray}{0.52}
@@ -17,7 +15,6 @@
 \ifdefined\GilgameshDataFile\else\def\GilgameshDataFile{build/verses.lua}\fi
 \directlua{gilgamesh.load('\luaescapestring{\GilgameshDataFile}')}
 
-\newcommand{\GilRestored}[1]{\dashuline{#1}}
 \newsavebox{\GilGlyphBox}
 \newsavebox{\GilReadingBox}
 \newlength{\GilSignWidth}
@@ -47,18 +44,13 @@
     \hbox to13pt{\hfil\raisebox{0pt}[12pt][1.5pt]{\color{LostInk}\rule{7pt}{8.5pt}}\hfil}}}
 
 \newsavebox{\GilSignsBox}
-\newsavebox{\GilNormalizedBox}
 \newsavebox{\GilGlossBox}
-\newsavebox{\GilAlternateBox}
 \newlength{\GilWordWidth}
-\newcommand{\GilWord}[4]{%
+\newcommand{\GilWord}[3]{%
   \begingroup
   \sbox{\GilSignsBox}{#1}%
-  \sbox{\GilNormalizedBox}{{\GilLatin\fontsize{7.25}{9}\selectfont\itshape#2}}%
-  \sbox{\GilGlossBox}{{\GilLatin\fontsize{7.25}{8.5}\selectfont\bfseries#3}}%
-  \sbox{\GilAlternateBox}{{\GilLatin\fontsize{6}{7}\selectfont#4}}%
+  \sbox{\GilGlossBox}{{\GilLatin\fontsize{7.25}{8.5}\selectfont\mdseries\upshape#2}}%
   \setlength{\GilWordWidth}{\wd\GilSignsBox}%
-  \ifdim\wd\GilNormalizedBox>\GilWordWidth\setlength{\GilWordWidth}{\wd\GilNormalizedBox}\fi
   % A long gloss wraps inside its word; it must not widen every sign column.
   \ifdim\GilWordWidth<44pt
     \ifdim\wd\GilGlossBox>44pt
@@ -67,29 +59,19 @@
       \setlength{\GilWordWidth}{\wd\GilGlossBox}%
     \fi\fi
   \fi
-  \ifdim\GilWordWidth<44pt
-    \ifdim\wd\GilAlternateBox>44pt
-      \setlength{\GilWordWidth}{44pt}%
-    \else\ifdim\wd\GilAlternateBox>\GilWordWidth
-      \setlength{\GilWordWidth}{\wd\GilAlternateBox}%
-    \fi\fi
-  \fi
   \ifdim\GilWordWidth>\linewidth\setlength{\GilWordWidth}{\linewidth}\fi
   \begin{minipage}[t]{\GilWordWidth}
-    \centering\parindent=0pt\parskip=0pt\GilLatin\color{black}
+    \centering\parindent=0pt\parskip=0pt\GilLatin\mdseries\upshape\color{black}
     \hyphenpenalty=10000\emergencystretch=1em
-    {\fontsize{7.25}{9}\selectfont\itshape\strut#2\par}%
     \adjustbox{max width=\linewidth}{\usebox{\GilSignsBox}}\par
-    {\fontsize{7.25}{8.5}\selectfont\bfseries\strut#3\par}%
-    \if\relax\detokenize{#4}\relax\else
-      {\fontsize{6}{7}\selectfont\color{AlternateInk}\strut#4\par}%
-    \fi
+    {\fontsize{7.25}{8.5}\selectfont\color{#3}\strut#2\par}%
   \end{minipage}%
   \endgroup}
-\newcommand{\GilWordSpace}{\hspace{4pt plus 1pt minus 0.5pt}\allowbreak}
+% Higher-order stretch fills even the last row; a lone word stays at the left.
+\newcommand{\GilWordSpace}{\hspace{4pt plus 1fill minus 0.5pt}\allowbreak}
 \newcommand{\GilLine}[2]{%
   \par\addvspace{3pt}%
-  \begingroup\leftskip=13pt\rightskip=0pt plus1fil
+  \begingroup\leftskip=0pt\rightskip=0pt
   \parfillskip=0pt plus1fil\parskip=0pt
   \lineskip=3pt\lineskiplimit=1000pt
   \noindent\llap{\GilLatin\fontsize{6}{7.5}\selectfont\itshape
@@ -106,6 +88,7 @@
 % The empty skin paints no background or frame, including on continuation pages.
 % Keep the breakable container so long passages retain their identifying header.
 \newtcolorbox{GilPassage}{blanker,breakable,
+  width=\linewidth,
   before skip=6pt,after skip=4pt,pad at break*=4pt,shrink break goal=4pt,
   title={\GilVerseHeading{}},
   title after break={\GilVerseHeading{\enspace\textit{continued}}},

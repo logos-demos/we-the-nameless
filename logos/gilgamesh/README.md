@@ -11,23 +11,26 @@ The dog-joke introduction and afterword retain their authored text and framing.
 All 566 George translations and all 37 existing commentary blocks were
 preserved byte for byte when the first verse argument was replaced.
 
-Each verse now has five layers:
+Each verse now has four layers:
 
-1. Normalized Akkadian, centered above the complete word.
-2. Sign-level transliteration, each reading directly above its sign.
-3. Cuneiform, gray-coded per sign: preserved, damaged, restored, unreadable.
-4. English word gloss, with a smaller pale-gray alternative below where supplied.
-5. Andrew George's complete translation of the passage.
+1. Sign-level transliteration, each reading directly above its sign.
+2. Cuneiform, gray-coded per sign: preserved, damaged, restored, unreadable.
+3. English word gloss in regular type, colored by its signs' most common shade.
+4. Andrew George's complete translation of the passage.
 
 Authored commentary follows in red. Word groups wrap together; long passages
 continue across pages with their passage reference repeated. The 7 × 10 inch
 page uses a compact vertical layout with ruled verse headings, no background
-fills or enclosing frames. The evidence rows use black text, with damaged
-signs and readings in lighter gray and restored signs and readings in pale
-gray. Cuneiform is set at 10 pt, sign readings at 7 pt, normalized words and
-glosses at 7.25 pt, and alternatives at 6 pt. George's translation and
-commentary remain at 10 pt, keeping the reading text prominent. The reader's
-key follows the unchanged introduction.
+fills or enclosing frames. Word groups spread across the full text width,
+with source line numbers in the margin. The evidence rows use black text,
+with damaged signs and readings in lighter gray and restored signs and
+readings in pale gray. Each English gloss inherits the most frequent shade
+actually printed among its signs; ties use the lighter shade, and absent
+spellings produce pale glosses. Cuneiform is set at 10 pt, sign readings at
+7 pt, and glosses at 7.25 pt. Normalized Akkadian words and alternative
+English glosses are retained in the data but omitted from the layout.
+George's translation and commentary remain at 10 pt, keeping the reading
+text prominent. The reader's key follows the unchanged introduction.
 
 ## Editing
 
@@ -67,8 +70,8 @@ A `wc.cun` spelling is preferred; otherwise the first recorded `spell` variant
 is used. Its `o/d/b/x` status survives sign by sign. A spelling not supplied by
 the data is shown as **lost**, never guessed from normalized Akkadian. Gaps
 and unreadable words remain visible. Determinatives are raised and retained,
-not pronounced as extra syllables. Editorial brackets spanning words are
-balanced within each word so wrapping does not hide their scope.
+not pronounced as extra syllables. Normalized readings and their editorial
+brackets remain available in the source data.
 
 ## Limits of the inherited concordance
 

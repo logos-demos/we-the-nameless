@@ -10,6 +10,7 @@
 !*.txt.gz
 !*.md.gz
 !/bin/shared/contents.lua
+!/gilgamesh/tex/interlinear.lua
 
 /*/src/*
 !/*/src/.gitkeep

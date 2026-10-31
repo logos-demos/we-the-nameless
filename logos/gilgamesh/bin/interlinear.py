@@ -180,7 +180,7 @@ def check_pdf(build):
     labels = [int(n) for n in re.findall(r'GEORGE TRANSLATION (\d+) OF 566', log)]
     if len(labels) != 566 or labels != list(range(1, 567)):
         raise ValueError('PDF does not contain all 566 George translations')
-    if 'ša' not in text or 'nagba' not in text or not any(0x12000 <= ord(c) <= 0x1254F for c in text):
+    if 'ša' not in text or not re.search(r'nag\s*-\s*ba', text) or not any(0x12000 <= ord(c) <= 0x1254F for c in text):
         raise ValueError('PDF does not preserve selectable Akkadian and cuneiform')
     print('PDF checked: all 566 translations; selectable scripts; no missing glyphs, overflow, or unsettled references.')
 
