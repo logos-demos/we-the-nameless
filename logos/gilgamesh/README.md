@@ -43,20 +43,21 @@ Edit `tex/01-gilgamesh/01.tex` through `12.tex`. The interface is:
 \Verse
 {01:1}
 {
-    \eP{He who saw the Deep, the country’s foundation,}
+    \eP{He who saw the Deep, the country’s foundation, [who knew the proper ways,] was wise in all matters!}
 
-    \eP{[who knew the proper ways,] was wise in all matters!}
+    \eP{[Gilgamesh, who] saw the Deep, the country’s foundation, [who] knew the [proper ways, was] wise in all matters!}
 
-    % Remaining Andrew George poetic lines…
+    % Remaining Andrew George sentences…
 }
 {
     Your commentary. Ordinary paragraphs and footnotes work here.
 }
 ```
 
-Keep one complete poetic line in each `\eP{…}`, with a blank line between
-them. Continuations introduced by the source page width are joined; long
-poetic lines wrap automatically to the available width.
+Keep each complete sentence on one source line in `\eP{…}`, with a blank
+line between sentences. Join poetic lines within a sentence; long sentences
+wrap automatically to the available width. Dots marking lost text are not
+sentence endings.
 
 `01:1` is the stable **tablet:commentary-passage** key, not an ancient line
 number. The verse heading also prints the Standard Babylonian source lines. Preserve
