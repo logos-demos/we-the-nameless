@@ -19,10 +19,13 @@ Each verse now has five layers:
 4. English word gloss, with a smaller alternative where supplied.
 5. Andrew George's complete translation of the passage.
 
-Authored commentary follows in red. Word groups wrap together; long cards
+Authored commentary follows in red. Word groups wrap together; long passages
 continue across pages with their passage reference repeated. The 7 × 10 inch
-page, warm paper tint, thin frame and restrained red glosses are intended for
-extended reading. The reader's key follows the unchanged introduction.
+page uses a compact vertical layout with ruled verse headings, no background
+fills or enclosing frames, and restrained red glosses. Cuneiform is set at
+14 pt, readings and glosses at 9 pt, alternatives at 7.5 pt, and George's
+translation and commentary at 10 pt. The reader's key follows the unchanged
+introduction.
 
 ## Editing
 
@@ -41,7 +44,7 @@ Edit `tex/01-gilgamesh/01.tex` through `12.tex`. The interface is:
 ```
 
 `01:1` is the stable **tablet:commentary-passage** key, not an ancient line
-number. The card also prints the Standard Babylonian source lines. Preserve
+number. The verse heading also prints the Standard Babylonian source lines. Preserve
 these keys when editing commentary. There is no translation-selection hook
 in this edition: George is the English actually printed in the second argument.
 The copied Sanders resources remain available for later editorial work.

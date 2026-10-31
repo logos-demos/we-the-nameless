@@ -2,8 +2,6 @@
 \usepackage{tcolorbox}
 \tcbuselibrary{breakable,skins}
 \usepackage[normalem]{ulem}
-\definecolor{CardPaper}{RGB}{251,249,244}
-\definecolor{CardEdge}{RGB}{194,182,163}
 \definecolor{GlossInk}{RGB}{119,49,30}
 \definecolor{MutedInk}{gray}{0.43}
 \definecolor{LostInk}{gray}{0.75}
@@ -25,27 +23,27 @@
 \newlength{\GilSignWidth}
 \newcommand{\GilSign}[4]{%
   \begingroup
-  \sbox{\GilGlyphBox}{{\CuneiformFont\fontsize{17}{22}\selectfont
-    \ifnum#4=1\fontsize{12}{15}\selectfont\fi\color{Sign#3}#1}}%
-  \sbox{\GilReadingBox}{{\GilLatin\fontsize{11}{14}\selectfont
+  \sbox{\GilGlyphBox}{{\CuneiformFont\fontsize{14}{18}\selectfont
+    \ifnum#4=1\fontsize{10}{12}\selectfont\fi\color{Sign#3}#1}}%
+  \sbox{\GilReadingBox}{{\GilLatin\fontsize{9}{11}\selectfont
     \ifnum#4=1\textsuperscript{#2}\else#2\fi}}%
   \setlength{\GilSignWidth}{\wd\GilGlyphBox}%
   \ifdim\wd\GilReadingBox>\GilSignWidth\setlength{\GilSignWidth}{\wd\GilReadingBox}\fi
   \vbox{\offinterlineskip
-    \hbox to\GilSignWidth{\hfil\raisebox{0pt}[22pt][3pt]{\usebox{\GilGlyphBox}}\hfil}%
+    \hbox to\GilSignWidth{\hfil\raisebox{0pt}[18pt][2pt]{\usebox{\GilGlyphBox}}\hfil}%
     \kern1pt
-    \hbox to\GilSignWidth{\hfil\raisebox{0pt}[11pt][3pt]{\usebox{\GilReadingBox}}\hfil}}%
+    \hbox to\GilSignWidth{\hfil\raisebox{0pt}[9pt][2pt]{\usebox{\GilReadingBox}}\hfil}}%
   \endgroup}
 \newcommand{\GilJoin}{%
   \vbox{\offinterlineskip
-    \hbox{\rule{0pt}{25pt}\kern1.4pt}%
-    \kern1pt\hbox{\GilLatin\fontsize{11}{14}\selectfont
-      \raisebox{0pt}[11pt][3pt]{\color{MutedInk}\kern1pt-\kern1pt}}}}
+    \hbox{\rule{0pt}{20pt}\kern1.1pt}%
+    \kern1pt\hbox{\GilLatin\fontsize{9}{11}\selectfont
+      \raisebox{0pt}[9pt][2pt]{\color{MutedInk}\kern0.8pt-\kern0.8pt}}}}
 \newcommand{\GilLost}[1]{%
   \vbox{\offinterlineskip
-    \hbox to20pt{\hfil\raisebox{0pt}[22pt][3pt]{\color{LostInk}\rule{12pt}{15pt}}\hfil}%
-    \kern1pt\hbox to20pt{\hfil\GilLatin\fontsize{11}{14}\selectfont
-      \raisebox{0pt}[11pt][3pt]{\itshape\color{MutedInk}#1}\hfil}}}
+    \hbox to17pt{\hfil\raisebox{0pt}[18pt][2pt]{\color{LostInk}\rule{10pt}{12pt}}\hfil}%
+    \kern1pt\hbox to17pt{\hfil\GilLatin\fontsize{9}{11}\selectfont
+      \raisebox{0pt}[9pt][2pt]{\itshape\color{MutedInk}#1}\hfil}}}
 
 \newsavebox{\GilSignsBox}
 \newsavebox{\GilNormalizedBox}
@@ -55,22 +53,22 @@
 \newcommand{\GilWord}[4]{%
   \begingroup
   \sbox{\GilSignsBox}{#1}%
-  \sbox{\GilNormalizedBox}{{\GilLatin\fontsize{10.5}{13}\selectfont\itshape#2}}%
-  \sbox{\GilGlossBox}{{\GilLatin\fontsize{10.5}{12}\selectfont\bfseries#3}}%
-  \sbox{\GilAlternateBox}{{\GilLatin\fontsize{8.5}{10.5}\selectfont#4}}%
+  \sbox{\GilNormalizedBox}{{\GilLatin\fontsize{9}{11}\selectfont\itshape#2}}%
+  \sbox{\GilGlossBox}{{\GilLatin\fontsize{9}{10.5}\selectfont\bfseries#3}}%
+  \sbox{\GilAlternateBox}{{\GilLatin\fontsize{7.5}{9}\selectfont#4}}%
   \setlength{\GilWordWidth}{\wd\GilSignsBox}%
   \ifdim\wd\GilNormalizedBox>\GilWordWidth\setlength{\GilWordWidth}{\wd\GilNormalizedBox}\fi
   % A long gloss wraps inside its word; it must not widen every sign column.
-  \ifdim\GilWordWidth<65pt
-    \ifdim\wd\GilGlossBox>65pt
-      \setlength{\GilWordWidth}{65pt}%
+  \ifdim\GilWordWidth<55pt
+    \ifdim\wd\GilGlossBox>55pt
+      \setlength{\GilWordWidth}{55pt}%
     \else\ifdim\wd\GilGlossBox>\GilWordWidth
       \setlength{\GilWordWidth}{\wd\GilGlossBox}%
     \fi\fi
   \fi
-  \ifdim\GilWordWidth<65pt
-    \ifdim\wd\GilAlternateBox>65pt
-      \setlength{\GilWordWidth}{65pt}%
+  \ifdim\GilWordWidth<55pt
+    \ifdim\wd\GilAlternateBox>55pt
+      \setlength{\GilWordWidth}{55pt}%
     \else\ifdim\wd\GilAlternateBox>\GilWordWidth
       \setlength{\GilWordWidth}{\wd\GilAlternateBox}%
     \fi\fi
@@ -80,55 +78,58 @@
     \centering\parindent=0pt\parskip=0pt\GilLatin
     \hyphenpenalty=10000\emergencystretch=1em
     \adjustbox{max width=\linewidth}{\usebox{\GilSignsBox}}\par
-    {\fontsize{10.5}{13}\selectfont\itshape\strut#2\par}%
-    \vspace{1.5pt}%
-    {\fontsize{10.5}{12}\selectfont\bfseries\color{GlossInk}\strut#3\par}%
+    {\fontsize{9}{11}\selectfont\itshape\strut#2\par}%
+    \vspace{0.5pt}%
+    {\fontsize{9}{10.5}\selectfont\bfseries\color{GlossInk}\strut#3\par}%
     \if\relax\detokenize{#4}\relax\else
-      {\fontsize{8.5}{10.5}\selectfont\color{MutedInk}\strut#4\par}%
+      {\fontsize{7.5}{9}\selectfont\color{MutedInk}\strut#4\par}%
     \fi
   \end{minipage}%
   \endgroup}
-\newcommand{\GilWordSpace}{\hspace{8pt plus 1pt minus 1pt}\allowbreak}
+\newcommand{\GilWordSpace}{\hspace{6pt plus 1pt minus 1pt}\allowbreak}
 \newcommand{\GilLine}[2]{%
-  \par\addvspace{7pt}%
-  \begingroup\leftskip=17pt\rightskip=0pt plus1fil
+  \par\addvspace{4pt}%
+  \begingroup\leftskip=13pt\rightskip=0pt plus1fil
   \parfillskip=0pt plus1fil\parskip=0pt
-  \lineskip=7pt\lineskiplimit=1000pt
-  \noindent\llap{\GilLatin\fontsize{8}{10}\selectfont\itshape
-    \color{GlossInk}#1\hspace{6pt}}#2\par\endgroup}
+  \lineskip=4pt\lineskiplimit=1000pt
+  \noindent\llap{\GilLatin\fontsize{7}{9}\selectfont\itshape
+    \color{GlossInk}#1\hspace{4pt}}#2\par\endgroup}
 \newcommand{\GilSourceNote}[1]{%
-  \par\smallskip{\GilLatin\fontsize{8.5}{11}\selectfont\itshape\color{MutedInk}#1\par}}
+  \par\smallskip{\GilLatin\fontsize{7.5}{9.5}\selectfont\itshape\color{MutedInk}#1\par}}
 
-\newtcolorbox{GilCard}{enhanced,breakable,
-  colback=CardPaper,colframe=CardEdge,boxrule=0.35pt,arc=1.3mm,
-  left=9pt,right=9pt,top=5pt,bottom=9pt,boxsep=0pt,
-  before skip=12pt,after skip=10pt,pad at break*=8pt,shrink break goal=4pt,
-  title={\GilLatin\fontsize{9}{11}\selectfont
+\newcommand{\GilVerseHeading}[1]{%
+  {\color{RuleColor}\hrule height0.3pt}\nobreak\vspace{3pt}%
+  {\GilLatin\fontsize{8.5}{10}\selectfont\noindent
     \hyperlink{chapter.\CurrentChapter}{\textsc{Gilgamesh \CurrentChapter:\theVerseNumber}}%
-    \hfill\GilReference},
-  title after break={\GilLatin\fontsize{9}{11}\selectfont
-    \textsc{Gilgamesh \CurrentChapter:\theVerseNumber}\hfill\itshape continued},
-  colbacktitle=CardPaper,coltitle=black,fonttitle=\normalfont,
-  titlerule=0.3pt,toptitle=7pt,bottomtitle=7pt,
-  extras middle and last={top=7pt}}
+    \hfill\GilReference#1\par}%
+  \nobreak\vspace{3pt}{\color{RuleColor}\hrule height0.3pt}}
+% The empty skin paints no background or frame, including on continuation pages.
+% Keep the breakable container so long passages retain their identifying header.
+\newtcolorbox{GilPassage}{blanker,breakable,
+  before skip=6pt,after skip=4pt,pad at break*=4pt,shrink break goal=4pt,
+  title={\GilVerseHeading{}},
+  title after break={\GilVerseHeading{\enspace\textit{continued}}},
+  coltitle=TextColor,fonttitle=\normalfont,
+  toptitle=0pt,bottomtitle=3pt,
+  before upper={\parskip=0pt}}
 
-\renewcommand{\eP}[1]{{\GilLatin\fontsize{11.5}{15}\selectfont
+\renewcommand{\eP}[1]{{\GilLatin\fontsize{10}{12.5}\selectfont
   \hangindent=1.5em\hangafter=1\rightskip=0pt plus1fil
   \parfillskip=0pt plus1fil\parskip=0pt\strut#1\par}}
 \renewcommand{\Verse}[3]{%
   \stepcounter{VerseNumber}%
   \directlua{gilgamesh.heading('\luaescapestring{#1}')}%
-  \par\Needspace{150pt}%
+  \par\Needspace{105pt}%
   \hypertarget{verse.#1}{}%
-  \begin{GilCard}
+  \begin{GilPassage}
     \directlua{gilgamesh.render('\luaescapestring{#1}')}%
-    \par\addvspace{12pt}\Needspace{42pt}%
-    {\color{CardEdge}\hrule height0.3pt}\nobreak\vspace{6pt}%
-    {\GilLatin\fontsize{7.8}{10}\selectfont\color{MutedInk}\textsc{Andrew George}\par}\nobreak
-    \vspace{3pt}#2%
-  \end{GilCard}%
+    \par\addvspace{6pt}\Needspace{32pt}%
+    {\color{RuleColor}\hrule height0.2pt}\nobreak\vspace{3pt}%
+    {\GilLatin\fontsize{7}{9}\selectfont\color{MutedInk}\textsc{Andrew George}\par}\nobreak
+    \vspace{2pt}#2%
+  \end{GilPassage}%
   \GilCommentary{#3}%
-  \par\addvspace{6pt}}
+  \par\addvspace{4pt}}
 \let\Sentence\Verse
 
 \ExplSyntaxOn
@@ -137,9 +138,9 @@
   \tl_remove_all:Nn \l_tmpa_tl {\par}
   \tl_if_blank:VF \l_tmpa_tl {
     \par\Needspace{4\baselineskip}
-    {\GilLatin\fontsize{8}{10}\selectfont\color{CommentaryInk}\textsc{Commentary}\par}\nobreak
-    \begingroup\GilLatin\fontsize{11}{14}\selectfont
-    \setlength{\parskip}{0.5em}\color{CommentaryInk}#1\par\endgroup
+    {\GilLatin\fontsize{7}{9}\selectfont\color{CommentaryInk}\textsc{Commentary}\par}\nobreak
+    \begingroup\GilLatin\fontsize{10}{12.5}\selectfont
+    \setlength{\parskip}{0.4em}\color{CommentaryInk}#1\par\endgroup
   }
 }
 \ExplSyntaxOff
