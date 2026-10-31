@@ -1,6 +1,4 @@
-% Compact syllable → sign → gloss stacks precede George and commentary.
-\usepackage{tcolorbox}
-\tcbuselibrary{breakable,skins}
+% English and compact syllable → sign → gloss stacks share a horizontal verse.
 \definecolor{MutedInk}{gray}{0.43}
 \definecolor{LostInk}{gray}{0.75}
 \definecolor{Signo}{gray}{0}
@@ -83,36 +81,61 @@
 
 \newcommand{\GilVerseHeading}[1]{%
   {\color{RuleColor}\hrule height0.3pt}\nobreak\vspace{3pt}%
-  {\GilLatin\fontsize{8.5}{10}\selectfont\noindent
+  {\GilLatin\fontsize{11}{13}\selectfont\noindent
     \hyperlink{chapter.\CurrentChapter}{\textsc{Gilgamesh \CurrentChapter:\theVerseNumber}}%
-    \hfill\GilReference#1\par}%
-  \nobreak\vspace{3pt}{\color{RuleColor}\hrule height0.3pt}}
-% The empty skin paints no background or frame, including on continuation pages.
-% Keep the breakable container so long passages retain their identifying header.
-\newtcolorbox{GilPassage}{blanker,breakable,
-  width=\linewidth,
-  before skip=6pt,after skip=4pt,pad at break*=4pt,shrink break goal=4pt,
-  title={\GilVerseHeading{}},
-  title after break={\GilVerseHeading{\enspace\textit{continued}}},
-  coltitle=TextColor,fonttitle=\normalfont,
-  toptitle=0pt,bottomtitle=3pt,
-  before upper={\parskip=0pt}}
+    \hfill{\fontsize{8.5}{10}\selectfont\GilReference#1}\par}%
+  \nobreak\vspace{3pt}{\color{RuleColor}\hrule height0.3pt}%
+  \nobreak\vspace{5pt}}
+\newcommand{\GilColumnHeading}[1]{%
+  {\GilLatin\fontsize{7}{9}\selectfont\color{MutedInk}\strut\textsc{#1}\par}%
+  \nobreak\vspace{3pt}}
 
-\renewcommand{\eP}[1]{{\GilLatin\fontsize{10}{12.5}\selectfont
+% Use the shared horizontal geometry and boxes, but consume each prepared
+% column once: rendering the Lua evidence again would duplicate its log count.
+% Split only between English lines or complete annotated rows, never signs.
+\newcommand{\GilVerseColumns}{%
+  \LogosSliceHeight=\dimexpr\pagegoal-\pagetotal-2\baselineskip\relax
+  \ifdim\LogosSliceHeight>0.8\textheight\LogosSliceHeight=0.8\textheight\fi
+  % Include the last row's gloss depth in the space available on this page.
+  \splittopskip=0pt\splitmaxdepth=0pt\vbadness=10000
+  \setbox\LogosEnglishPart=\vsplit\LogosEnglishBox to\LogosSliceHeight
+  \setbox\LogosOriginalPart=\vsplit\LogosOriginalBox to\LogosSliceHeight
+  % Repack to natural height so a short verse does not stretch to fill the page.
+  \setbox\LogosEnglishPart=\vbox{\unvbox\LogosEnglishPart}%
+  \setbox\LogosOriginalPart=\vbox{\unvbox\LogosOriginalPart}%
+  \noindent\hbox to\linewidth{%
+    \hbox to\VerseColWidth{\vtop{\vskip0pt\unvbox\LogosEnglishPart}\hss}%
+    \hspace{\VerseGap}{\color{RuleColor}\vrule width\VerseRuleWidth}%
+    \hspace{\VerseGap}%
+    \hbox to\VerseColWidth{\vtop{\vskip0pt\unvbox\LogosOriginalPart}\hss}}\par
+  \ifdim\dimexpr\ht\LogosEnglishBox+\dp\LogosEnglishBox+\ht\LogosOriginalBox+\dp\LogosOriginalBox\relax>0pt
+    \newpage
+    \GilVerseHeading{\enspace\textit{continued}}%
+    \GilVerseColumns
+  \fi}
+
+\renewcommand{\eP}[1]{{\GilLatin\fontsize{12}{15}\selectfont\color{TextColor}
   \hangindent=1.5em\hangafter=1\rightskip=0pt plus1fil
-  \parfillskip=0pt plus1fil\parskip=0pt\strut#1\par}}
+  \parfillskip=0pt plus1fil\parskip=0pt\noindent\strut#1\par}}
 \renewcommand{\Verse}[3]{%
   \stepcounter{VerseNumber}%
   \directlua{gilgamesh.heading('\luaescapestring{#1}')}%
-  \par\Needspace{85pt}%
+  \par\addvspace{8pt}\begingroup\parskip=0pt\color{TextColor}%
+  % Word measurement must see the column width as well as TeX's line width.
+  \LogosPrepareColumns
+    {\linewidth=\hsize\GilColumnHeading{Andrew George}#2}%
+    {\linewidth=\hsize\GilColumnHeading{Akkadian}%
+      \directlua{gilgamesh.render('\luaescapestring{#1}')}}%
+  \LogosSliceHeight=\dimexpr\ht\LogosEnglishBox+\dp\LogosEnglishBox\relax
+  \ifdim\dimexpr\ht\LogosOriginalBox+\dp\LogosOriginalBox\relax>\LogosSliceHeight
+    \LogosSliceHeight=\dimexpr\ht\LogosOriginalBox+\dp\LogosOriginalBox\relax
+  \fi
+  \ifdim\LogosSliceHeight>0.8\textheight\Needspace{120pt}%
+  \else\Needspace{\dimexpr\LogosSliceHeight+60pt\relax}\fi
   \hypertarget{verse.#1}{}%
-  \begin{GilPassage}
-    \directlua{gilgamesh.render('\luaescapestring{#1}')}%
-    \par\addvspace{6pt}\Needspace{32pt}%
-    {\color{RuleColor}\hrule height0.2pt}\nobreak\vspace{3pt}%
-    {\GilLatin\fontsize{7}{9}\selectfont\color{MutedInk}\textsc{Andrew George}\par}\nobreak
-    \vspace{2pt}#2%
-  \end{GilPassage}%
+  \GilVerseHeading{}%
+  \GilVerseColumns
+  \endgroup
   \GilCommentary{#3}%
   \par\addvspace{4pt}}
 \let\Sentence\Verse
@@ -122,7 +145,7 @@
   \tl_set:Nn \l_tmpa_tl {#1}
   \tl_remove_all:Nn \l_tmpa_tl {\par}
   \tl_if_blank:VF \l_tmpa_tl {
-    \par\Needspace{4\baselineskip}
+    \par\addvspace{8pt}\Needspace{4\baselineskip}
     {\GilLatin\fontsize{7}{9}\selectfont\color{CommentaryInk}\textsc{Commentary}\par}\nobreak
     \begingroup\GilLatin\fontsize{10}{12.5}\selectfont
     \setlength{\parskip}{0.4em}\color{CommentaryInk}#1\par\endgroup
