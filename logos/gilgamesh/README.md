@@ -44,12 +44,19 @@ Edit `tex/01-gilgamesh/01.tex` through `12.tex`. The interface is:
 {01:1}
 {
     \eP{He who saw the Deep, the country’s foundation,}
+
+    \eP{[who knew the proper ways,] was wise in all matters!}
+
     % Remaining Andrew George poetic lines…
 }
 {
     Your commentary. Ordinary paragraphs and footnotes work here.
 }
 ```
+
+Keep one complete poetic line in each `\eP{…}`, with a blank line between
+them. Continuations introduced by the source page width are joined; long
+poetic lines wrap automatically to the available width.
 
 `01:1` is the stable **tablet:commentary-passage** key, not an ancient line
 number. The verse heading also prints the Standard Babylonian source lines. Preserve
