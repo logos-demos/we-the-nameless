@@ -22,5 +22,9 @@ He who did the blahs blahs also
 
 Same deal in the cuneiform. Don't force the 4 lines per verse. Aim for two, and try to pack things together so the cuneiform doesn't take up such an extreme amount of space, but keep it aesthetically nice and readable.
 
+<ignore>
 Update: Great! Now that we've done this, try to make the verse blocks look more like they look in horizontal mode of ../master.tex (the We The Nameless project in the repo root.) Make the gilgamesh english big enough and/or take up enough space by being broken into wrapped reverse-indented verse lines such that the cuneiform and the english take up approximately equal space. Then make the commentary block be below that as usual, in red.
+</ignore>
+
+
 EOF
