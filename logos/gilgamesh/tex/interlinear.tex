@@ -1,0 +1,148 @@
+% The four aligned word rows precede George's English and authored commentary.
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage[normalem]{ulem}
+\definecolor{CardPaper}{RGB}{251,249,244}
+\definecolor{CardEdge}{RGB}{194,182,163}
+\definecolor{GlossInk}{RGB}{119,49,30}
+\definecolor{MutedInk}{gray}{0.43}
+\definecolor{LostInk}{gray}{0.75}
+\definecolor{Signo}{gray}{0.05}
+\definecolor{Signd}{gray}{0.37}
+\definecolor{Signb}{gray}{0.73}
+\definecolor{Signx}{gray}{0.58}
+\newfontfamily\GilLatin[
+  BoldFont=FreeSerifBold,ItalicFont=FreeSerifItalic,
+  BoldItalicFont=FreeSerifBoldItalic
+]{FreeSerif}
+\directlua{gilgamesh = dofile('tex/interlinear.lua')}
+\ifdefined\GilgameshDataFile\else\def\GilgameshDataFile{build/verses.lua}\fi
+\directlua{gilgamesh.load('\luaescapestring{\GilgameshDataFile}')}
+
+\newcommand{\GilRestored}[1]{\dashuline{#1}}
+\newsavebox{\GilGlyphBox}
+\newsavebox{\GilReadingBox}
+\newlength{\GilSignWidth}
+\newcommand{\GilSign}[4]{%
+  \begingroup
+  \sbox{\GilGlyphBox}{{\CuneiformFont\fontsize{17}{22}\selectfont
+    \ifnum#4=1\fontsize{12}{15}\selectfont\fi\color{Sign#3}#1}}%
+  \sbox{\GilReadingBox}{{\GilLatin\fontsize{11}{14}\selectfont
+    \ifnum#4=1\textsuperscript{#2}\else#2\fi}}%
+  \setlength{\GilSignWidth}{\wd\GilGlyphBox}%
+  \ifdim\wd\GilReadingBox>\GilSignWidth\setlength{\GilSignWidth}{\wd\GilReadingBox}\fi
+  \vbox{\offinterlineskip
+    \hbox to\GilSignWidth{\hfil\raisebox{0pt}[22pt][3pt]{\usebox{\GilGlyphBox}}\hfil}%
+    \kern1pt
+    \hbox to\GilSignWidth{\hfil\raisebox{0pt}[11pt][3pt]{\usebox{\GilReadingBox}}\hfil}}%
+  \endgroup}
+\newcommand{\GilJoin}{%
+  \vbox{\offinterlineskip
+    \hbox{\rule{0pt}{25pt}\kern1.4pt}%
+    \kern1pt\hbox{\GilLatin\fontsize{11}{14}\selectfont
+      \raisebox{0pt}[11pt][3pt]{\color{MutedInk}\kern1pt-\kern1pt}}}}
+\newcommand{\GilLost}[1]{%
+  \vbox{\offinterlineskip
+    \hbox to20pt{\hfil\raisebox{0pt}[22pt][3pt]{\color{LostInk}\rule{12pt}{15pt}}\hfil}%
+    \kern1pt\hbox to20pt{\hfil\GilLatin\fontsize{11}{14}\selectfont
+      \raisebox{0pt}[11pt][3pt]{\itshape\color{MutedInk}#1}\hfil}}}
+
+\newsavebox{\GilSignsBox}
+\newsavebox{\GilNormalizedBox}
+\newsavebox{\GilGlossBox}
+\newsavebox{\GilAlternateBox}
+\newlength{\GilWordWidth}
+\newcommand{\GilWord}[4]{%
+  \begingroup
+  \sbox{\GilSignsBox}{#1}%
+  \sbox{\GilNormalizedBox}{{\GilLatin\fontsize{10.5}{13}\selectfont\itshape#2}}%
+  \sbox{\GilGlossBox}{{\GilLatin\fontsize{10.5}{12}\selectfont\bfseries#3}}%
+  \sbox{\GilAlternateBox}{{\GilLatin\fontsize{8.5}{10.5}\selectfont#4}}%
+  \setlength{\GilWordWidth}{\wd\GilSignsBox}%
+  \ifdim\wd\GilNormalizedBox>\GilWordWidth\setlength{\GilWordWidth}{\wd\GilNormalizedBox}\fi
+  % A long gloss wraps inside its word; it must not widen every sign column.
+  \ifdim\GilWordWidth<65pt
+    \ifdim\wd\GilGlossBox>65pt
+      \setlength{\GilWordWidth}{65pt}%
+    \else\ifdim\wd\GilGlossBox>\GilWordWidth
+      \setlength{\GilWordWidth}{\wd\GilGlossBox}%
+    \fi\fi
+  \fi
+  \ifdim\GilWordWidth<65pt
+    \ifdim\wd\GilAlternateBox>65pt
+      \setlength{\GilWordWidth}{65pt}%
+    \else\ifdim\wd\GilAlternateBox>\GilWordWidth
+      \setlength{\GilWordWidth}{\wd\GilAlternateBox}%
+    \fi\fi
+  \fi
+  \ifdim\GilWordWidth>\linewidth\setlength{\GilWordWidth}{\linewidth}\fi
+  \begin{minipage}[t]{\GilWordWidth}
+    \centering\parindent=0pt\parskip=0pt\GilLatin
+    \hyphenpenalty=10000\emergencystretch=1em
+    \adjustbox{max width=\linewidth}{\usebox{\GilSignsBox}}\par
+    {\fontsize{10.5}{13}\selectfont\itshape\strut#2\par}%
+    \vspace{1.5pt}%
+    {\fontsize{10.5}{12}\selectfont\bfseries\color{GlossInk}\strut#3\par}%
+    \if\relax\detokenize{#4}\relax\else
+      {\fontsize{8.5}{10.5}\selectfont\color{MutedInk}\strut#4\par}%
+    \fi
+  \end{minipage}%
+  \endgroup}
+\newcommand{\GilWordSpace}{\hspace{8pt plus 1pt minus 1pt}\allowbreak}
+\newcommand{\GilLine}[2]{%
+  \par\addvspace{7pt}%
+  \begingroup\leftskip=17pt\rightskip=0pt plus1fil
+  \parfillskip=0pt plus1fil\parskip=0pt
+  \lineskip=7pt\lineskiplimit=1000pt
+  \noindent\llap{\GilLatin\fontsize{8}{10}\selectfont\itshape
+    \color{GlossInk}#1\hspace{6pt}}#2\par\endgroup}
+\newcommand{\GilSourceNote}[1]{%
+  \par\smallskip{\GilLatin\fontsize{8.5}{11}\selectfont\itshape\color{MutedInk}#1\par}}
+
+\newtcolorbox{GilCard}{enhanced,breakable,
+  colback=CardPaper,colframe=CardEdge,boxrule=0.35pt,arc=1.3mm,
+  left=9pt,right=9pt,top=5pt,bottom=9pt,boxsep=0pt,
+  before skip=12pt,after skip=10pt,pad at break*=8pt,shrink break goal=4pt,
+  title={\GilLatin\fontsize{9}{11}\selectfont
+    \hyperlink{chapter.\CurrentChapter}{\textsc{Gilgamesh \CurrentChapter:\theVerseNumber}}%
+    \hfill\GilReference},
+  title after break={\GilLatin\fontsize{9}{11}\selectfont
+    \textsc{Gilgamesh \CurrentChapter:\theVerseNumber}\hfill\itshape continued},
+  colbacktitle=CardPaper,coltitle=black,fonttitle=\normalfont,
+  titlerule=0.3pt,toptitle=7pt,bottomtitle=7pt,
+  extras middle and last={top=7pt}}
+
+\renewcommand{\eP}[1]{{\GilLatin\fontsize{11.5}{15}\selectfont
+  \hangindent=1.5em\hangafter=1\rightskip=0pt plus1fil
+  \parfillskip=0pt plus1fil\parskip=0pt\strut#1\par}}
+\renewcommand{\Verse}[3]{%
+  \stepcounter{VerseNumber}%
+  \directlua{gilgamesh.heading('\luaescapestring{#1}')}%
+  \par\Needspace{150pt}%
+  \hypertarget{verse.#1}{}%
+  \begin{GilCard}
+    \directlua{gilgamesh.render('\luaescapestring{#1}')}%
+    \par\addvspace{12pt}\Needspace{42pt}%
+    {\color{CardEdge}\hrule height0.3pt}\nobreak\vspace{6pt}%
+    {\GilLatin\fontsize{7.8}{10}\selectfont\color{MutedInk}\textsc{Andrew George}\par}\nobreak
+    \vspace{3pt}#2%
+  \end{GilCard}%
+  \GilCommentary{#3}%
+  \par\addvspace{6pt}}
+\let\Sentence\Verse
+
+\ExplSyntaxOn
+\NewDocumentCommand{\GilCommentary}{+m}{
+  \tl_set:Nn \l_tmpa_tl {#1}
+  \tl_remove_all:Nn \l_tmpa_tl {\par}
+  \tl_if_blank:VF \l_tmpa_tl {
+    \par\Needspace{4\baselineskip}
+    {\GilLatin\fontsize{8}{10}\selectfont\color{CommentaryInk}\textsc{Commentary}\par}\nobreak
+    \begingroup\GilLatin\fontsize{11}{14}\selectfont
+    \setlength{\parskip}{0.5em}\color{CommentaryInk}#1\par\endgroup
+  }
+}
+\ExplSyntaxOff
+
+\let\GilChapter\Chapter
+\renewcommand{\Chapter}[1]{\clearpage\GilChapter{#1}}

@@ -1,0 +1,98 @@
+# Gilgamesh: interlinear commentary edition
+
+Run `make` here to build the complete book and open `build/master.pdf`.
+`make build-pdf` builds without opening; `make check` checks the data and
+verse structure without building. LuaLaTeX, Python 3, Poppler and the parent
+repository's shared fonts/interior are required. The build reads local data;
+it needs no network access.
+
+This is an independent copy of `../01-gilgamesh`. The original is unchanged.
+The dog-joke introduction and afterword retain their authored text and framing.
+All 566 George translations and all 37 existing commentary blocks were
+preserved byte for byte when the first verse argument was replaced.
+
+Each verse now has five layers:
+
+1. Cuneiform, gray-coded per sign: preserved, damaged, restored, unreadable.
+2. Sign-level transliteration, each reading directly below its sign.
+3. Normalized Akkadian, centered below the complete word.
+4. English word gloss, with a smaller alternative where supplied.
+5. Andrew George's complete translation of the passage.
+
+Authored commentary follows in red. Word groups wrap together; long cards
+continue across pages with their passage reference repeated. The 7 × 10 inch
+page, warm paper tint, thin frame and restrained red glosses are intended for
+extended reading. The reader's key follows the unchanged introduction.
+
+## Editing
+
+Edit `tex/01-gilgamesh/01.tex` through `12.tex`. The interface is:
+
+```tex
+\Verse
+{01:1}
+{
+    \eP{He who saw the Deep, the country’s foundation,}
+    % Remaining Andrew George poetic lines…
+}
+{
+    Your commentary. Ordinary paragraphs and footnotes work here.
+}
+```
+
+`01:1` is the stable **tablet:commentary-passage** key, not an ancient line
+number. The card also prints the Standard Babylonian source lines. Preserve
+these keys when editing commentary. There is no translation-selection hook
+in this edition: George is the English actually printed in the second argument.
+The copied Sanders resources remain available for later editorial work.
+
+## One source for each fact
+
+- `src/0-library-of-erech/p000.json` through `p028.json` own the interlinear
+  words, glosses, line boundaries, manuscript spellings and damage codes.
+- `sources/george-sign-values.json.gz` maps sign values to Unicode glyphs.
+- `corpus.json.gz` owns the existing mapping from commentary passages to
+  source lines. It retains the older edition's detailed sign evidence.
+- The chapter TeX owns the reading English and editable commentary.
+- `bin/interlinear.py` joins those sources into `build/verses.lua`.
+- `tex/interlinear.lua` renders passage → line → word → sign at typesetting
+  time. `tex/interlinear.tex` owns the word measurements and page layout.
+
+A `wc.cun` spelling is preferred; otherwise the first recorded `spell` variant
+is used. Its `o/d/b/x` status survives sign by sign. A spelling not supplied by
+the data is shown as **lost**, never guessed from normalized Akkadian. Gaps
+and unreadable words remain visible. Determinatives are raised and retained,
+not pronounced as extra syllables. Editorial brackets spanning words are
+balanced within each word so wrapping does not hide their scope.
+
+## Limits of the inherited concordance
+
+This layout exposes the evidence; it does not claim to recollate George's
+translation. The inherited English revision sometimes shares a neighboring
+original span with newly recovered English. Erech's current line reading and
+its literal gloss can also differ from George. Retaining both is intentional.
+The `partial` passage statuses are printed as source notes. The one retained
+source reference absent from Erech (`SB II a1′`) is named explicitly; the two
+supplied/catchline readings retain pale cuneiform and Akkadian but explicitly
+lack English word glosses. No gloss is fabricated to bridge those gaps.
+
+The old import/normalization and translation-selection commands in the copied
+project do not understand the new first argument and are not build steps.
+The local Makefile deliberately does not dispatch to the parent catalog,
+where `01-gilgamesh` denotes the untouched original. Copied EPUBs, print
+packages and older PDFs are historical artifacts, not this interlinear edition.
+The current deliverable is **`build/master.pdf`**.
+
+## Validation
+
+`make check` exercises source damage, determinatives, missing spellings,
+complete source-word preservation, all twelve tablets, stable verse anchors,
+and explicit coverage gaps. Every PDF build also checks that all 566 George
+translations were rendered and that the final log has no missing glyphs,
+text overflow or unsettled references. Text remains selectable, including
+cuneiform. These checks do not replace scholarly collation.
+
+See the retained source history in `sources/PROVENANCE.md` and the original
+`sources/second-edition-concordance.tsv`. The visual reference is
+`syllable-level-and-word-level-transliteration.png`, from the
+[Great Library reader](https://greatlibraryproject.com/epic-of-gilgamesh.html).
