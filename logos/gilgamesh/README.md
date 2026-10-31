@@ -11,32 +11,29 @@ The dog-joke introduction and afterword retain their authored text and framing.
 All 566 George translations and all 37 existing commentary blocks were
 preserved byte for byte when the first verse argument was replaced.
 
-Each verse pairs Andrew George's complete translation on the left with three
-layers of Akkadian evidence on the right:
+Each verse now has four layers:
 
 1. Sign-level transliteration, each reading directly above its sign.
 2. Cuneiform, gray-coded per sign: preserved, damaged, restored, unreadable.
 3. English word gloss in regular type, colored by its signs' most common shade.
+4. Andrew George's complete translation of the passage.
 
 Authored commentary follows in red. Word groups wrap together; long passages
 continue across pages with their passage reference repeated. The 7 × 10 inch
-page uses the parent edition's equal-width horizontal columns and thin center
-rule, with ruled verse headings and no background fills or enclosing frames.
-English poetic lines wrap with hanging continuation lines. Word groups flow
-across the Akkadian column, with compact spacing and a hanging indent on
-continuation rows.
+page uses a compact vertical layout with ruled verse headings, no background
+fills or enclosing frames. Word groups flow across the full available text
+width, with compact spacing and a hanging indent on continuation rows.
 Ancient source lines start with small inline numbers attached to their first
-word, rather than forced row breaks. Both columns wrap as needed without a
-fixed row count; complete annotated words stay together.
+word, rather than forced row breaks. Typical four-line passages aim for two
+evidence rows; longer passages wrap as needed without a fixed row count.
 The evidence rows use black text, with damaged signs and readings in lighter
 gray and restored signs and readings in pale gray. Each English gloss inherits the most frequent shade
 actually printed among its signs; ties use the lighter shade, and absent
 spellings produce pale glosses. Cuneiform is set at 8 pt, sign readings at
 6.5 pt, and glosses at 6.75 pt. Normalized Akkadian words and alternative
 English glosses are retained in the data but omitted from the layout.
-George's translation uses 12 pt type on a 15 pt baseline so its wrapped lines
-give it comparable space to the evidence. Commentary remains full-width at
-10 pt below both columns. The reader's key follows the unchanged introduction.
+George's translation and commentary remain at 10 pt, keeping the reading
+text prominent. The reader's key follows the unchanged introduction.
 
 ## Editing
 
