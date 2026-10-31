@@ -52,11 +52,18 @@ function M.render(key)
     local p = assert(M.passages[key], 'Unknown verse: ' .. key)
     M.count = M.count + 1
     texio.write_nl('log', 'GEORGE TRANSLATION ' .. M.count .. ' OF 566')
+    local words = {}
     for _, line in ipairs(p.lines) do
-        local words = {}
-        for _, w in ipairs(line.words) do words[#words+1] = word(w) end
-        tex.sprint('\\GilLine{' .. escape(line.label) .. '}{' .. table.concat(words, '\\GilWordSpace ') .. '}')
+        for i, w in ipairs(line.words) do
+            local rendered = word(w)
+            if i == 1 then
+                rendered = '\\GilLineStart{' .. escape(line.label) .. '}{' .. rendered .. '}'
+            end
+            words[#words+1] = rendered
+        end
     end
+    -- Ancient line boundaries identify the evidence, not the typeset row breaks.
+    tex.sprint('\\GilInterlinear{' .. table.concat(words, '\\GilWordSpace ') .. '}')
     if #p.missing > 0 then
         tex.sprint('\\GilSourceNote{No word-level reading is supplied for ' ..
             escape(table.concat(p.missing, ', '):gsub('|', ' ')) .. '.}')

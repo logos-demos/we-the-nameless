@@ -21,13 +21,16 @@ Each verse now has four layers:
 Authored commentary follows in red. Word groups wrap together; long passages
 continue across pages with their passage reference repeated. The 7 × 10 inch
 page uses a compact vertical layout with ruled verse headings, no background
-fills or enclosing frames. Word groups spread across the full text width,
-with source line numbers in the margin. The evidence rows use black text,
-with damaged signs and readings in lighter gray and restored signs and
-readings in pale gray. Each English gloss inherits the most frequent shade
+fills or enclosing frames. Word groups flow across the full available text
+width, with compact spacing and a hanging indent on continuation rows.
+Ancient source lines start with small inline numbers attached to their first
+word, rather than forced row breaks. Typical four-line passages aim for two
+evidence rows; longer passages wrap as needed without a fixed row count.
+The evidence rows use black text, with damaged signs and readings in lighter
+gray and restored signs and readings in pale gray. Each English gloss inherits the most frequent shade
 actually printed among its signs; ties use the lighter shade, and absent
-spellings produce pale glosses. Cuneiform is set at 10 pt, sign readings at
-7 pt, and glosses at 7.25 pt. Normalized Akkadian words and alternative
+spellings produce pale glosses. Cuneiform is set at 8 pt, sign readings at
+6.5 pt, and glosses at 6.75 pt. Normalized Akkadian words and alternative
 English glosses are retained in the data but omitted from the layout.
 George's translation and commentary remain at 10 pt, keeping the reading
 text prominent. The reader's key follows the unchanged introduction.
