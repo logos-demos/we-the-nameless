@@ -1,5 +1,6 @@
 .DEFAULT_GOAL := all
 .DELETE_ON_ERROR:
+SHELL := /bin/bash
 PYTHON ?= python3
 LATEX ?= lualatex
 BUILD ?= build
@@ -18,8 +19,8 @@ $(BUILD)/verses.lua: bin/interlinear.py $(DATA)
 
 $(BUILD)/master.pdf: Makefile $(TEX) $(SHARED) tex/interlinear.lua $(BUILD)/verses.lua $(wildcard preface/images/* preface/fonts/* img/*)
 	@mkdir -p "$(BUILD)" "$(TEXMFVAR)"
-	@set -e; for pass in 1 2 3 4; do \
-		$(LATEX) $(LATEXFLAGS) '\def\GilgameshDataFile{$(BUILD)/verses.lua}\input{master.tex}' > "$(BUILD)/latex-console.log" 2>&1 || { tail -n 65 "$(BUILD)/latex-console.log"; exit 1; }; \
+	@set -e -o pipefail; for pass in 1 2 3 4; do \
+		$(LATEX) $(LATEXFLAGS) '\def\GilgameshDataFile{$(BUILD)/verses.lua}\input{master.tex}' 2>&1 | tee "$(BUILD)/latex-console.log"; \
 		if [ $$pass -ge 2 ] && ! grep -Eq 'Rerun to get|Rerun LaTeX|Label\(s\) may have changed|There were undefined references' "$(BUILD)/master.log"; then break; fi; \
 	done
 	@$(PYTHON) bin/interlinear.py check-pdf --build "$(BUILD)"
