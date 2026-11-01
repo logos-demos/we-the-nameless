@@ -1,6 +1,10 @@
 # Book proofs of concept
 
-This collection is independent of the active commentaries one level up.
+This collection has its own tools and catalog. Its opening definitions share
+one [TeX source](../bin/shared/opening-definitions.tex) with the active books
+and `../gilgamesh/`, through `bin/shared/opening-definitions.tex` (a symbolic
+link). Edit that source to update every book on its next build. The definitions
+occupy their own page after the dark cover and white title page, before Contents.
 Run `make` here for help, `make <book>` for a reading PDF, and
 `make <book>-ebook`, `make <book>-kdp`, or `make <book>-lulu` for other formats.
 Each book also has its own Makefile. The active George edition of Gilgamesh
@@ -152,7 +156,7 @@ Paperback stock factors follow [KDP’s submission guidelines](https://kdp.amazo
 
 EPUB3 output has the same cover artwork and ink styles, chapter-local numbering, chapter navigation, language tags, paired blocks, static font subsets, and preserved shaping. Wide screens show English left/original right; narrow screens show English followed by original. Commentary comes from the same editable TeX slots. Each build must pass EPUBCheck before replacing its final file. Print/ebook commands safely refresh stale generated data and reject changed source captures. `ALLOW_PARTIAL=1` remains available only for explicitly labeled reading fragments, never print releases.
 
-Build dependencies: Python 3 with [requirements.txt](bin/requirements.txt), LuaLaTeX, Fontconfig, FreeSerif, Noto Serif Devanagari, Noto Serif CJK TC, DejaVu Sans, Latin Modern, Poppler, Ghostscript, qpdf, Pandoc and EPUBCheck. Brahmi, cuneiform and a static CJK font are bundled under [bin/fonts/](bin/fonts/README.md). Source recovery additionally uses Tesseract and the explicit scripts in [bin/tools/](bin/tools/README.md). The LD logo and publisher geometry modules are local copies; this collection builds independently of its parent and sibling collections.
+Build dependencies: Python 3 with [requirements.txt](bin/requirements.txt), LuaLaTeX, Fontconfig, FreeSerif, Noto Serif Devanagari, Noto Serif CJK TC, DejaVu Sans, Latin Modern, Poppler, Ghostscript, qpdf, Pandoc and EPUBCheck. Brahmi, cuneiform and a static CJK font are bundled under [bin/fonts/](bin/fonts/README.md). Source recovery additionally uses Tesseract and the explicit scripts in [bin/tools/](bin/tools/README.md). The LD logo and publisher geometry modules are local copies; only the opening definitions are shared with the active collection.
 
 `python3 logos/bin/tests/proof_typography.py /tmp/logos-typography-proof` tests the shared layout, both ink styles, scripts, counter resets, long passages and front/spine/back artwork using a fictitious edition. It never builds an actual book.
 

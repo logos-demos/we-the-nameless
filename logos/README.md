@@ -31,7 +31,12 @@ the reviewed corpus while preserving commentary; it does not build a book.
 `make clean` removes intermediates; `make clean-all` also removes deliverables.
 
 Each collection owns its catalog, tools, bundled fonts, logo and cover geometry.
-Neither collection's build depends on the other or on the parent project's files.
+Both collections and `gilgamesh/` include the same
+[opening definitions](bin/shared/opening-definitions.tex), on a separate page
+after the dark cover and white title page, before Contents. Edit that TeX file
+to change the definitions in every book on its next build. The demos' shared
+file is a symbolic link to this source; `Opening Definitions.md` is the original
+transcription source.
 System dependencies are listed in [bin/README.md](bin/README.md).
 
 To add an active book, give it a numbered directory and an entry in
