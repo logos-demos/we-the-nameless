@@ -29,7 +29,8 @@ $(BUILD)/master.pdf: Makefile $(TEX) $(SHARED) tex/interlinear.lua $(BUILD)/vers
 build-pdf pdf: $(BUILD)/master.pdf
 
 open view: build-pdf
-	@xdg-open "$(abspath $(BUILD)/master.pdf)" >/dev/null 2>&1 &
+	cp "$(BUILD)/master.pdf" master.pdf
+	@xdg-open "$(abspath master.pdf)" >/dev/null 2>&1 &
 
 check:
 	$(PYTHON) -m unittest discover -s tests -p test_interlinear.py -v
