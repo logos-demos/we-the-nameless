@@ -58,10 +58,16 @@
     \setlength{\parsep}{0.5\baselineskip}}%
   \item\relax\upshape
 }{\end{list}}
+\newcounter{LogosRepositoryQuotes}
 \newcommand{\LogosRepositoryAttribution}{%
+  \stepcounter{LogosRepositoryQuotes}%
   \par\nobreak\smallskip
   {\raggedleft\small\upshape
-    -The Dynamic Read-Writable Free Encyclopedic Repository of the Modern State of Human Knowledge\par}}
+    \ifnum\value{LogosRepositoryQuotes}=1
+      -The Dynamic Read-Writable Free Encyclopedic Repository of the Modern State of Human Knowledge%
+    \else
+      -Ibid.%
+    \fi\par}}
 \newenvironment{LogosHumanQuote}{%
   \begin{LogosFrameQuote}%
 }{\LogosRepositoryAttribution\end{LogosFrameQuote}}

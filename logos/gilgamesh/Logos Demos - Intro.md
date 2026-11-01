@@ -318,10 +318,7 @@ and less crude.
 ![[ishtar-statue.jpg]]
 
 
-So given all that,
-it's at least worth considering
-that maybe humor (and humans)
-have always been the same.
+So given all that, it's at least worth considering that maybe humor (and humans) have always been the same.
 
 So back to the joke.
 
@@ -339,13 +336,9 @@ Humans have always been the same.
 ![[we/include/sumerian-dog-joke/sumerian-dog-joke-12.jpg]]
 
 
-So armed with their modern tools,
+So armed with their modern tools, and with the vague idea that the joke was "probably something about sex,"
 
-and with the vague idea that the joke
-was "probably something about sex,"
-
-the modern humans analyzed
-the ancient Sumerian text.
+the modern humans analyzed the ancient Sumerian text.
 
 They learned its verbs and its nouns,
 in search of hints and lost context.
