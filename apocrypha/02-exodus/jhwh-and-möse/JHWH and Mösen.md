@@ -16,7 +16,7 @@ However, a breakthrough came recently when an anonymous individual calling himse
 
 No claim is made as to the complete accuracy of the translation, but we believe it is roughly accurate in most details.
 
-Whatever imperfections might remain, the text does appear to read as two completely different scenes in two different languages: a criterion now understood -- thanks to recent advances in Nameless Studies -- to be a requirement for all authentic texts written by "the hand of god," or by the authentic sect of its nameless authors.
+Whatever imperfections might remain, the text does appear to read as two completely different scenes in two different languages: a criterion now understood -- thanks to recent advances in Nameless Studies -- to be a requirement for all authentic texts written by "the hand of god," or by the authentic sect of its Nameless authors.
 
 The biblically knowledgeable reader will likely recognize a similarity to Exodus 4's notoriously difficult "Lodging Place" scene, specifically where the text below reads "Die Mösen" and later in the same passage, "Wen Möses die?"
 
