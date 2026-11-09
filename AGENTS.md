@@ -11,3 +11,8 @@ Only do this when you find the given prompt ambiguous, or when you're not sure h
 Against that background, complete the tasks you've been asked to complete.
 
 Also never build the book unless I ask you to. Never. Not even with 'make draft'
+
+Also be sure to read the files in the 'principles' directory in there. That is our philosophy of how code should be, and what kinds of things are and are not important.
+
+It's in agents/principles
+
