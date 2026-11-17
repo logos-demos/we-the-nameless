@@ -20,3 +20,7 @@ if len(01-genesis.pdf) != 600 pages:
 }
 
 ## To do now
+
+Rename all the images in yhwh-of-hosts/ to yhwh-of-hosts-%02d.jpg or whatever the format is for saying rename them with a two digit numerical suffix.
+
+Remove the incorrect left quotes that shouldn't be there in the Yahweh and Abraham Apocryphon, in the first two lines that Moses and his wife speak. This left part should be deleted and replaced with spaces.

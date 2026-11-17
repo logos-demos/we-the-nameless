@@ -26,45 +26,49 @@ Off the lamb
 
 In the day
 We made a choice
-Whose blood to spill?
-We heard God's voice
+Whose blood spills
+And God's voice
 
-So tell your wives
+Said tell your wives
 And tell the youth
 They've told you lies
 We have the truth
 
 For god's answer
 To our prayers
-Said "They want blood,
-Offer theirs."
+Said: They want blood,
+Offer theirs.
 
 The Sons of Aaron
 And their seed
-Are the only sacrifice
+Sole sacrifice
 We'll ever need.
 
 So to atone, we offer them
-In holy clothes and ephod,
-A burnt offering of the Levites,
-The one and only path to God.
+In holy clothes & ephod
+A burnt offering of Levites
+Your one and only path to God.
 
 The scales of power
 Now are tipped
 Kill the pigs
 From Egypt.
 
-To meet God, seek not the priest
-Of Tabernacle or O'hel.
-Kill a pig from Egypt
-Flee the country, sit by a well.
+To meet God, seek not priest or Tabernacle, O'hel.
+What would Drew do.
 
-Meet a girl
-Have a kid
+Killed a pig.
+Fled the country
+Went well.
+
+Met a girl
+Had a kid.
+
 Keep the sheep.
 Moses did.
 
-And love the sheep
+So love the sheep
 Cuz god damn
+
 Life is better
 On the lamb.
