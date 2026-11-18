@@ -1,3 +1,42 @@
+# 1 Mormons
+
+Hiya!
+
+So Nephi means Smith in Akkadian and related languages.
+
+| Language     | Form                          | Meaning                                    | Relation to *Nephi / Smith* |
+| ------------ | ----------------------------- | ------------------------------------------ | --------------------------- |
+| Akkadian     | *nappāḫu*                     | smith, metalworker                         | ★★★★★ essentially “Smith”   |
+| Akkadian     | *napāḫu*                      | blow; kindle; ignite; blaze; rise          | same root                   |
+| Akkadian     | *napḫu*                       | blown on; kindled; blazing; risen, shining | same root                   |
+| Akkadian     | *nappāḫ parzilli*             | blacksmith / iron-smith                    | explicit Smith              |
+| Akkadian     | *nappāḫ erê*                  | coppersmith                                | explicit Smith              |
+| Aramaic      | נפח / נפחא *nappāḥ / nappāḥā* | smith                                      | ★★★★★                       |
+| Aramaic      | נפח *nəpaḥ*                   | blow, exhale, breathe                      | same root                   |
+| Syriac       | ܢܦܚ *npaḥ*                    | blow, breathe                              | same inherited root         |
+| Syriac       | ܢܦܚܐ *nappāḥā*                | smith                                      | ★★★★★                       |
+| Hebrew       | נפח *nāpaḥ*                   | blow, breathe                              | same root                   |
+| Later Hebrew | נַפָּח *nappāḥ*               | blacksmith / smith                         | ★★★★★                       |
+| Hebrew       | מַפּוּחַ *mappûaḥ*            | bellows                                    | forge apparatus             |
+| Ugaritic     | *n-p-ḥ* family                | blow                                       | metallurgical connection    |
+| Ugaritic     | *mpḥm*                        | bellows                                    | ★★★★                        |
+| Arabic       | نفخ *nafaḫa*                  | blow, inflate                              | same Proto-Semitic family   |
+
+Get it?
+
+## Awman
+
+![[awmen-1.jpg]]
+
+![[awmen-2.jpg]]
+
+
+## Apocrypha
+
+### Parable of the Sister House
+
+#### Fragment 1
+
 \Verse{1}
 {
     \deseret{
@@ -16,5 +55,8 @@
     [so they would have to get started early, for if they went late, it would be as if none of it had happened].
 }
 {
+    Scholars aren't touching that one with a 10\footnote{In base 10.} foot pole.
 
+    Hey Side Note: what's 10 in base 10?
 }
+

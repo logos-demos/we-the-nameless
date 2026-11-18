@@ -1,3 +1,12 @@
+# 1 Preparations
+
+## Preparation A. On the Son of Js preparation for the Return to Life.
+
+Or: The Overman's Over Preparation For The Coming Tight Rope Walk
+
+### TO ANONYMIZE: Some Overpreparations
+
+```
 #!/usr/bin/env bash
 
 lord --verbose << "EOF"
@@ -71,3 +80,4 @@ working on doing the rest. For this bit I'll need to give you some pictures
 and content that I want to be set on the profiles for various apps, so I'll
 need to give you more details and data before we can do this.
 EOF
+```
