@@ -8,7 +8,7 @@ The reading order and the contents page share `contents.tex`:
 2. **Esther**, chapters 1–10, with its original verse numbering and text.
 3. **Ezra**, chapters 1–10, with its original verse numbering and text.
 4. **Nehemiah**, chapters 1–13, with its original verse numbering and text.
-5. **Epistles**, currently 1 Jephesians.
+5. **Epistles**, with a contents entry for each collection.
 
 All Son of J narrative chapters belong to On The Lamb. They must not be
 interspersed with the canonical books or labeled as additions to them.
@@ -27,7 +27,8 @@ The PART TWO: DIASPORA poster in `title.tex` is unchanged.
 Sects / Acts (1 NHS) is retained only as a manuscript in
 [eng/sects-acts/nhs/NHS.md](eng/sects-acts/nhs/NHS.md), outside the TeX assembly.
 
-Epistles are discovered from numbered directories under `epistles/`.
-See `epistles/1-jephesians/README.md`. The Python source readers expand
+The Epistles contents lists the immediate subdirectories of
+[`10-epistles/`](../10-epistles/). The manuscripts are outside the TeX assembly.
+The Python source readers expand
 `contents.tex` through `bin/history_structure.py`; no build is needed to
 inspect the reading order.

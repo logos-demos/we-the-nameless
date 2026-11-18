@@ -566,10 +566,12 @@ def parse_master_books(body):
         block = body[start:end]
         items = []
         for item in re.finditer(
-            r"\\BookPart\{([^}]+)\}|\\include\{([^}]+)\}|\\IncludeEpistles\{([^}]+)\}|(\\HistoryBook\{[^}]+\}\{[^}]+\}|\\HistoryCollection\{[^}]+\}|\\History(?:Addition|Source)\{[^}]+\})",
+            r"\\BookPart\{([^}]+)\}|\\include\{([^}]+)\}|\\IncludeEpistles\{([^}]+)\}|(\\HistoryBook\{[^}]+\}\{[^}]+\}|\\HistoryCollection\{[^}]+\}|\\History(?:Addition|Source)\{[^}]+\})|(\\EpistlesPlaceholder\b)",
             block,
         ):
-            if item.group(4) is not None:
+            if item.group(5) is not None:
+                items.append(("epistles-placeholder", item.group(5)))
+            elif item.group(4) is not None:
                 items.append(("history", item.group(4)))
             elif item.group(1) is not None:
                 items.append(("part", item.group(1)))
@@ -589,11 +591,10 @@ def master_books():
 
 @lru_cache(maxsize=1)
 def root_numbered_book_dirs():
-    directories = []
-    for path in ROOT.iterdir():
-        if path.is_dir() and NUMBERED_BOOK_DIR_RE.fullmatch(path.name):
-            directories.append(path.name)
-    return tuple(sorted(directories))
+    return tuple(sorted(
+        directory for directory in book_titles_by_dir()
+        if NUMBERED_BOOK_DIR_RE.fullmatch(directory) and (ROOT / directory).is_dir()
+    ))
 
 
 @lru_cache(maxsize=1)
@@ -1084,7 +1085,7 @@ def build_navigation_overrides(target, books):
         for item_type, value in book["items"]:
             if item_type == "history":
                 continue
-            if item_type == "epistles":
+            if item_type in {"epistles", "epistles-placeholder"}:
                 continue
             if item_type == "epistle":
                 current_epistle = value
@@ -1289,6 +1290,10 @@ def write_entrypoint(target, preamble, books, build_root):
                                        if not v.startswith((r"\HistoryAddition{", r"\HistorySource{"))]
                     pending_history.append(value)
                 continue
+            if item_type == "epistles-placeholder":
+                if book["title"] == "Dudetheyreontome":
+                    lines.append(value)
+                continue
             if item_type == "epistles":
                 pending_epistles = True
                 pending_part = None
@@ -1308,7 +1313,7 @@ def write_entrypoint(target, preamble, books, build_root):
             pending_history = []
             if pending_epistle is not None:
                 if pending_epistles:
-                    lines.append(r"\HistoryCollection{Epistles}\EpistlesHeading")
+                    lines.append(r"\HistoryCollection{Epistles}\EpistlesHeading\EpistleContentsEntries")
                     pending_epistles = False
                 lines.append(rf"\clearpage\EpistleBook{{{pending_epistle}}}")
                 lines.append(rf"\input{{{generated}}}")

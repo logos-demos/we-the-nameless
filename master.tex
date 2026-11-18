@@ -3954,14 +3954,14 @@
     \hypersetup{pageanchor=true}%
 }
 
-% Epistles are books in numbered directories within 10-dudetheyreontome/epistles.
+% Epistles in Dudetheyreontome currently have contents entries only.
 \directlua{epistles = dofile("bin/epistles.lua")}
 \newcommand{\EpistleContentsEntry}[1]{%
     \par\noindent\hspace*{1em}%
     \hyperlink{book.#1}{\BookExtraLinkText{#1}}%
 }
 \newcommand{\EpistleContentsEntries}{%
-    \directlua{epistles.contents("10-dudetheyreontome/epistles")}%
+    \directlua{epistles.contents("10-epistles")}%
 }
 \newcommand{\EpistlesContents}{%
     \par\nobreak\medskip
@@ -3973,7 +3973,23 @@
     \phantomsection
     \hypertarget{collection.Epistles}{}%
     \addcontentsline{toc}{section}{Epistles}%
-    \EpistleContentsEntries
+}
+\newcommand{\EpistlePlaceholderEntries}[1]{%
+    \directlua{epistles.directory_entries("10-epistles", "#1")}%
+}
+\newcommand{\EpistlePlaceholderLink}[2]{%
+    \par\noindent\hspace*{1em}%
+    \hyperlink{epistle.#1}{\BookExtraLinkText{#2}}%
+}
+\newcommand{\EpistlePlaceholderSection}[2]{%
+    \par\noindent\hspace*{1em}%
+    \phantomsection\hypertarget{epistle.#1}{}%
+    \addcontentsline{toc}{subsection}{#2}%
+    #2%
+}
+\newcommand{\EpistlesPlaceholder}{%
+    \EpistlesHeading
+    \EpistlePlaceholderEntries{EpistlePlaceholderSection}%
 }
 \newcommand{\EpistleBook}[1]{%
     \BookPart{#1}%
@@ -3984,6 +4000,7 @@
 }
 \newcommand{\IncludeEpistles}[1]{%
     \EpistlesHeading
+    \EpistleContentsEntries
     \directlua{epistles.include("\luaescapestring{#1}")}%
 }
 

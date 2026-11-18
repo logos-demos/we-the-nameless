@@ -21,7 +21,7 @@
     \renewcommand{\HistoryBook}[2]{}%
     \let\HistorySource#1%
     \renewcommand{\include}[1]{}%
-    \renewcommand{\IncludeEpistles}[1]{#1{Epistles}}%
+    \renewcommand{\EpistlesPlaceholder}{#1{Epistles}}%
     \input{10-dudetheyreontome/contents}%
     \endgroup
 }
@@ -36,10 +36,7 @@
     \ChapterSummaryLink{On The Lamb}{7}{On The Lamb}{The Plane of Edom}%
     \ChapterSummaryLink{On The Lamb}{8}{On The Lamb}{Notes on the church}%
 }
-\DeclareChapterLinkList{Epistles}{\EpistleContentsEntries}
-\DeclareBookChapterSummaryLinkList{Epistles}{%
-    \ChapterSummaryLink{1 Jephesians}{1}{1 Jephesians}{1 Jephesians}%
-}
+\DeclareChapterLinkList{Epistles}{\EpistlePlaceholderEntries{EpistlePlaceholderLink}}
 \DeclareBookChapterLinkList{Dudetheyreontome}{%
     \HistoryContents\BookPartChapterLinks
 }
