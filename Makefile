@@ -1,3 +1,5 @@
+.DEFAULT_GOAL := all
+
 MAIN  := master
 PDF   := $(MAIN).pdf
 # Keep the active settings in $(MAIN).tex as the defaults.  Command-line and
@@ -260,7 +262,8 @@ build-translation: build-prepare
 build-pdf: $(BUILD)/$(PDF)
 	cp "$(BUILD)/$(MAIN).pdf" .
 
-$(BUILD)/$(PDF): $(TEX_SOURCES) bin/epistles.lua 10-dudetheyreontome 10-epistles
+# Trailing slashes keep directory prerequisites distinct from subset targets.
+$(BUILD)/$(PDF): $(TEX_SOURCES) bin/epistles.lua 10-dudetheyreontome/ 10-epistles/
 	$(MAKE) BUILD="$(BUILD)" TRANSLATION="$(TRANSLATION)" build-translation
 	$(LATEX) $(LATEXFLAGS) "$(LATEX_INPUT)"
 	$(MAKE) clean-stray-aux
