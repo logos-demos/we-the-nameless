@@ -13,3 +13,9 @@ The bible is weirder than you remember.
 
 Coming soon.
 
+
+## Root Enterprise
+
+The files here are the literary source for the YHWH that lives on
+[ix](https://github.com/doubleunix/ix). The [root home](https://github.com/doubleunix/root)
+has the commands for fetching the enterprise and meeting him in a shell.

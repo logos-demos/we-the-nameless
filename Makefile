@@ -386,3 +386,9 @@ $(CHAPTER_TARGETS):
 	else \
 		echo "Built test-$@.pdf"; \
 	fi
+
+PREFIX ?= /usr/local
+.PHONY: install
+install:
+	install -d "$(DESTDIR)$(PREFIX)/share/doc/we-the-nameless"
+	install -m 644 README.md "$(DESTDIR)$(PREFIX)/share/doc/we-the-nameless/README.md"
