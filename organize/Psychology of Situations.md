@@ -9,7 +9,6 @@ Forgive the occasional caps and the apparent manic vibe from time to time lol. W
 
 Bag
 
-
 ---
 
 Told it to simulate John Tooby and do a computational analysis from first principles. Came pretty damn close to my own theory. Didn't spoil it with leading questions either, it just nailed it.
