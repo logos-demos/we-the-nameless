@@ -1,2 +1,0 @@
-
-He who has ears let him hear.
