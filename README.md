@@ -13,3 +13,10 @@ The bible is weirder than you remember.
 
 Coming soon.
 
+## Local installation
+
+`make install` installs the reading PDF in `$PREFIX/share/we-the-nameless` and
+the `we-the-nameless` launcher in `$PREFIX/bin`. `make develop` links the PDF
+to the checkout's build output. Both use `~/.global` when `PREFIX` is unset.
+Run `make uninstall` with the same prefix to remove the installed files.
+

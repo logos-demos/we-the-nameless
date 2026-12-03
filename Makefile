@@ -18,6 +18,10 @@ COVER ?= $(call read-config,ConfigCover)
 COVER_STYLE ?= $(call read-config,ConfigCoverStyle)
 SPINE ?= $(call read-config,ConfigSpine)
 BUILD ?= build/$(OUTPUT_MODE)-$(THEME)
+PREFIX ?= $(HOME)/.global
+INSTALL_PDF ?= $(BUILD)/$(PDF)
+installed_pdf := $(DESTDIR)$(PREFIX)/share/we-the-nameless/master.pdf
+installed_command := $(DESTDIR)$(PREFIX)/bin/we-the-nameless
 CACHE = $(BUILD)/texmf-var
 TRANSLATION_LUA = $(BUILD)/translation-$(TRANSLATION).lua
 LATEX_CONFIG = \def\ConfigOutputMode{$(OUTPUT_MODE)}\def\ConfigTheme{$(THEME)}\def\ConfigVerseLayout{$(VERSE_LAYOUT)}\def\ConfigCommentary{$(COMMENTARY)}\def\ConfigEnglishTranslation{$(TRANSLATION)}\def\IndividualBookTitlePageStyle{$(TITLE_PAGE_STYLE)}\def\ConfigColors{$(COLORS)}\def\ConfigApocrypha{$(APOCRYPHA)}\def\ConfigRedactor{$(REDACTOR)}\def\ConfigCover{$(COVER)}\def\ConfigCoverStyle{$(COVER_STYLE)}\def\ConfigSpine{$(SPINE)}\def\ConfigEnglishTranslationLuaFile{$(TRANSLATION_LUA)}
@@ -100,6 +104,19 @@ endef
 all: $(BUILD)/$(PDF)
 	$(call publish-and-open,$(BUILD)/$(PDF))
 
+.PHONY: install develop uninstall
+install: $(INSTALL_PDF)
+	install -DT -m 644 -- "$(INSTALL_PDF)" "$(installed_pdf)"
+	install -DT -m 755 -- bin/we-the-nameless "$(installed_command)"
+
+develop: $(INSTALL_PDF)
+	install -d -- "$$(dirname -- "$(installed_pdf)")"
+	ln -sfnT -- "$$(realpath -- "$(INSTALL_PDF)")" "$(installed_pdf)"
+	install -DT -m 755 -- bin/we-the-nameless "$(installed_command)"
+
+uninstall:
+	rm -f -- "$(installed_pdf)" "$(installed_command)"
+
 help:
 	@printf '%s\n' \
 		'Build the complete book:' \
@@ -177,6 +194,9 @@ help:
 		'  make uncomment-genesis                                 Uncomment only Genesis; leave every other book unchanged.' \
 		'' \
 		'Maintenance:' \
+		'  make install                                           Install the reading PDF and launcher under PREFIX.' \
+		'  make develop                                           Link the reading PDF from its build directory.' \
+		'  make uninstall                                         Remove the installed PDF and launcher from PREFIX.' \
 		'  make clean                                             Remove transient TeX aux files.' \
 		'  make distclean                                         Remove build outputs and master.pdf.'
 

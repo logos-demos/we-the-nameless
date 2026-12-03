@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+root=$(dirname -- "$(realpath -- "$0")")/..
+pdf=$root/share/we-the-nameless/master.pdf
+if [ -f "$root/master.tex" ]; then
+    pdf=$root/master.pdf
+fi
+if [ ! -r "$pdf" ]; then
+    printf 'Reading PDF is missing at %s. In the checkout, run make pdf or make install.\n' "$pdf" >&2
+    exit 1
+fi
+exec "${OPEN:-xdg-open}" "$pdf"
