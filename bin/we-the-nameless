@@ -1,10 +1,14 @@
 #!/bin/sh
 set -eu
 
-root=$(dirname -- "$(realpath -- "$0")")/..
-pdf=$root/share/we-the-nameless/master.pdf
-if [ -f "$root/master.tex" ]; then
-    pdf=$root/master.pdf
+prefix=$(cd "$(dirname -- "$0")/.." && pwd -P)
+pdf=$prefix/share/we-the-nameless/master.pdf
+if [ ! -r "$pdf" ]; then
+    root=$(dirname -- "$(realpath -- "$0")")/..
+    pdf=$root/share/we-the-nameless/master.pdf
+    if [ -f "$root/master.tex" ]; then
+        pdf=$root/master.pdf
+    fi
 fi
 if [ ! -r "$pdf" ]; then
     printf 'Reading PDF is missing at %s. In the checkout, run make pdf or make install.\n' "$pdf" >&2
