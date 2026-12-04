@@ -21,3 +21,4 @@ AGENTS.md
 # Publication build intermediates and rendered report images (PDFs covered above).
 /pub/*/work/
 /pub/*/report/**/*.png
+/runtime/

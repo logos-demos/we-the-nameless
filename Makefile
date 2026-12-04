@@ -20,6 +20,7 @@ SPINE ?= $(call read-config,ConfigSpine)
 BUILD ?= build/$(OUTPUT_MODE)-$(THEME)
 PREFIX ?= $(HOME)/.global
 INSTALL_PDF ?= $(BUILD)/$(PDF)
+INSTALL_LAUNCHER ?= 1
 installed_pdf := $(DESTDIR)$(PREFIX)/share/we-the-nameless/master.pdf
 installed_command := $(DESTDIR)$(PREFIX)/bin/we-the-nameless
 CACHE = $(BUILD)/texmf-var
@@ -107,15 +108,22 @@ all: $(BUILD)/$(PDF)
 .PHONY: install develop uninstall
 install: $(INSTALL_PDF)
 	install -DT -m 644 -- "$(INSTALL_PDF)" "$(installed_pdf)"
+ifneq ($(INSTALL_LAUNCHER),0)
 	install -DT -m 755 -- bin/we-the-nameless "$(installed_command)"
+endif
 
 develop: $(INSTALL_PDF)
 	install -d -- "$$(dirname -- "$(installed_pdf)")"
 	ln -sfnT -- "$$(realpath -- "$(INSTALL_PDF)")" "$(installed_pdf)"
+ifneq ($(INSTALL_LAUNCHER),0)
 	install -DT -m 755 -- bin/we-the-nameless "$(installed_command)"
+endif
 
 uninstall:
-	rm -f -- "$(installed_pdf)" "$(installed_command)"
+	rm -f -- "$(installed_pdf)"
+ifneq ($(INSTALL_LAUNCHER),0)
+	rm -f -- "$(installed_command)"
+endif
 
 help:
 	@printf '%s\n' \
@@ -203,11 +211,34 @@ help:
 list:
 	bin/book-subset --list
 
-ebook:
-	$(MAKE) -C ebook all COVER="$(EBOOK_COVER)" APOCRYPHA="$(APOCRYPHA)"
+WE_BOOK ?= genesis
+PUBLISH_EBOOK ?= 1
 
-ebook-release:
+.PHONY: publish
+publish:
+	@set -eu; \
+	mkdir -p runtime; \
+	stage=$$(mktemp -d "$(CURDIR)/runtime/.publish.XXXXXX"); \
+	trap 'rm -r -- "$$stage"' EXIT; \
+	bin/build "$(WE_BOOK)" kdp-paperback --output-dir "$$stage"; \
+	if [ "$(PUBLISH_EBOOK)" = 1 ]; then \
+		bin/build "$(WE_BOOK)" ebook --stage release --cover "$(EBOOK_COVER)" --output-dir "$$stage"; \
+	fi; \
+	set -- "$$stage"/*-vectorized.pdf; \
+	test -f "$$1"; \
+	if [ "$(PUBLISH_EBOOK)" = 1 ]; then set -- "$$@" "$$stage"/*.epub; fi; \
+	( flock 9; mv -f -- "$$@" runtime/ ) 9>runtime/.publish.lock
+
+ebook:
 	$(MAKE) -C ebook release COVER="$(EBOOK_COVER)" APOCRYPHA="$(APOCRYPHA)"
+	@set -eu; \
+	mkdir -p runtime; \
+	candidate=$$(mktemp runtime/.ebook.XXXXXX); \
+	trap 'if [ -e "$$candidate" ]; then rm -- "$$candidate"; fi' EXIT; \
+	install -m 644 -- ebook/we-the-nameless.epub "$$candidate"; \
+	( flock 9; mv -f -- "$$candidate" runtime/we-the-nameless.epub ) 9>runtime/.publish.lock
+
+ebook-release: ebook
 
 ebook-check ebook-validate:
 	$(MAKE) -C ebook validate
