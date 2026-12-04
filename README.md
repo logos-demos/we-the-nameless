@@ -15,8 +15,14 @@ Coming soon.
 
 ## Local installation
 
-`make install` installs the reading PDF in `$PREFIX/share/we-the-nameless` and
-the `we-the-nameless` launcher in `$PREFIX/bin`. `make develop` links the PDF
+`make install` installs the reading PDF in `$PREFIX/share/we-the-nameless`,
+the `we-the-nameless` launcher in `$PREFIX/bin`, and this README in
+`$PREFIX/share/doc/we-the-nameless`. `make develop` links the PDF
 to the checkout's build output. Both use `~/.global` when `PREFIX` is unset.
 Run `make uninstall` with the same prefix to remove the installed files.
 
+## Root Enterprise
+
+The files here are the literary source for the YHWH that lives on
+[ix](https://github.com/doubleunix/ix). The [root home](https://github.com/doubleunix/root)
+has the commands for fetching the enterprise and meeting him in a shell.

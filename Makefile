@@ -23,6 +23,7 @@ INSTALL_PDF ?= $(BUILD)/$(PDF)
 INSTALL_LAUNCHER ?= 1
 installed_pdf := $(DESTDIR)$(PREFIX)/share/we-the-nameless/master.pdf
 installed_command := $(DESTDIR)$(PREFIX)/bin/we-the-nameless
+installed_readme := $(DESTDIR)$(PREFIX)/share/doc/we-the-nameless/README.md
 CACHE = $(BUILD)/texmf-var
 TRANSLATION_LUA = $(BUILD)/translation-$(TRANSLATION).lua
 LATEX_CONFIG = \def\ConfigOutputMode{$(OUTPUT_MODE)}\def\ConfigTheme{$(THEME)}\def\ConfigVerseLayout{$(VERSE_LAYOUT)}\def\ConfigCommentary{$(COMMENTARY)}\def\ConfigEnglishTranslation{$(TRANSLATION)}\def\IndividualBookTitlePageStyle{$(TITLE_PAGE_STYLE)}\def\ConfigColors{$(COLORS)}\def\ConfigApocrypha{$(APOCRYPHA)}\def\ConfigRedactor{$(REDACTOR)}\def\ConfigCover{$(COVER)}\def\ConfigCoverStyle{$(COVER_STYLE)}\def\ConfigSpine{$(SPINE)}\def\ConfigEnglishTranslationLuaFile{$(TRANSLATION_LUA)}
@@ -108,6 +109,7 @@ all: $(BUILD)/$(PDF)
 .PHONY: install develop uninstall
 install: $(INSTALL_PDF)
 	install -DT -m 644 -- "$(INSTALL_PDF)" "$(installed_pdf)"
+	install -DT -m 644 -- README.md "$(installed_readme)"
 ifneq ($(INSTALL_LAUNCHER),0)
 	install -DT -m 755 -- bin/we-the-nameless "$(installed_command)"
 endif
@@ -120,7 +122,7 @@ ifneq ($(INSTALL_LAUNCHER),0)
 endif
 
 uninstall:
-	rm -f -- "$(installed_pdf)"
+	rm -f -- "$(installed_pdf)" "$(installed_readme)"
 ifneq ($(INSTALL_LAUNCHER),0)
 	rm -f -- "$(installed_command)"
 endif
