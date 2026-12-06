@@ -33,6 +33,7 @@ BUILD_MODES := book-lite book-dark tech-lite tech-dark
 
 LATEX      := lualatex
 LATEXFLAGS = -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=$(BUILD)
+OPEN ?= xdg-open
 
 TEX_SOURCES := $(shell find . -path './build' -prune -o -name '*.tex' -print)
 SUBSET_TARGETS := $(shell bin/book-subset --make-targets)
@@ -131,7 +132,8 @@ help:
 	@printf '%s\n' \
 		'Build the complete book:' \
 		'  make                                                   Build and open master.pdf (tech-dark) or mistress.pdf (book-lite).' \
-		'  make pdf                                               Build master.pdf without opening it.' \
+		'  make pdf                                               Build and open master.pdf.' \
+		'  make build-pdf                                         Build master.pdf.' \
 		'  make parallel                                          Build the book with the parallel chapter workflow.' \
 		'  make book-lite                                         Build build/book-lite/master.pdf (also: book-dark, tech-lite, tech-dark).' \
 		'  make all-modes                                         Build all four mode/theme combinations concurrently.' \
@@ -295,7 +297,7 @@ $(addsuffix -ebook-release,$(EBOOK_SUBSETS)): %-ebook-release:
 $(addsuffix -ebook-check,$(EBOOK_SUBSETS)): %-ebook-check:
 	$(MAKE) -C ebook "validate-$*"
 
-pdf: build-pdf
+pdf: open-pdf
 
 ci: build-pdf
 
@@ -363,8 +365,8 @@ $(UNCOMMENT_BOOK_TARGETS):
 	bin/comments --uncomment-book "$(@:uncomment-%=%)" $(MAIN).tex
 
 view open open-pdf: $(PDF)
-	@if command -v xdg-open >/dev/null 2>&1; then \
-		xdg-open "$(PDF)" >/dev/null 2>&1 & \
+	@if command -v "$(OPEN)" >/dev/null 2>&1; then \
+		"$(OPEN)" "$(PDF)" >/dev/null 2>&1 & \
 	else \
 		echo "Built $(PDF)"; \
 	fi
