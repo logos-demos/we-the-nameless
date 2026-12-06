@@ -86,7 +86,7 @@ export TEXMFVAR = $(CACHE)
 # Pentateuch paths themselves.
 export max_print_line = 60
 
-.PHONY: all pdf build-pdf ci view open clean distclean debug progress parallel all-modes ebook ebook-release ebook-check ebook-validate check-ebook cover kdp kdp-preflight genesis-kdp check-genesis-kdp check-kdp-validator check-kdp check-build $(PRINT_TARGETS) $(COVER_TARGETS) $(EBOOK_TARGETS) $(BUILD_MODES) build-prepare build-translation clean-stray-aux draft c x comment halfcomment uncomment again help list $(SUBSET_TARGETS) $(CHAPTER_TARGETS) $(COMMENT_BOOK_TARGETS) $(UNCOMMENT_BOOK_TARGETS)
+.PHONY: all pdf build-pdf ci view open open-pdf clean distclean debug progress parallel all-modes ebook ebook-release ebook-check ebook-validate check-ebook cover kdp kdp-preflight genesis-kdp check-genesis-kdp check-kdp-validator check-kdp check-build $(PRINT_TARGETS) $(COVER_TARGETS) $(EBOOK_TARGETS) $(BUILD_MODES) build-prepare build-translation clean-stray-aux draft c x comment halfcomment uncomment again help list $(SUBSET_TARGETS) $(CHAPTER_TARGETS) $(COMMENT_BOOK_TARGETS) $(UNCOMMENT_BOOK_TARGETS)
 
 define publish-and-open
 	@set -e; \
@@ -362,7 +362,7 @@ $(COMMENT_BOOK_TARGETS):
 $(UNCOMMENT_BOOK_TARGETS):
 	bin/comments --uncomment-book "$(@:uncomment-%=%)" $(MAIN).tex
 
-view open: $(PDF)
+view open open-pdf: $(PDF)
 	@if command -v xdg-open >/dev/null 2>&1; then \
 		xdg-open "$(PDF)" >/dev/null 2>&1 & \
 	else \
