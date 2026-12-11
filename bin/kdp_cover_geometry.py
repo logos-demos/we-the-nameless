@@ -48,7 +48,8 @@ def geometry(pages, width, height, paper, binding='paperback', template=None):
 
 
 def tex_dimensions(g, width, height):
-    # Original simple-cover coordinates measured from the bottom of its trim.
+    # Cover labels are measured from the bottom of the trim. Leave the
+    # center clear for the KDP proof banner on both front and spine.
     baseline = g['wrap'] + (g['panel_height'] - height) / 2
     values = dict(CoverSheetWidth=g['width'], CoverSheetHeight=g['height'],
         CoverBleed=g['wrap'], CoverPanelWidth=g['panel_width'],
@@ -56,8 +57,8 @@ def tex_dimensions(g, width, height):
         CoverFrontLeft=g['wrap'] + g['panel_width'] + g['spine'],
         CoverSpineCenterX=g['wrap'] + g['panel_width'] + g['spine']/2,
         CoverSpineCenterY=g['height']/2, CoverFrontCenterX=g['panel_width']/2,
-        CoverWeY=baseline + 7.2 * height/10,
-        CoverNamelessY=baseline + 4.6 * height/10,
-        CoverVolumeY=baseline + 1.3 * height/10)
+        CoverWeY=baseline + .74 * height,
+        CoverNamelessY=baseline + .36 * height,
+        CoverVolumeY=baseline + .13 * height)
     return '\n'.join(r'\newlength{\%s}\setlength{\%s}{%.8fin}' % (k,k,v)
                      for k,v in values.items()) + '\n'
