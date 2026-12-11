@@ -41,12 +41,10 @@ BOOK_TARGETS := $(shell bin/book-subset --make-book-targets)
 CHAPTER_TARGETS := $(shell bin/book-subset --make-chapter-targets)
 COMMENT_BOOK_TARGETS := $(addprefix comment-,$(BOOK_TARGETS))
 UNCOMMENT_BOOK_TARGETS := $(addprefix uncomment-,$(BOOK_TARGETS))
-EBOOK_SUBSETS := $(SUBSET_TARGETS) $(CHAPTER_TARGETS)
-EBOOK_TARGETS := $(foreach suffix,ebook ebook-release ebook-check,$(addsuffix -$(suffix),$(EBOOK_SUBSETS)))
+EBOOK_TARGETS := $(foreach suffix,ebook ebook-release ebook-check,$(addsuffix -$(suffix),$(SUBSET_TARGETS)))
 EBOOK_COVER ?= we-cover-8
-PRINT_SUBSETS := $(SUBSET_TARGETS) $(CHAPTER_TARGETS)
 PRINT_SUFFIXES := $(shell python3 bin/print_publish_config.py)
-PRINT_TARGETS := $(foreach suffix,$(PRINT_SUFFIXES),$(addsuffix -$(suffix),$(PRINT_SUBSETS)))
+PRINT_TARGETS := $(foreach suffix,$(PRINT_SUFFIXES),$(addsuffix -$(suffix),$(SUBSET_TARGETS)))
 COVER_TARGETS := $(addsuffix -cover,$(SUBSET_TARGETS))
 COVER_INTERIOR ?= 01-genesis.pdf
 COVER_PAPER ?= standard-color
@@ -172,7 +170,7 @@ help:
 		'' \
 		'Publish ebooks:' \
 		'  make ebook                                             Build ebook/we-the-nameless.epub.' \
-		'  make genesis-ebook                                     Build ebook/genesis.epub; all print subset names also work (J, P, genesis-1).' \
+		'  make genesis-ebook                                     Build ebook/genesis.epub. Book aliases and source selections also work.' \
 		'  make genesis-ebook-release                             Build and validate for release; requires EPUBCheck.' \
 		'  make genesis-ebook-check                               Check the existing EPUB with both validators; no build.' \
 		'  make ebook-release / ebook-check                       Equivalent commands for the complete EPUB.' \
@@ -182,9 +180,9 @@ help:
 		'  make genesis-kdp                                       Simple 7x10 + fancy 8.25x11; vectorize interiors and covers.' \
 		'  make genesis-lulu                                      Simple + fancy 7x10; keep searchable originals.' \
 		'  make genesis-kdp-simplecover-original-8.25x11           Override artwork, processing, and trim independently.' \
-		'  make J-lulu-fancycover-vectorized-7x10                   Any selection, publisher, style, processing, and supported trim.' \
+		'  make J-lulu-fancycover-vectorized-7x10                   Publish a source selection with explicit artwork, processing, and trim.' \
 		'  make exodus-lulu-hardcover                             Fancy hardcover 7x10; searchable originals.' \
-		'  Publisher presets and optional cover, processing, and trim qualifiers have Make targets.' \
+		'  Books, book aliases, and source selections support publisher presets and optional qualifiers.' \
 		'  Each also accepts -build, -vectorize, or -check for one publishing stage.' \
 		'  bin/build genesis kdp --cover-style fancy               Equivalent to make genesis-kdp-fancycover.' \
 		'  bin/build genesis kdp --stage build|vectorize|check      Run one publishing stage.' \
@@ -288,13 +286,13 @@ $(COVER_TARGETS): %-cover:
 	output="$(if $(filter command line environment override,$(origin COVER_OUTPUT)),$(COVER_OUTPUT),)"; \
 	bin/print-cover "$${interior:-$$basename.pdf}" "$(COVER_PAPER)" "$${output:-$$basename-cover.pdf}" "$(COVER_BUILD)/$$basename/$(COVER_STYLE)" "$(COVER_STYLE)" "$(if $(COVER_VOLUME),$(COVER_VOLUME),$${title})" "$(SPINE)"
 
-$(addsuffix -ebook,$(EBOOK_SUBSETS)): %-ebook:
+$(addsuffix -ebook,$(SUBSET_TARGETS)): %-ebook:
 	$(MAKE) -C ebook "$*" COVER="$(EBOOK_COVER)" APOCRYPHA="$(APOCRYPHA)"
 
-$(addsuffix -ebook-release,$(EBOOK_SUBSETS)): %-ebook-release:
+$(addsuffix -ebook-release,$(SUBSET_TARGETS)): %-ebook-release:
 	$(MAKE) -C ebook "$*" COVER="$(EBOOK_COVER)" APOCRYPHA="$(APOCRYPHA)" RELEASE=--require-epubcheck
 
-$(addsuffix -ebook-check,$(EBOOK_SUBSETS)): %-ebook-check:
+$(addsuffix -ebook-check,$(SUBSET_TARGETS)): %-ebook-check:
 	$(MAKE) -C ebook "validate-$*"
 
 pdf: open-pdf

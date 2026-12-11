@@ -88,8 +88,12 @@ matching premium-color paper/ink, no interior bleed, and soft PDF encoding.
 KDP retains searchable originals alongside vectors. The two pairs run concurrently
 with independent work directories, assets, caches, and logs.
 
-Print targets support optional cover style, processing, trim and stage qualifiers,
-in that order, for every book, alias, source selection and chapter.
+Make provides print and EPUB publishing targets for books, book aliases, and
+source selections. For single-chapter publishing, pass the chapter selection to
+`bin/build`.
+
+Print targets support optional cover style, processing, trim and stage qualifiers
+in that order.
 Styles are simplecover or fancycover; processing is original or vectorized;
 trim is 7x10, 8.25x11 or default; stage is build, vectorize or check.
 Omitted fields use publisher defaults. Publisher-binding presets remain available.

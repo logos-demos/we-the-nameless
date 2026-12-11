@@ -14,8 +14,8 @@ From the repository root:
 
 ```sh
 make genesis-ebook-release     # Build + internal validation + required EPUBCheck.
-make J-ebook-release           # Any print subset, including case-sensitive J/j and P/p.
-make genesis-1-ebook-release   # Chapter selection.
+make J-ebook-release           # Source selections include case-sensitive J/j and P/p.
+bin/build genesis-1 ebook --stage release  # Chapter selection.
 make genesis-ebook-check       # Check the existing file; no rebuild.
 make ebook-release            # Active complete master selection.
 make genesis-ebook             # Development build; EPUBCheck optional.

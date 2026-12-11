@@ -40,19 +40,26 @@ class PublishingTests(unittest.TestCase):
         self.root = Path(self.temp.name)
 
     def test_make_completion_and_resolution(self):
-        query = subprocess.run(['make', '-qp'], cwd=ROOT, text=True, capture_output=True)
+        query = subprocess.run(['make', '-qp', 'help'], cwd=ROOT, text=True, capture_output=True)
         self.assertIn(query.returncode, (0, 1))
         targets = set(re.findall(r'^(\S+):', query.stdout, re.MULTILINE))
         names = subprocess.check_output(['bin/book-subset', '--make-targets'], cwd=ROOT, text=True).split()
         chapters = subprocess.check_output(['bin/book-subset', '--make-chapter-targets'], cwd=ROOT, text=True).split()
-        for name in names + chapters:
-            for suffix in target_suffixes():
-                self.assertIn(name + '-' + suffix, targets)
-            for suffix in ('kdp-simplecover', 'kdp-fancycover', 'lulu-original', 'kdp-7x10', 'kdp-default'):
-                self.assertIn(name + '-' + suffix, targets)
+        suffixes = [*target_suffixes(), 'ebook', 'ebook-release', 'ebook-check', 'cover']
+        for name in names:
+            for suffix in suffixes:
+                self.assertIn(f'{name}-{suffix}', targets)
+        for chapter in chapters:
+            self.assertIn(chapter, targets)
+            for suffix in suffixes:
+                self.assertNotIn(f'{chapter}-{suffix}', targets)
         for alias in ('genesis', '1-genesis', '01-genesis'):
             self.assertEqual(subprocess.check_output(['bin/book-subset', '--output-name', alias], cwd=ROOT, text=True).strip(), '01-genesis')
-        for target in ('genesis-kdp-paperback', 'J-kdp-hardcover', 'P-lulu', 'genesis-1-kdp', 'genesis-kdp-simplecover-original-8.25x11', 'J-lulu-fancycover-vectorized-7x10'):
+        for target in (
+            'genesis-kdp-paperback', 'J-kdp-hardcover', 'P-lulu',
+            'genesis-kdp-vectorized-7x10', 'genesis-kdp-simplecover-original-8.25x11',
+            'J-lulu-fancycover-vectorized-7x10',
+        ):
             dry = subprocess.check_output(['make', '-n', target], cwd=ROOT, text=True)
             self.assertIn('bin/build', dry)
             self.assertNotIn('lualatex', dry)
